@@ -5,6 +5,9 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Security
+- Dependencies: `cookie` 0.18.3 (RUSTSEC-2026-0594) and `url` 2.5.9 (RUSTSEC-2026-0592), and `pin-project-lite` 0.2.19 in place of a yanked release. The lockfile changes only; `cargo deny check` passes again.
+
 ## [0.17.0] - 2026-11-19
 
 ### Added
