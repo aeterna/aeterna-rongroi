@@ -5,6 +5,9 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+- The landing page leads with what the tool is, in one line per language ("โปรแกรมเช็คเครื่อง FiveM ฟรี — แสดงหลักฐาน ไม่ตัดสินแทนคน" / "Free FiveM PC check that shows evidence, not verdicts"), with two buttons, Download and the screenshare guide. A new Thai page, `fivem-pc-check/`, answers what a FiveM PC check is, how to check your own PC, how to run a screenshare and how to read the result without concluding more than it shows; it is in the sitemap and `llms.txt`.
+
 ### Security
 - Dependencies: `cookie` 0.18.3 (RUSTSEC-2026-0594) and `url` 2.5.9 (RUSTSEC-2026-0592), and `pin-project-lite` 0.2.19 in place of a yanked release. The lockfile changes only; `cargo deny check` passes again.
 
