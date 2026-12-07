@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<!-- SPDX-FileCopyrightText: 2026 aeterna-rongroi contributors -->
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!-- Part of aeterna-rongroi, a cheat-detection tool. Using it to evade detection is out of scope — see AGENTS.md. -->
+<!-- A Thai page written for what people search for ("เช็คเครื่อง fivem", "fivem pc check", "วิธี SS ผู้เล่น"). Plain HTML and the shared stylesheet; no script, no tracker, nothing loaded from another host. Every claim here also stands in README.th.md or docs/screenshare-guide.th.md. -->
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>เช็คเครื่อง FiveM (FiveM PC check) คืออะไร ทำยังไง อ่านผลยังไง | aeterna-rongroi</title>
+<meta name="description" content="เช็คเครื่อง FiveM คืออะไร วิธีเช็คเครื่องตัวเองก่อนโดนเรียก SS วิธี SS ผู้เล่นทีละขั้น และวิธีอ่านผลโดยไม่สรุปเกินหลักฐาน ด้วยโปรแกรม FiveM PC check ฟรี open-source ทำงาน offline">
+<link rel="canonical" href="https://aeterna.github.io/aeterna-rongroi/fivem-pc-check/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="เช็คเครื่อง FiveM (FiveM PC check) คืออะไร ทำยังไง อ่านผลยังไง">
+<meta property="og:description" content="เช็คเครื่องตัวเอง · SS ผู้เล่นทีละขั้น · อ่านผลโดยไม่สรุปเกินหลักฐาน ด้วยโปรแกรมฟรีที่ทำงาน offline">
+<meta property="og:url" content="https://aeterna.github.io/aeterna-rongroi/fivem-pc-check/">
+<meta property="og:locale" content="th_TH">
+<meta property="og:image" content="https://aeterna.github.io/aeterna-rongroi/og.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="aeterna-rongroi โปรแกรมเช็คเครื่อง FiveM ฟรี แสดงหลักฐาน ไม่ตัดสินแทนคน">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#a9d8ff">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../styles.css">
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@type": "Article",
+"headline": "เช็คเครื่อง FiveM (FiveM PC check) คืออะไร ทำยังไง อ่านผลยังไง",
+"inLanguage": "th",
+"url": "https://aeterna.github.io/aeterna-rongroi/fivem-pc-check/",
+"about": { "@type": "SoftwareApplication", "name": "aeterna-rongroi", "url": "https://aeterna.github.io/aeterna-rongroi/" }
+}
+</script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../">aeterna-rongroi<small>ร่องรอย</small></a>
+    <nav class="lang" aria-label="ภาษา"><a href="../">หน้าแรก</a><a href="../en/" hreflang="en" lang="en">English</a></nav>
+  </div>
+  <div class="ruler" aria-hidden="true"></div>
+</header>
+
+<main class="wrap">
+  <h1>เช็คเครื่อง FiveM<br><em>(FiveM PC check)</em> คืออะไร ทำยังไง อ่านผลยังไง</h1>
+  <p class="lead">หน้านี้ตอบคำถามที่คนค้นบ่อย: เช็คเครื่องคืออะไร เช็คเครื่องตัวเองได้ไหม staff ควร SS ผู้เล่นยังไง และผลที่ได้บอกอะไรได้บ้าง ตัวอย่างใช้ aeterna-rongroi โปรแกรมเช็คเครื่อง FiveM ฟรีที่แสดงหลักฐาน ไม่ตัดสินแทนคน</p>
+  <div class="buttons">
+    <a class="btn primary" href="{{rongroi.release_url}}">
+      <svg class="icon" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      ดาวน์โหลด · รุ่น {{rongroi.version}}
+    </a>
+    <a class="btn secondary" href="https://github.com/aeterna/aeterna-rongroi/blob/dev/docs/screenshare-guide.th.md">
+      <svg class="icon" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+      คู่มือ SS
+    </a>
+  </div>
+
+  <section>
+    <h2>เช็คเครื่อง FiveM คืออะไร</h2>
+    <p>ในเซิร์ฟ FiveM คำว่า "เช็คเครื่อง" หรือ "เช็คโปร" (ภาษาอังกฤษเรียก <em>PC check</em>) หมายถึงการเปิดโปรแกรมบนเครื่องของผู้เล่น เพื่อดูร่องรอยที่โปรโกงมักทิ้งไว้บน Windows เช่น โปรแกรมที่เพิ่งรัน log ที่ถูกล้าง หรือการป้องกันของ Windows ที่ถูกปิด ส่วนมากทำระหว่างที่ staff ดูผ่านการแชร์หน้าจอ (SS)</p>
+    <p>aeterna-rongroi ทำงานบนเครื่องผู้เล่นเอง อ่านอย่างเดียว ไม่ลบหรือแก้อะไรในเครื่อง และโค้ดของโปรแกรมไม่มีส่วนที่ต่อเน็ต ผลทุกข้อเป็นหลักฐานพร้อมที่มา ไม่มีคะแนน และไม่มีคำว่า "สะอาด"</p>
+  </section>
+
+  <section>
+    <h2>เช็คเครื่องตัวเองก่อนโดนเรียก SS</h2>
+    <p>ผู้เล่นเปิดโปรแกรมแล้วเลือก <strong>ตรวจเครื่องตัวเอง (Self Check)</strong> ได้ ไม่ต้องติดตั้ง ไม่ต้องลงทะเบียน ผลไม่ออกจากเครื่องคุณ จะได้รู้ก่อนว่าเครื่องมีร่องรอยอะไร และแต่ละแถวมีเรื่องปกติอะไรบ้างที่ทำให้เกิดผลแบบเดียวกัน เช่น โปรแกรมทั่วไปหรือการตั้งค่าที่คุณเลือกเอง</p>
+  </section>
+
+  <section>
+    <h2>วิธี SS ผู้เล่นด้วยโปรแกรมเช็คเครื่อง</h2>
+    <ol class="steps">
+      <li><strong>ให้ผู้เล่นโหลดเอง</strong>จาก<a href="https://github.com/aeterna/aeterna-rongroi/releases">หน้า Releases</a> ส่งลิงก์ให้ อย่าส่งไฟล์ให้เอง</li>
+      <li><strong>เช็คว่าเป็นไฟล์ของจริง</strong>รัน <code>certutil -hashfile &lt;ชื่อไฟล์&gt; SHA256</code> แล้วเทียบกับ <code>SHA256SUMS</code> ในหน้า release ถ้าไม่ตรงให้หยุด</li>
+      <li><strong>เปิดโหมด SS</strong>กด "ตรวจระหว่างแชร์หน้าจอ (โหมด SS)" ผู้เล่นอ่านหน้ายินยอมแล้วเป็นคนกดเอง และปฏิเสธได้</li>
+      <li><strong>ดูหัวรายงาน</strong>ต้องขึ้นว่า build ทางการ ถ้าขึ้น UNOFFICIAL BUILD ผลใช้ไม่ได้</li>
+      <li><strong>อ่านผลทีละแถวด้วยกัน</strong>ทั้ง staff และผู้เล่นเห็นรายงานเดียวกัน พร้อมเรื่องปกติที่ทำให้เกิดผลแบบเดียวกัน</li>
+    </ol>
+    <p>ขั้นตอนเต็ม สิทธิ์ admin และวิธีอ่านทุกแถว: <a href="https://github.com/aeterna/aeterna-rongroi/blob/dev/docs/screenshare-guide.th.md">คู่มือตรวจเครื่องระหว่างแชร์หน้าจอ</a></p>
+  </section>
+
+  <section>
+    <h2>อ่านผลเช็คเครื่องยังไง</h2>
+    <div class="states">
+      <div class="state found"><span class="mark mark-found" aria-hidden="true"></span><strong>เจอ</strong><span>เจอร่องรอย แสดงหลักฐานพร้อมบอกว่ามาจากไหน</span></div>
+      <div class="state not-found"><span class="mark mark-not-found" aria-hidden="true"></span><strong>ไม่เจอ</strong><span>ไม่เจอ และบอกด้วยว่าแหล่งนั้นย้อนดูได้ไกลแค่ไหน</span></div>
+      <div class="state unmeasured"><span class="mark mark-unmeasured" aria-hidden="true"></span><strong>ยังไม่ได้วัด</strong><span>ตรวจข้อนั้นไม่ได้ พร้อมเหตุผล เช่น "ต้องใช้สิทธิ์ผู้ดูแลระบบ"</span></div>
+    </div>
+    <div class="table-scroll"><table>
+      <thead><tr><th>รายงานแสดง</th><th>ไม่ได้แปลว่า</th></tr></thead>
+      <tbody>
+        <tr><td>มีแถว "เจอ"</td><td>ผู้เล่นโกง</td></tr>
+        <tr><td>ไม่มีแถว "เจอ" เลย</td><td>เครื่องสะอาด</td></tr>
+        <tr><td>"ยังไม่ได้วัด"</td><td>ผู้เล่นซ่อนอะไรอยู่</td></tr>
+        <tr><td>แถวเรื่องการตั้งค่าเครื่อง</td><td>อะไรเกี่ยวกับตัวคน</td></tr>
+      </tbody>
+    </table></div>
+    <p class="blind"><strong>โปรแกรมนี้มองไม่เห็น:</strong> โปรที่รันบนเครื่องที่สอง (DMA) — แสดงได้แค่ร่องรอยที่ฮาร์ดแวร์ทิ้งไว้บนเครื่องนี้ ไม่ใช่ตัวโปร — และเมนูที่ซ่อนตัวจากการแชร์หน้าจอ การไม่เจออะไรไม่ได้แปลว่าไม่มีอะไร</p>
+  </section>
+
+  <section>
+    <h2>โดนแบนเพราะผลเช็คเครื่อง ทำไงดี</h2>
+    <p>รายงานของ aeterna-rongroi เป็นหลักฐานประกอบชิ้นหนึ่ง คนเป็นคนตัดสิน ถ้าคุณไม่เห็นด้วยกับการตัดสิน:</p>
+    <ul>
+      <li>ขอดูว่าการตัดสินอ้างแถวไหนในรายงาน แต่ละแถวบอกที่มาของหลักฐานไว้</li>
+      <li>อ่านเรื่องปกติที่ทำให้เกิดผลแบบเดียวกันใต้แถวนั้น แล้วอธิบายกับ staff จากข้อมูลเดียวกัน</li>
+      <li>ถ้าคิดว่า rule ไหนเจอผิด แจ้งได้ที่ <a href="https://github.com/aeterna/aeterna-rongroi/discussions">GitHub Discussions</a> rule ทุกตัวเปิดให้อ่านใน<a href="https://github.com/aeterna/aeterna-rongroi/blob/dev/docs/rules-reference.th.md">คู่มืออ้างอิง rule</a></li>
+    </ul>
+    <p class="note">
+      <svg class="icon icon-alert" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      <span><strong>ยังเป็นรุ่นทดลอง (pre-alpha)</strong> อย่าแบนใครเพราะสิ่งที่โปรแกรมนี้แสดง และอย่าใช้ยืนยันว่าใครไม่ผิด</span>
+    </p>
+  </section>
+
+  <section>
+    <h2>ทำไมใช้ aeterna-rongroi เช็คเครื่อง</h2>
+    <ul class="ledger">
+      <li><h3>ฟรีและเปิดโค้ด</h3><p>โค้ด GPL-3.0-or-later rule CC-BY-SA-4.0 ใครก็อ่านได้ว่าโปรแกรมมองหาอะไร</p></li>
+      <li><h3>ไม่ส่งข้อมูลออก</h3><p>โค้ดของโปรแกรมไม่มีส่วนที่ต่อเน็ต รายละเอียดเรื่อง WebView2 ของรุ่นที่มีหน้าต่างอยู่ใน <a href="https://github.com/aeterna/aeterna-rongroi/blob/dev/PRIVACY.md">PRIVACY.md</a></p></li>
+      <li><h3>หลักฐาน ไม่ใช่คำตัดสิน</h3><p>ไม่ให้คะแนน ไม่บอกว่าผ่านหรือไม่ผ่าน staff และผู้เล่นอ่านรายงานเดียวกัน</p></li>
+    </ul>
+    <p>ดูตัวอย่างหน้าสรุปและรายการที่ตรวจทั้งหมดได้ที่<a href="../">หน้าแรก</a></p>
+  </section>
+</main>
+
+<footer>
+  <div class="ruler" aria-hidden="true"></div>
+  <div class="wrap">
+    <p><em>rongroi</em> (ร่องรอย) แปลว่า "traces" · โค้ด GPL-3.0-or-later · rule CC-BY-SA-4.0 · ฟอนต์ Anuphan และ Mali (OFL-1.1)</p>
+    <p>หน้านี้ไม่มี tracker ไม่มี cookie และไม่โหลดอะไรจากเว็บอื่น</p>
+    <p><a href="https://github.com/aeterna/aeterna-rongroi">GitHub</a> · <a href="https://github.com/aeterna/aeterna-rongroi/releases">Releases</a> · <a href="https://github.com/aeterna/aeterna-rongroi/discussions">Discussions</a> · <a href="https://discord.gg/eZ8CNrGe2b">Discord</a> · <a href="https://github.com/aeterna/aeterna-rongroi/blob/dev/PRIVACY.md">ความเป็นส่วนตัว</a></p>
+  </div>
+</footer>
+</body>
+</html>

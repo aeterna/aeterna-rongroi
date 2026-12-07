@@ -16,6 +16,7 @@ What it does and does not do:
 ## Docs
 
 - [README](https://github.com/aeterna/aeterna-rongroi/blob/main/README.md): what it is, quick start, how to verify a download
+- [เช็คเครื่อง FiveM (Thai)](https://aeterna.github.io/aeterna-rongroi/fivem-pc-check/): what a FiveM PC check is, checking your own PC, a screenshare step by step, reading the result
 - [Screenshare guide](https://github.com/aeterna/aeterna-rongroi/blob/main/docs/screenshare-guide.md): how staff and players run a consented check
 - [Rules reference](https://github.com/aeterna/aeterna-rongroi/blob/main/docs/rules-reference.md): every rule, what it reads and what a match means
 - [Architecture](https://github.com/aeterna/aeterna-rongroi/blob/main/docs/architecture.md): collectors, rules engine and report
