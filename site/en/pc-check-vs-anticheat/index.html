@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<!-- SPDX-FileCopyrightText: 2026 aeterna-rongroi contributors -->
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!-- Part of aeterna-rongroi, a cheat-detection tool. Using it to evade detection is out of scope — see AGENTS.md. -->
+<!-- An English page on how a PC check differs from a runtime anticheat and how the two work together. No product is named. Plain HTML and the shared stylesheet; no script, no tracker, nothing loaded from another host. Claims about Connect and the Server Kit stand in the aeterna-rongroi-connect README and nakara-oss packages/rongroi/docs/with-a-runtime-anticheat.md. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PC check vs. a runtime anticheat: how they differ and how they work together | aeterna-rongroi</title>
+<meta name="description" content="A runtime anticheat watches the game the whole time and flags or bans. A PC check collects evidence from the player's PC once, with the player's consent. How the two differ, and how an anticheat can ask for a PC check before a ban.">
+<link rel="canonical" href="https://aeterna.github.io/aeterna-rongroi/en/pc-check-vs-anticheat/">
+<link rel="alternate" hreflang="th" href="https://aeterna.github.io/aeterna-rongroi/pc-check-vs-anticheat/">
+<link rel="alternate" hreflang="en" href="https://aeterna.github.io/aeterna-rongroi/en/pc-check-vs-anticheat/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="PC check vs. a runtime anticheat: how they differ and how they work together">
+<meta property="og:description" content="An anticheat flags or bans · a PC check collects evidence for a person to read · let the anticheat ask for a check before a ban">
+<meta property="og:url" content="https://aeterna.github.io/aeterna-rongroi/en/pc-check-vs-anticheat/">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://aeterna.github.io/aeterna-rongroi/og.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="aeterna-rongroi, a free FiveM PC check that shows evidence and leaves the decision to a person">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#a9d8ff">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../styles.css">
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@type": "Article",
+"headline": "PC check vs. a runtime anticheat: how they differ and how they work together",
+"inLanguage": "en",
+"url": "https://aeterna.github.io/aeterna-rongroi/en/pc-check-vs-anticheat/",
+"about": { "@type": "SoftwareApplication", "name": "aeterna-rongroi", "url": "https://aeterna.github.io/aeterna-rongroi/en/" }
+}
+</script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../">aeterna-rongroi<small>traces</small></a>
+    <nav class="lang" aria-label="Language"><a href="../">Home</a><a href="../../pc-check-vs-anticheat/" hreflang="th" lang="th">ไทย</a></nav>
+  </div>
+  <div class="ruler" aria-hidden="true"></div>
+</header>
+
+<main class="wrap">
+  <h1>PC check vs. a runtime anticheat<br>how they differ and how they work together</h1>
+  <p class="lead">A runtime anticheat watches the whole time a player is on the server and flags or bans as it was set up to. A PC check collects evidence from the player's PC once, when staff ask and the player agrees, and leaves it for a person to read. One does not replace the other, and they work together.</p>
+
+  <section>
+    <h2>Where they differ</h2>
+    <div class="table-scroll"><table>
+      <thead><tr><th></th><th>Runtime anticheat</th><th>PC check (aeterna-rongroi)</th></tr></thead>
+      <tbody>
+        <tr><td>When it runs</td><td>The whole time the player plays</td><td>Once, when staff ask or a player checks their own PC</td></tr>
+        <tr><td>What it looks at</td><td>What happens in the game while it runs</td><td>Traces cheats tend to leave on Windows, including ones that ran earlier, and settings that make cheating easier</td></tr>
+        <tr><td>What you get</td><td>A flag, kick or ban, as the server owner set it up</td><td>Evidence with its source, no score, no ban; a person decides</td></tr>
+        <tr><td>Does the player know</td><td>It runs in the background</td><td>The player reads a consent screen, agrees themselves, and can decline</td></tr>
+      </tbody>
+    </table></div>
+    <p>Anticheats differ from one another; this table compares the two kinds in general and is not about any one product.</p>
+  </section>
+
+  <section>
+    <h2>Why use both</h2>
+    <p>An anticheat flag says something looked wrong in the game. It does not say what is on the player's PC. If a flag alone leads to a ban, a player flagged by mistake has nothing to explain it with.</p>
+    <p>A PC check fills that gap: staff and player read the same report, each row names where its evidence came from and the ordinary causes of the same result. A person decides from both sides, not from a single number.</p>
+  </section>
+
+  <section>
+    <h2>Let your anticheat ask for a PC check before a ban</h2>
+    <p>For server owners who run the <code>nakara_rongroi</code> Server Kit (from 0.3) with the Rongroi Connect app on the player's PC:</p>
+    <ol class="steps">
+      <li><strong>The anticheat flags a player.</strong> Your resource catches that event and calls <code>requestCheck</code> with a reason staff will understand. A case opens.</li>
+      <li><strong>The player sees a pairing code on screen.</strong> Nothing runs on their PC yet.</li>
+      <li><strong>The player opens Rongroi Connect themselves,</strong> pastes the code, sees what will be sent, and agrees or declines.</li>
+      <li><strong>The report reaches the case.</strong> Staff open it in game with <code>/rongroi</code> and see the anticheat's reason and every finding.</li>
+      <li><strong>A person decides.</strong> The Kit never bans, kicks or scores anyone.</li>
+    </ol>
+    <p>The 10-line example and what to know first: <a href="https://github.com/aeterna/nakara-oss/blob/dev/packages/rongroi/docs/with-a-runtime-anticheat.md">Using nakara_rongroi next to a runtime anticheat</a></p>
+    <p>The offline aeterna-rongroi program still sends nothing. Rongroi Connect is a separate app: it sends one report to the one server the player paired it with, and only after the player agrees.</p>
+  </section>
+
+  <section>
+    <h2>Before you wire them together</h2>
+    <ul>
+      <li><strong>Ask before you ban.</strong> A banned player has left the server and cannot pair. If your anticheat bans on its own, ask for the check on the flag that comes first, or hold the ban until staff have read the report.</li>
+      <li><strong>Counts are not a verdict.</strong> The number of "found" rows means something was present on the PC, not that the player cheated. Do not ban or kick from it automatically; send it to staff.</li>
+      <li><strong>Players can decline.</strong> A refusal is something for staff to talk about with the player, not proof of cheating.</li>
+    </ul>
+    <p class="blind"><strong>No tool sees everything:</strong> a PC check cannot see a cheat that runs on a second machine (DMA) — only traces that hardware leaves on this PC — and finding nothing does not mean there is nothing.</p>
+    <p class="note">
+      <svg class="icon icon-alert" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      <span><strong>Still pre-alpha.</strong> Do not ban anyone over what this program shows, and do not use it to clear anyone either.</span>
+    </p>
+  </section>
+
+  <section>
+    <h2>Read next</h2>
+    <ul>
+      <li><a href="../">aeterna-rongroi home</a></li>
+      <li><a href="https://github.com/aeterna/aeterna-rongroi-connect">Rongroi Connect</a> · <a href="https://github.com/aeterna/nakara-oss/tree/dev/packages/rongroi">nakara_rongroi Server Kit</a></li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <div class="ruler" aria-hidden="true"></div>
+  <div class="wrap">
+    <p><em>rongroi</em> (ร่องรอย) is Thai for "traces" · Code GPL-3.0-or-later · Rules CC-BY-SA-4.0 · Anuphan and Mali typefaces (OFL-1.1)</p>
+    <p>This page has no tracker, no cookie, and loads nothing from another site.</p>
+    <p><a href="https://github.com/aeterna/aeterna-rongroi">GitHub</a> · <a href="https://github.com/aeterna/aeterna-rongroi/releases">Releases</a> · <a href="https://github.com/aeterna/aeterna-rongroi/discussions">Discussions</a> · <a href="https://discord.gg/eZ8CNrGe2b">Discord</a> · <a href="https://github.com/aeterna/aeterna-rongroi/blob/dev/PRIVACY.md">Privacy</a></p>
+  </div>
+</footer>
+</body>
+</html>

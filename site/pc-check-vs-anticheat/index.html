@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<!-- SPDX-FileCopyrightText: 2026 aeterna-rongroi contributors -->
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!-- Part of aeterna-rongroi, a cheat-detection tool. Using it to evade detection is out of scope — see AGENTS.md. -->
+<!-- A Thai page on how a PC check differs from a runtime anticheat and how the two work together. No product is named. Plain HTML and the shared stylesheet; no script, no tracker, nothing loaded from another host. Claims about Connect and the Server Kit stand in the aeterna-rongroi-connect README and nakara-oss packages/rongroi/docs/with-a-runtime-anticheat.md. -->
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>เช็คเครื่อง (PC check) กับ anticheat ในเกม ต่างกันยังไง ใช้คู่กันได้ไหม | aeterna-rongroi</title>
+<meta name="description" content="anticheat ในเกมเฝ้าดูตลอดที่เล่นแล้ว flag หรือแบน ส่วนเช็คเครื่องเก็บหลักฐานจากเครื่องผู้เล่นครั้งเดียวเมื่อผู้เล่นยินยอม หน้านี้อธิบายว่าต่างกันยังไง และให้ anticheat ขอเช็คเครื่องก่อนแบนได้ยังไง">
+<link rel="canonical" href="https://aeterna.github.io/aeterna-rongroi/pc-check-vs-anticheat/">
+<link rel="alternate" hreflang="th" href="https://aeterna.github.io/aeterna-rongroi/pc-check-vs-anticheat/">
+<link rel="alternate" hreflang="en" href="https://aeterna.github.io/aeterna-rongroi/en/pc-check-vs-anticheat/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="เช็คเครื่อง (PC check) กับ anticheat ในเกม ต่างกันยังไง ใช้คู่กันได้ไหม">
+<meta property="og:description" content="anticheat flag หรือแบน · เช็คเครื่องเก็บหลักฐานให้คนอ่าน · ให้ anticheat ขอเช็คเครื่องก่อนแบน">
+<meta property="og:url" content="https://aeterna.github.io/aeterna-rongroi/pc-check-vs-anticheat/">
+<meta property="og:locale" content="th_TH">
+<meta property="og:image" content="https://aeterna.github.io/aeterna-rongroi/og.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="aeterna-rongroi โปรแกรมเช็คเครื่อง FiveM ฟรี แสดงหลักฐาน ไม่ตัดสินแทนคน">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#a9d8ff">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../styles.css">
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@type": "Article",
+"headline": "เช็คเครื่อง (PC check) กับ anticheat ในเกม ต่างกันยังไง ใช้คู่กันได้ไหม",
+"inLanguage": "th",
+"url": "https://aeterna.github.io/aeterna-rongroi/pc-check-vs-anticheat/",
+"about": { "@type": "SoftwareApplication", "name": "aeterna-rongroi", "url": "https://aeterna.github.io/aeterna-rongroi/" }
+}
+</script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../">aeterna-rongroi<small>ร่องรอย</small></a>
+    <nav class="lang" aria-label="ภาษา"><a href="../">หน้าแรก</a><a href="../en/pc-check-vs-anticheat/" hreflang="en" lang="en">English</a></nav>
+  </div>
+  <div class="ruler" aria-hidden="true"></div>
+</header>
+
+<main class="wrap">
+  <h1>เช็คเครื่อง <em>(PC check)</em> กับ anticheat ในเกม<br>ต่างกันยังไง ใช้คู่กันได้ไหม</h1>
+  <p class="lead">anticheat ในเกมเฝ้าดูตลอดที่ผู้เล่นอยู่ในเซิร์ฟ แล้ว flag หรือแบนตามที่ตั้งไว้ ส่วนเช็คเครื่องเก็บหลักฐานจากเครื่องของผู้เล่นครั้งเดียว เมื่อ staff ขอและผู้เล่นยินยอม แล้วให้คนอ่าน สองอย่างนี้ไม่ได้แทนกัน และใช้คู่กันได้</p>
+
+  <section>
+    <h2>ทำงานต่างกันตรงไหน</h2>
+    <div class="table-scroll"><table>
+      <thead><tr><th></th><th>anticheat ในเกม</th><th>เช็คเครื่อง (aeterna-rongroi)</th></tr></thead>
+      <tbody>
+        <tr><td>ทำงานเมื่อไร</td><td>ตลอดเวลาที่เล่น</td><td>ครั้งเดียว เมื่อ staff ขอหรือผู้เล่นเช็คตัวเอง</td></tr>
+        <tr><td>ดูอะไร</td><td>สิ่งที่เกิดในเกมระหว่างที่เล่น</td><td>ร่องรอยบน Windows ที่โปรโกงมักทิ้งไว้ รวมถึงของที่เคยรันไปแล้ว และการตั้งค่าที่เปิดทางให้โกงง่าย</td></tr>
+        <tr><td>ผลที่ได้</td><td>flag, kick หรือแบน ตามที่เจ้าของเซิร์ฟตั้งไว้</td><td>หลักฐานพร้อมที่มา ไม่มีคะแนน ไม่แบนใคร คนเป็นคนตัดสิน</td></tr>
+        <tr><td>ผู้เล่นรู้ไหม</td><td>ทำงานเบื้องหลัง</td><td>ผู้เล่นอ่านหน้ายินยอมแล้วกดเอง และปฏิเสธได้</td></tr>
+      </tbody>
+    </table></div>
+    <p>anticheat แต่ละตัวทำงานต่างกันไป ตารางนี้เทียบแบบกว้างๆ ไม่ได้พูดถึงตัวไหนเป็นพิเศษ</p>
+  </section>
+
+  <section>
+    <h2>ทำไมใช้คู่กัน</h2>
+    <p>flag จาก anticheat บอกว่ามีอะไรผิดปกติในเกม แต่ไม่ได้บอกว่าเกิดอะไรบนเครื่องของผู้เล่น ถ้าแบนจาก flag อย่างเดียว ผู้เล่นที่โดน flag ผิดก็ไม่มีอะไรมาอธิบาย</p>
+    <p>เช็คเครื่องเติมส่วนนั้น: staff และผู้เล่นอ่านรายงานเดียวกัน แต่ละแถวบอกที่มาของหลักฐาน และบอกเรื่องปกติที่ทำให้เกิดผลแบบเดียวกัน คนตัดสินจากหลักฐานทั้งสองทาง ไม่ใช่จากตัวเลขตัวเดียว</p>
+  </section>
+
+  <section>
+    <h2>ให้ anticheat ขอเช็คเครื่องก่อนแบน</h2>
+    <p>สำหรับเจ้าของเซิร์ฟที่ใช้ Server Kit <code>nakara_rongroi</code> (ตั้งแต่รุ่น 0.3) คู่กับแอป Rongroi Connect บนเครื่องผู้เล่น:</p>
+    <ol class="steps">
+      <li><strong>anticheat flag ผู้เล่น</strong>resource ของคุณรับ event นั้น แล้วเรียก <code>requestCheck</code> พร้อมเหตุผลที่ staff อ่านเข้าใจ ระบบเปิดเคสให้</li>
+      <li><strong>ผู้เล่นเห็นรหัสจับคู่บนจอ</strong>ยังไม่มีอะไรรันบนเครื่องผู้เล่น</li>
+      <li><strong>ผู้เล่นเปิด Rongroi Connect เอง</strong>วางรหัส ดูว่าจะส่งอะไรไป แล้วเลือกยินยอมหรือปฏิเสธ</li>
+      <li><strong>รายงานเข้าเคส</strong>staff เปิดดูในเกมด้วย <code>/rongroi</code> เห็นเหตุผลที่ anticheat ขอ และผลทุกแถว</li>
+      <li><strong>คนตัดสิน</strong>Kit ไม่แบน ไม่ kick และไม่ให้คะแนนใคร</li>
+    </ol>
+    <p>ตัวอย่างโค้ด 10 บรรทัดและข้อควรรู้: <a href="https://github.com/aeterna/nakara-oss/blob/dev/packages/rongroi/docs/with-a-runtime-anticheat.md">Using nakara_rongroi next to a runtime anticheat</a> (ภาษาอังกฤษ)</p>
+    <p>โปรแกรม aeterna-rongroi แบบ offline ยังไม่ส่งอะไรออกเหมือนเดิม Rongroi Connect เป็นอีกแอปหนึ่ง ส่งรายงานหนึ่งฉบับไปที่เซิร์ฟเดียวที่ผู้เล่นจับคู่ไว้ และส่งเมื่อผู้เล่นยินยอมเท่านั้น</p>
+  </section>
+
+  <section>
+    <h2>ก่อนต่อเข้าด้วยกัน</h2>
+    <ul>
+      <li><strong>ขอเช็คก่อนแบน</strong> ผู้เล่นที่โดนแบนออกจากเซิร์ฟไปแล้ว จับคู่ไม่ได้ ถ้า anticheat แบนเอง ให้ขอเช็คตอนที่ flag ก่อนแบน หรือพักการแบนไว้จน staff อ่านรายงาน</li>
+      <li><strong>ตัวเลขไม่ใช่คำตัดสิน</strong> จำนวนแถว "เจอ" แปลว่ามีของบางอย่างอยู่บนเครื่อง ไม่ได้แปลว่าผู้เล่นโกง อย่าแบนหรือ kick จากตัวเลขนั้นอัตโนมัติ ส่งให้ staff อ่าน</li>
+      <li><strong>ผู้เล่นปฏิเสธได้</strong> การปฏิเสธเป็นข้อมูลให้ staff คุยต่อ ไม่ใช่หลักฐานว่าโกง</li>
+    </ul>
+    <p class="blind"><strong>ไม่มีเครื่องมือไหนเห็นทุกอย่าง:</strong> เช็คเครื่องมองไม่เห็นโปรที่รันบนเครื่องที่สอง (DMA) — แสดงได้แค่ร่องรอยที่ฮาร์ดแวร์ทิ้งไว้บนเครื่องนี้ — และการไม่เจออะไรไม่ได้แปลว่าไม่มีอะไร</p>
+    <p class="note">
+      <svg class="icon icon-alert" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      <span><strong>ยังเป็นรุ่นทดลอง (pre-alpha)</strong> อย่าแบนใครเพราะสิ่งที่โปรแกรมนี้แสดง และอย่าใช้ยืนยันว่าใครไม่ผิด</span>
+    </p>
+  </section>
+
+  <section>
+    <h2>อ่านต่อ</h2>
+    <ul>
+      <li><a href="../fivem-pc-check/">เช็คเครื่อง FiveM คืออะไร ทำยังไง อ่านผลยังไง</a></li>
+      <li><a href="https://github.com/aeterna/aeterna-rongroi-connect">Rongroi Connect</a> · <a href="https://github.com/aeterna/nakara-oss/tree/dev/packages/rongroi">Server Kit nakara_rongroi</a></li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <div class="ruler" aria-hidden="true"></div>
+  <div class="wrap">
+    <p><em>rongroi</em> (ร่องรอย) แปลว่า "traces" · โค้ด GPL-3.0-or-later · rule CC-BY-SA-4.0 · ฟอนต์ Anuphan และ Mali (OFL-1.1)</p>
+    <p>หน้านี้ไม่มี tracker ไม่มี cookie และไม่โหลดอะไรจากเว็บอื่น</p>
+    <p><a href="https://github.com/aeterna/aeterna-rongroi">GitHub</a> · <a href="https://github.com/aeterna/aeterna-rongroi/releases">Releases</a> · <a href="https://github.com/aeterna/aeterna-rongroi/discussions">Discussions</a> · <a href="https://discord.gg/eZ8CNrGe2b">Discord</a> · <a href="https://github.com/aeterna/aeterna-rongroi/blob/dev/PRIVACY.md">ความเป็นส่วนตัว</a></p>
+  </div>
+</footer>
+</body>
+</html>

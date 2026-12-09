@@ -5,6 +5,9 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+- A page in Thai and English, `pc-check-vs-anticheat/` and `en/pc-check-vs-anticheat/`, on how a PC check differs from a runtime anticheat and how a server's anticheat can ask for a PC check before a ban through the `nakara_rongroi` Server Kit and Rongroi Connect. No product is named. Both home pages link to it; it is in the sitemap and `llms.txt`.
+
 ### Changed
 - The landing page leads with what the tool is, in one line per language ("โปรแกรมเช็คเครื่อง FiveM ฟรี — แสดงหลักฐาน ไม่ตัดสินแทนคน" / "Free FiveM PC check that shows evidence, not verdicts"), with two buttons, Download and the screenshare guide. A new Thai page, `fivem-pc-check/`, answers what a FiveM PC check is, how to check your own PC, how to run a screenshare and how to read the result without concluding more than it shows; it is in the sitemap and `llms.txt`.
 
