@@ -17,6 +17,7 @@ export type UnmeasuredReason =
   | "service_not_running"
   | "source_absent"
   | "source_empty"
+  | "too_recent"
   | "partial"
   | "budget_spent"
   | "read_failed"

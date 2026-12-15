@@ -27,7 +27,7 @@ pub struct Observation {
 
 /// Why a collector, or one field of it, could not look.
 ///
-/// Fifteen reasons, and the split between them is the whole of how this program distinguishes "we
+/// Sixteen reasons, and the split between them is the whole of how this program distinguishes "we
 /// checked and there was nothing" from "we could not check". Five of them — [`Self::NotOnThisOs`],
 /// [`Self::ServiceDisabled`], [`Self::ServiceNotRunning`], [`Self::SourceAbsent`] and
 /// [`Self::SourceEmpty`] — describe a machine that is behaving exactly as Windows ships it, and a
@@ -81,6 +81,11 @@ pub enum UnmeasuredReason {
     /// error anywhere reveals. It is **not** evidence that anything was removed: Windows itself
     /// empties BAM of entries older than seven days at every boot (ADR 0030).
     SourceEmpty,
+    /// An empty log was written moments before the scan, so it may not yet hold on disk what
+    /// Windows recorded.
+    ///
+    /// A read that may succeed later, like [`Self::ServiceNotRunning`] (ADR 0098).
+    TooRecent,
     /// Part of the artifact was read and part of it was not.
     ///
     /// OVAL's `incomplete`: "only some of the matching items have been identified". Before ADR 0030
@@ -124,6 +129,7 @@ impl UnmeasuredReason {
             Self::ServiceNotRunning => "service_not_running",
             Self::SourceAbsent => "source_absent",
             Self::SourceEmpty => "source_empty",
+            Self::TooRecent => "too_recent",
             Self::Partial => "partial",
             Self::BudgetSpent => "budget_spent",
             Self::ReadFailed => "read_failed",
@@ -147,11 +153,12 @@ impl UnmeasuredReason {
 
     /// Whether a view must list this reason even when the rule declared it in `unmeasured_when`.
     ///
-    /// All four say that the artifact was reachable and that the read of it did not finish:
+    /// All five say that the artifact was reachable and that the read of it did not finish:
     /// [`Self::Partial`] because some of it did not yield a record, [`Self::BudgetSpent`] because a
     /// limit **this program chose** ended the read, [`Self::ReadFailed`] because what was there could
-    /// not be read or understood, and [`Self::ServiceNotRunning`] because the service that answers
-    /// had not started. A rule author cannot declare any of them away, because none is a fact about
+    /// not be read or understood, [`Self::ServiceNotRunning`] because the service that answers
+    /// had not started, and [`Self::TooRecent`] because an empty log was written moments before
+    /// the scan (ADR 0098). A rule author cannot declare any of them away, because none is a fact about
     /// the machine for them to have anticipated: an ordinary Windows PC has a readable `SecureBoot`
     /// key, so a rule saying it expects that key to be unreadable is not describing a kind of machine,
     /// it is describing a fault — and a fault is what a reviewer needs as a row (ADR 0030, ADR 0027).
@@ -161,7 +168,11 @@ impl UnmeasuredReason {
     pub fn is_always_listed(self) -> bool {
         matches!(
             self,
-            Self::Partial | Self::BudgetSpent | Self::ReadFailed | Self::ServiceNotRunning
+            Self::Partial
+                | Self::BudgetSpent
+                | Self::ReadFailed
+                | Self::ServiceNotRunning
+                | Self::TooRecent
         )
     }
 }

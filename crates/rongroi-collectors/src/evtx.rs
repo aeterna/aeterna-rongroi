@@ -54,11 +54,12 @@
 //!
 //! # An unread log is evidence, not silence
 //!
-//! Three things can stop a log being read, and all three are reported as observations rather than
+//! Four things can stop a log being read, and all four are reported as observations rather than
 //! only counted in `gaps`: Windows denies it, it is larger than a host reads in one piece
-//! (ADR 0019), or this collector's time budget ran out before it was reached. A person who wants the
-//! Event Log unexamined does not have to defeat anything — an unreadable or slow log is enough — so
-//! the one thing this collector must never do is report nothing and look like it looked.
+//! (ADR 0019), this collector's time budget ran out before it was reached, or an empty log was
+//! written moments before the scan (ADR 0098). A person who wants the Event Log unexamined does
+//! not have to defeat anything — an unreadable or slow log is enough — so the one thing this
+//! collector must never do is report nothing and look like it looked.
 //!
 //! # The parse runs on a thread of its own
 //!
@@ -122,6 +123,14 @@ pub const PARSE_BUDGET: Duration = Duration::from_secs(30);
 /// about far fewer channels than that — only those a log's records name.
 pub const CONFIG_BUDGET: Duration = Duration::from_secs(5);
 
+/// How old an empty log's last write must be before this collector treats it as holding nothing
+/// (ADR 0098).
+///
+/// An empty log whose last write is less than this before the collector's clock (or later than
+/// it) is refused as `too_recent`. A bound chosen, not measured: how long the Event Log service
+/// may hold a record before the file shows it was not measured for ADR 0098.
+pub const SETTLE_WINDOW: Duration = Duration::from_secs(300);
+
 const ID: &str = "evtx";
 
 /// Value of `read` for the log that was being parsed when the budget ran out.
@@ -133,6 +142,9 @@ const NOT_ATTEMPTED: &str = "not_attempted";
 /// Value of `read` for a log this program would not parse because it had no worker thread to parse
 /// it on. It never parses a log on the thread that has to return.
 const PARSE_UNAVAILABLE: &str = "parse_unavailable";
+/// Value of `read` for an empty log written moments before the scan (or later than the clock), or
+/// whose last-write time could not be read (ADR 0098).
+const TOO_RECENT: &str = "too_recent";
 
 /// The logs Windows writes on every machine, read before anything else.
 ///
@@ -146,16 +158,17 @@ const PRIMARY_LOGS: [&str; 3] = ["security.evtx", "system.evtx", "application.ev
 /// Every reason this collector gives for not having looked (`Collector::unmeasured_reasons`).
 ///
 /// The folder is absent, or present and holding no `.evtx` file; the budget ended the read, or was
-/// already spent when a log's turn came; some logs were read and some were not; or listing was
-/// denied, denied without administrator rights, or failed — which includes a log larger than a host
-/// reads in one piece.
-const REASONS: [UnmeasuredReason; 8] = [
+/// already spent when a log's turn came; some logs were read and some were not; an empty log was
+/// written moments before the scan (`too_recent`); or listing was denied, denied without
+/// administrator rights, or failed — which includes a log larger than a host reads in one piece.
+const REASONS: [UnmeasuredReason; 9] = [
     UnmeasuredReason::NotWindows,
     UnmeasuredReason::NotAdmin,
     UnmeasuredReason::NotAttempted,
     UnmeasuredReason::AccessDenied,
     UnmeasuredReason::SourceAbsent,
     UnmeasuredReason::SourceEmpty,
+    UnmeasuredReason::TooRecent,
     UnmeasuredReason::BudgetSpent,
     UnmeasuredReason::ReadFailed,
 ];
@@ -238,6 +251,8 @@ pub struct Evtx {
     /// How long waiting for the Event Log service may take. [`CONFIG_BUDGET`] unless a test says
     /// otherwise.
     config_budget: Duration,
+    /// Clock read after an empty log's bytes to decide whether it was written moments ago (ADR 0098).
+    clock: fn() -> jiff::Timestamp,
 }
 
 impl Default for Evtx {
@@ -245,6 +260,7 @@ impl Default for Evtx {
         Self {
             budget: PARSE_BUDGET,
             config_budget: CONFIG_BUDGET,
+            clock: jiff::Timestamp::now,
         }
     }
 }
@@ -327,7 +343,7 @@ impl Collector for Evtx {
         };
 
         let root = host.env_var(SYSTEM_ROOT).unwrap_or_default();
-        let mut collection = Collection::new(self.budget, self.config_budget);
+        let mut collection = Collection::new(self.budget, self.config_budget, self.clock);
         collection.read_all(host, &dir, &names, &root);
         collection.finish()
     }
@@ -418,10 +434,12 @@ struct Collection {
     /// How long questions to the service have been waited for so far. Added to the parse deadline,
     /// because none of it was spent reading or parsing a log.
     config_waited: Duration,
+    /// Clock read after an empty log's bytes to decide whether it was written moments ago.
+    clock: fn() -> jiff::Timestamp,
 }
 
 impl Collection {
-    fn new(budget: Duration, config_budget: Duration) -> Self {
+    fn new(budget: Duration, config_budget: Duration, clock: fn() -> jiff::Timestamp) -> Self {
         Self {
             observations: Vec::new(),
             listed: 0,
@@ -438,6 +456,7 @@ impl Collection {
             budget,
             config_budget,
             config_waited: Duration::ZERO,
+            clock,
         }
     }
 
@@ -478,14 +497,13 @@ impl Collection {
                 Err(error) => {
                     // Denied, or larger than a host reads in one piece — which a `Security` log on a
                     // machine whose log size was raised can be. Both are named in the report.
-                    self.refuse(name, &path, read_failure(&error), reason_for(host, &error));
-                    if let Some(read_only) = read_only
-                        && let Some(status) = self.observations.last_mut()
-                    {
-                        status
-                            .fields
-                            .insert("read_only".to_owned(), serde_json::Value::from(read_only));
-                    }
+                    self.refuse_with_read_only(
+                        name,
+                        &path,
+                        read_failure(&error),
+                        reason_for(host, &error),
+                        read_only,
+                    );
                     continue;
                 }
             };
@@ -508,6 +526,9 @@ impl Collection {
             let deadline = started + self.budget + self.config_waited;
             match worker.parse(bytes, deadline.saturating_duration_since(Instant::now())) {
                 Parsed::Done(Ok(file)) => {
+                    if file.records.is_empty() && !self.settled(host, name, &path, read_only) {
+                        continue;
+                    }
                     self.examined += 1;
                     if file.records.is_empty() {
                         self.without_records += 1;
@@ -643,11 +664,76 @@ impl Collection {
         }
     }
 
+    /// Whether an empty log's last-write time is at least [`SETTLE_WINDOW`] before the clock.
+    ///
+    /// If not — or if the time is missing or later than the clock — refuses the log as `too_recent`
+    /// (ADR 0098). If asking for the time fails, refuses the log with that failure.
+    fn settled(
+        &mut self,
+        host: &dyn Host,
+        name: &str,
+        path: &str,
+        read_only: Option<bool>,
+    ) -> bool {
+        let times = match host.times(path) {
+            Ok(times) => times,
+            Err(error) => {
+                self.refuse_with_read_only(
+                    name,
+                    path,
+                    read_failure(&error),
+                    reason_for(host, &error),
+                    read_only,
+                );
+                return false;
+            }
+        };
+        let clock = (self.clock)();
+        let too_recent = match times.and_then(|t| t.modified) {
+            Some(modified) => match Duration::try_from(clock.duration_since(modified)) {
+                Ok(elapsed) => elapsed < SETTLE_WINDOW,
+                // `modified > clock`: the file's time is later than the scan's clock.
+                Err(_) => true,
+            },
+            None => true,
+        };
+        if too_recent {
+            self.refuse_with_read_only(
+                name,
+                path,
+                TOO_RECENT,
+                UnmeasuredReason::TooRecent,
+                read_only,
+            );
+            return false;
+        }
+        true
+    }
+
     /// One log that yielded nothing, named, counted, and gapping the run.
     fn refuse(&mut self, name: &str, path: &str, read: &'static str, reason: UnmeasuredReason) {
         self.refused += 1;
         self.observations.push(log_status(name, path, read));
         self.first_failure = self.first_failure.or(Some(reason));
+    }
+
+    /// [`Self::refuse`], keeping the `read_only` attribute on the status observation when known.
+    fn refuse_with_read_only(
+        &mut self,
+        name: &str,
+        path: &str,
+        read: &'static str,
+        reason: UnmeasuredReason,
+        read_only: Option<bool>,
+    ) {
+        self.refuse(name, path, read, reason);
+        if let Some(read_only) = read_only
+            && let Some(status) = self.observations.last_mut()
+        {
+            status
+                .fields
+                .insert("read_only".to_owned(), serde_json::Value::from(read_only));
+        }
     }
 
     fn finish(mut self) -> CollectorRun {
@@ -1181,7 +1267,7 @@ mod tests {
         fn with_budget(budget: Duration) -> Self {
             Self {
                 budget,
-                config_budget: CONFIG_BUDGET,
+                ..Self::default()
             }
         }
 
@@ -1190,6 +1276,15 @@ mod tests {
             Self {
                 budget,
                 config_budget,
+                ..Self::default()
+            }
+        }
+
+        /// A collector with a fixed clock of a test's choosing (ADR 0098).
+        fn with_clock(clock: fn() -> jiff::Timestamp) -> Self {
+            Self {
+                clock,
+                ..Self::default()
             }
         }
     }
@@ -1268,6 +1363,14 @@ mod tests {
 
     impl TempFixture {
         fn new(name: &str, logs: &[(&str, &[u8])]) -> Self {
+            let with_old_time: Vec<(&str, &[u8], Option<&str>)> = logs
+                .iter()
+                .map(|(log, bytes)| (*log, *bytes, Some("2026-01-01T00:00:00Z")))
+                .collect();
+            Self::with_times(name, &with_old_time)
+        }
+
+        fn with_times(name: &str, logs: &[(&str, &[u8], Option<&str>)]) -> Self {
             let dir = std::env::temp_dir().join(format!(
                 "aeterna-rongroi-evtx-{}-{name}",
                 std::process::id()
@@ -1278,13 +1381,18 @@ mod tests {
                 "platform: windows\nelevated: true\nenv:\n  SystemRoot: 'C:\\Windows'\nfilesystem:\n  \
                  'C:\\Windows\\System32\\winevt\\Logs':\n",
             );
-            for (log, bytes) in logs {
+            for (log, bytes, modified) in logs {
                 std::fs::write(dir.join(log), bytes).unwrap();
                 yaml.push_str("    - name: ");
                 yaml.push_str(log);
                 yaml.push_str("\n      from: '");
                 yaml.push_str(log);
                 yaml.push_str("'\n      read_only: false\n");
+                if let Some(modified) = modified {
+                    yaml.push_str("      modified: '");
+                    yaml.push_str(modified);
+                    yaml.push_str("'\n");
+                }
             }
             yaml.push_str(LANGUAGE_PACK_CHANNEL);
             std::fs::write(dir.join("host.yaml"), yaml).unwrap();
@@ -2244,5 +2352,122 @@ mod tests {
         assert!(!matches_selector(&obs_3089));
         assert!(!matches_selector(&obs_3004));
         assert!(!matches_selector(&obs_other_provider));
+    }
+
+    fn fixed_clock() -> jiff::Timestamp {
+        "2026-06-01T12:00:00Z".parse().unwrap()
+    }
+
+    /// ADR 0098: an empty log written moments before the scan is refused as `too_recent`, not
+    /// counted as a log without records, and gaps every field so rules do not answer `not_found`.
+    #[test]
+    fn an_empty_log_written_inside_the_window_is_refused_as_too_recent() {
+        let fixture = TempFixture::with_times(
+            "too-recent-inside",
+            &[(
+                "Application.evtx",
+                &LANGUAGE_PACK[..FILE_HEADER_LEN],
+                Some("2026-06-01T11:59:50Z"),
+            )],
+        );
+        let run = Evtx::with_clock(fixed_clock).collect(&fixture.host());
+        let (observations, gaps) = measured(&run);
+
+        assert!(
+            observations
+                .iter()
+                .all(|observation| !observation.fields.contains_key("entries")),
+            "{observations:?}"
+        );
+        let refused = refusals(observations);
+        assert_eq!(refused.len(), 1, "{refused:?}");
+        assert_eq!(text(refused[0], "log"), Some("Application.evtx"));
+        assert_eq!(text(refused[0], "read"), Some(TOO_RECENT));
+
+        let folder = folder_of(observations);
+        assert_eq!(field(folder, "refused"), Some(&1_u64.into()));
+        assert_eq!(field(folder, "examined"), Some(&0_u64.into()));
+        assert_eq!(field(folder, "logs_without_records"), Some(&0_u64.into()));
+
+        for field in FIELDS {
+            let name = field.name;
+            assert_eq!(gaps.get(name), Some(&UnmeasuredReason::TooRecent), "{name}");
+        }
+    }
+
+    /// At the exact edge (`clock - SETTLE_WINDOW`), an empty log is read as one without records.
+    #[test]
+    fn an_empty_log_written_before_the_window_is_read_as_one_without_records() {
+        let fixture = TempFixture::with_times(
+            "too-recent-edge",
+            &[(
+                "Application.evtx",
+                &LANGUAGE_PACK[..FILE_HEADER_LEN],
+                Some("2026-06-01T11:55:00Z"),
+            )],
+        );
+        let run = Evtx::with_clock(fixed_clock).collect(&fixture.host());
+        let (observations, gaps) = measured(&run);
+        assert!(gaps.is_empty(), "{gaps:?}");
+
+        let account = account_of(observations, "Application.evtx");
+        assert_eq!(field(account, "entries"), Some(&0_u64.into()));
+        let folder = folder_of(observations);
+        assert_eq!(field(folder, "logs_without_records"), Some(&1_u64.into()));
+    }
+
+    /// An empty log whose last-write time is later than the clock is refused as `too_recent`.
+    #[test]
+    fn an_empty_log_written_after_the_clock_is_refused_as_too_recent() {
+        let fixture = TempFixture::with_times(
+            "too-recent-future",
+            &[(
+                "Application.evtx",
+                &LANGUAGE_PACK[..FILE_HEADER_LEN],
+                Some("2026-06-01T12:01:00Z"),
+            )],
+        );
+        let run = Evtx::with_clock(fixed_clock).collect(&fixture.host());
+        let (observations, gaps) = measured(&run);
+
+        let refused = refusals(observations);
+        assert_eq!(refused.len(), 1, "{refused:?}");
+        assert_eq!(text(refused[0], "read"), Some(TOO_RECENT));
+        assert_eq!(gaps.get("entries"), Some(&UnmeasuredReason::TooRecent));
+    }
+
+    /// An empty log with no last-write time is refused as `too_recent`.
+    #[test]
+    fn an_empty_log_without_a_last_write_time_is_refused_as_too_recent() {
+        let fixture = TempFixture::with_times(
+            "too-recent-no-time",
+            &[("Application.evtx", &LANGUAGE_PACK[..FILE_HEADER_LEN], None)],
+        );
+        let run = Evtx::with_clock(fixed_clock).collect(&fixture.host());
+        let (observations, gaps) = measured(&run);
+
+        let refused = refusals(observations);
+        assert_eq!(refused.len(), 1, "{refused:?}");
+        assert_eq!(text(refused[0], "read"), Some(TOO_RECENT));
+        assert_eq!(gaps.get("entries"), Some(&UnmeasuredReason::TooRecent));
+    }
+
+    /// A log with records is read as before, even when written moments before the scan.
+    #[test]
+    fn a_log_with_records_written_inside_the_window_is_read() {
+        let fixture = TempFixture::with_times(
+            "records-inside-window",
+            &[(
+                "Application.evtx",
+                LANGUAGE_PACK,
+                Some("2026-06-01T11:59:50Z"),
+            )],
+        );
+        let run = Evtx::with_clock(fixed_clock).collect(&fixture.host());
+        let (observations, gaps) = measured(&run);
+        assert!(gaps.is_empty(), "{gaps:?}");
+
+        let account = account_of(observations, "Application.evtx");
+        assert_eq!(field(account, "entries"), Some(&17_u64.into()));
     }
 }

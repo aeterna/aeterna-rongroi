@@ -354,8 +354,9 @@ impl Vocabulary {
     /// that half of the check is now entirely about which collector: `not_on_this_os` is `pca` and
     /// nothing else, `service_disabled` is `prefetch` and nothing else, `service_not_running` is
     /// `antivirus_product` and nothing else, `other_volume` is `usn` and nothing else (ADR 0047,
-    /// amendment of 2026-09-30), and `budget_spent` is `evtx`, `usn`,
-    /// `driver_service` and `autostart` and nothing else (ADR 0047, ADR 0048, ADR 0060).
+    /// amendment of 2026-09-30), `too_recent` is `evtx` and nothing else (ADR 0098), and
+    /// `budget_spent` is `evtx`, `usn`, `driver_service` and `autostart` and nothing else (ADR 0047,
+    /// ADR 0048, ADR 0060).
     ///
     /// The other half is the mirror image: a reason [`UnmeasuredReason::is_always_listed`] answers
     /// true for is one a view lists whatever the rule said, so declaring it is a suppression that
@@ -1086,6 +1087,7 @@ date: 2026-09-11
             UnmeasuredReason::BudgetSpent,
             UnmeasuredReason::ReadFailed,
             UnmeasuredReason::ServiceNotRunning,
+            UnmeasuredReason::TooRecent,
         ] {
             assert!(
                 reason.is_always_listed(),
@@ -1144,6 +1146,7 @@ date: 2026-09-11
             ("not_on_this_os", &["antivirus_product", "pca"] as &[&str]),
             ("service_disabled", &["prefetch"]),
             ("service_not_running", &["antivirus_product"]),
+            ("too_recent", &["evtx"]),
             (
                 "budget_spent",
                 &[
