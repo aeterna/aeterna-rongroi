@@ -533,31 +533,14 @@ impl Collection {
                     if file.records.is_empty() {
                         self.without_records += 1;
                     }
-                    // Checked before cloning: a real log holds tens of thousands of records and
-                    // names one channel, so `extend` over cloned names would allocate a string per
-                    // record to throw all but one of them away.
-                    let mut channels_of_log: BTreeSet<&str> = BTreeSet::new();
-                    for channel in file
-                        .records
-                        .iter()
-                        .filter_map(|record| record.channel.as_deref())
-                    {
-                        channels_of_log.insert(channel);
-                        if !self.channels.contains(channel) {
-                            self.channels.insert(channel.to_owned());
-                        }
-                    }
                     let mut observation = account(name, &path, &file, size_bytes);
                     if let Some(read_only) = read_only {
                         observation
                             .fields
                             .insert("read_only".to_owned(), serde_json::Value::from(read_only));
                     }
-                    // Only a log whose records name exactly one channel is compared: a log with no
-                    // record names none, and a log naming several is not the file of any one of
-                    // them. Neither is reported as anything (ADR 0042).
-                    if let [channel] = channels_of_log.into_iter().collect::<Vec<_>>().as_slice()
-                        && let Some(config) = self.config_of(host, channel)
+                    if let Some(channel) = self.single_channel(&file)
+                        && let Some(config) = self.config_of(host, &channel)
                     {
                         configured(&mut observation, &config, &path, root);
                     }
@@ -591,6 +574,33 @@ impl Collection {
                     );
                 }
             }
+        }
+    }
+
+    /// Counts every channel `file`'s records name into `self.channels`, and returns the one channel
+    /// they name when they name exactly one (ADR 0042).
+    fn single_channel(&mut self, file: &EvtxFile) -> Option<String> {
+        // Checked before cloning: a real log holds tens of thousands of records and
+        // names one channel, so `extend` over cloned names would allocate a string per
+        // record to throw all but one of them away.
+        let mut channels_of_log: BTreeSet<&str> = BTreeSet::new();
+        for channel in file
+            .records
+            .iter()
+            .filter_map(|record| record.channel.as_deref())
+        {
+            channels_of_log.insert(channel);
+            if !self.channels.contains(channel) {
+                self.channels.insert(channel.to_owned());
+            }
+        }
+        // Only a log whose records name exactly one channel is compared: a log with no
+        // record names none, and a log naming several is not the file of any one of
+        // them. Neither is reported as anything (ADR 0042).
+        if channels_of_log.len() == 1 {
+            channels_of_log.into_iter().next().map(str::to_owned)
+        } else {
+            None
         }
     }
 
