@@ -162,4 +162,6 @@ carries `channel`, and a test checks it. Every other collector keeps ADR 0044's 
   `SETTLE_WINDOW`. `cargo xtask check-baseline` no longer counts a baseline observation that differs from
   an `evtx` rule only in its channel as confronting that rule (ADR 0044).
 - `Collector` gains `discriminator_on_every_observation`.
+- The timeline labels each `evtx` row with its channel, as it labels any collector's rows with its
+  discriminator (ADR 0051); the Self-view snapshots changed in that field alone.
 - No rule changes.
