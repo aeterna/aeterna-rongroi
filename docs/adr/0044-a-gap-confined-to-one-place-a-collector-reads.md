@@ -4,6 +4,8 @@
 - Date: 2026-09-14
 - Amends: ADR 0009 (a folder that could not be listed is a gap in every field), ADR 0036 ("Recorded, not
   fixed"), ADR 0029 (when `exists: false` consults a gap)
+- Amended by: ADR 0098 section 5 — a collector may carry its discriminator only on observations about one
+  place (`evtx`'s `channel`)
 
 ## Context
 
