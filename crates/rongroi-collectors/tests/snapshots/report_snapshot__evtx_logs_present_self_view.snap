@@ -890,7 +890,7 @@ expression: view
         "at": "2018-07-09T20:49:14.0577461Z",
         "collector": "evtx",
         "field": "first_seen",
-        "place": null,
+        "place": "Microsoft-Windows-LanguagePackSetup/Operational",
         "source": {
           "kind": "observation"
         },
@@ -900,7 +900,7 @@ expression: view
         "at": "2018-07-09T20:49:14.0577461Z",
         "collector": "evtx",
         "field": "first_seen",
-        "place": null,
+        "place": "Microsoft-Windows-LanguagePackSetup/Operational",
         "source": {
           "kind": "observation"
         },
@@ -910,7 +910,7 @@ expression: view
         "at": "2018-07-09T20:49:14.0598407Z",
         "collector": "evtx",
         "field": "first_seen",
-        "place": null,
+        "place": "Microsoft-Windows-LanguagePackSetup/Operational",
         "source": {
           "kind": "observation"
         },
@@ -920,7 +920,7 @@ expression: view
         "at": "2018-07-09T20:49:14.0598407Z",
         "collector": "evtx",
         "field": "first_seen",
-        "place": null,
+        "place": "Microsoft-Windows-LanguagePackSetup/Operational",
         "source": {
           "kind": "observation"
         },
@@ -930,7 +930,7 @@ expression: view
         "at": "2018-07-31T06:42:06.5129262Z",
         "collector": "evtx",
         "field": "last_seen",
-        "place": null,
+        "place": "Microsoft-Windows-LanguagePackSetup/Operational",
         "source": {
           "kind": "observation"
         },
@@ -940,7 +940,7 @@ expression: view
         "at": "2018-07-31T06:42:06.5129262Z",
         "collector": "evtx",
         "field": "last_seen",
-        "place": null,
+        "place": "Microsoft-Windows-LanguagePackSetup/Operational",
         "source": {
           "kind": "observation"
         },
@@ -950,7 +950,7 @@ expression: view
         "at": "2018-07-31T06:42:06.5134595Z",
         "collector": "evtx",
         "field": "last_seen",
-        "place": null,
+        "place": "Microsoft-Windows-LanguagePackSetup/Operational",
         "source": {
           "kind": "observation"
         },
@@ -960,7 +960,7 @@ expression: view
         "at": "2018-07-31T06:42:06.5134595Z",
         "collector": "evtx",
         "field": "last_seen",
-        "place": null,
+        "place": "Microsoft-Windows-LanguagePackSetup/Operational",
         "source": {
           "kind": "observation"
         },
