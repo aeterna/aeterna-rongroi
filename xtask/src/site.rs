@@ -76,7 +76,7 @@ pub struct Manifest {
 pub struct Latest {
     version: String,
     tag: String,
-    /// `pre-alpha` while GitHub marks the release a pre-release, `stable` after.
+    /// `pre-alpha` while GitHub marks the release a pre-release or the major version is `0`, `stable` after.
     channel: &'static str,
     published_at: String,
     release_url: String,
@@ -244,7 +244,7 @@ fn manifest(
         latest: Latest {
             version: version.clone(),
             tag: release.tag_name.clone(),
-            channel: if release.prerelease {
+            channel: if release.prerelease || version.starts_with("0.") {
                 "pre-alpha"
             } else {
                 "stable"
@@ -418,10 +418,20 @@ mod tests {
         published: Option<&str>,
         draft: bool,
     ) -> serde_json::Value {
+        release_with_prerelease(tag, version, published, draft, true)
+    }
+
+    fn release_with_prerelease(
+        tag: &str,
+        version: &str,
+        published: Option<&str>,
+        draft: bool,
+        prerelease: bool,
+    ) -> serde_json::Value {
         serde_json::json!({
             "tag_name": tag,
             "draft": draft,
-            "prerelease": true,
+            "prerelease": prerelease,
             "published_at": published,
             "html_url": format!("https://github.com/aeterna/aeterna-rongroi/releases/tag/{tag}"),
             "assets": [
@@ -481,6 +491,32 @@ mod tests {
         );
         assert_eq!(manifest.history.len(), 1);
         assert_eq!(manifest.history[0].version, "0.8.0");
+    }
+
+    #[test]
+    fn a_0_x_release_that_is_not_a_prerelease_is_pre_alpha() {
+        let list = [release_with_prerelease(
+            "v2026.12.17-0.18.0",
+            "0.18.0",
+            Some("2026-12-17T10:00:00Z"),
+            false,
+            false,
+        )];
+        let manifest = build_manifest(&list, &sums("0.18.0")).unwrap();
+        assert_eq!(manifest.latest.channel, "pre-alpha");
+    }
+
+    #[test]
+    fn a_1_x_release_is_stable() {
+        let list = [release_with_prerelease(
+            "v2026.12.17-1.0.0",
+            "1.0.0",
+            Some("2026-12-17T10:00:00Z"),
+            false,
+            false,
+        )];
+        let manifest = build_manifest(&list, &sums("1.0.0")).unwrap();
+        assert_eq!(manifest.latest.channel, "stable");
     }
 
     #[test]

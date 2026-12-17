@@ -53,9 +53,9 @@ impl ReleaseTag {
         })
     }
 
-    /// A release is a pre-release while the major version is 0, and a rehearsal always is.
+    /// Only a `-rc.N` rehearsal is a pre-release; a final release, including a `0.x` one, is not.
     pub fn is_prerelease(&self) -> bool {
-        self.rc.is_some() || self.version.starts_with("0.")
+        self.rc.is_some()
     }
 }
 
@@ -209,7 +209,7 @@ mod tests {
         assert_eq!(tag.date, jiff::civil::date(2026, 9, 6));
         assert_eq!(tag.version, "0.1.0");
         assert_eq!(tag.rc, None);
-        assert!(tag.is_prerelease());
+        assert!(!tag.is_prerelease());
     }
 
     #[test]
@@ -224,6 +224,15 @@ mod tests {
     fn a_1_x_release_is_not_a_prerelease() {
         assert!(
             !ReleaseTag::parse("v2027.01.15-1.0.0")
+                .unwrap()
+                .is_prerelease()
+        );
+    }
+
+    #[test]
+    fn a_0_x_final_release_is_not_a_prerelease() {
+        assert!(
+            !ReleaseTag::parse("v2026.12.17-0.18.0")
                 .unwrap()
                 .is_prerelease()
         );
