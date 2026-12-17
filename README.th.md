@@ -18,7 +18,11 @@
 
 [เริ่มต้นใช้งาน](#เริ่มต้นใช้งานด่วน) · [คืออะไร / ไม่ใช่อะไร](#คืออะไร--และไม่ใช่อะไร) · [สถาปัตยกรรมนิติวิทยาศาสตร์](#สถาปัตยกรรมนิติวิทยาศาสตร์) · [โมเดลหลักฐาน 3 ชั้น](#โมเดลหลักฐาน-3-ชั้น-adr-0045) · [85 Rules](#ขอบเขตการตรวจ-85-rules-จาก-27-collectors) · [ตรวจสอบไฟล์](#การตรวจสอบความถูกต้องของไฟล์ที่ดาวน์โหลด)
 
-<code>aeterna-rongroi-cli-0.17.0-windows-x64.exe scan --mode ss --lang th</code>
+<a href="https://aeterna.github.io/aeterna-rongroi/"><img src="site/og.png" width="720" alt="aeterna-rongroi โปรแกรมเช็คโปร FiveM ฟรี ทำงาน offline แสดงหลักฐาน ไม่ตัดสินแทนคน"></a>
+
+### [⬇ ดาวน์โหลดแอป (Windows, 0.17.0)](https://github.com/aeterna/aeterna-rongroi/releases/download/v2026.11.19-0.17.0/aeterna-rongroi-0.17.0-windows-x64.exe)
+
+ไฟล์เดียว ไม่ต้องติดตั้ง ไม่ต่อเน็ต · [ไฟล์ทั้งหมดและ SHA256SUMS](https://github.com/aeterna/aeterna-rongroi/releases/tag/v2026.11.19-0.17.0)
 
 </div>
 

@@ -18,7 +18,11 @@
 
 [Quick start](#quick-start) · [What it is](#what-it-is--and-what-it-is-not) · [Forensic Architecture](#forensic-architecture) · [3-Layer Evidence Model](#the-3-layer-evidence-model-adr-0045) · [85 Rules](#what-it-inspects-85-rules-across-27-collectors) · [Verification](#verifying-a-download)
 
-<code>aeterna-rongroi-cli-0.17.0-windows-x64.exe scan --mode ss</code>
+<a href="https://aeterna.github.io/aeterna-rongroi/"><img src="site/og.png" width="720" alt="aeterna-rongroi: a free, offline FiveM PC check that shows evidence and never says a PC is clean"></a>
+
+### [⬇ Download the desktop app (Windows, 0.17.0)](https://github.com/aeterna/aeterna-rongroi/releases/download/v2026.11.19-0.17.0/aeterna-rongroi-0.17.0-windows-x64.exe)
+
+One portable file · no install · no network · [all files and SHA256SUMS](https://github.com/aeterna/aeterna-rongroi/releases/tag/v2026.11.19-0.17.0)
 
 </div>
 
