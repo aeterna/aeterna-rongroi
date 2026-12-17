@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 400" role="img" aria-labelledby="t d">
+<!-- SPDX-FileCopyrightText: 2026 aeterna-rongroi contributors -->
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!-- Part of aeterna-rongroi, a cheat-detection tool. Using it to evade detection is out of scope — see AGENTS.md. -->
+<!-- Step 1 of opening an unsigned release on Windows. Drawn by hand for the FAQ; not a screenshot. The words match the Windows 11 dialog captured on 2026-12-17. -->
+<title id="t">Step 1: select More info</title>
+<desc id="d">An illustration of the Windows protected your PC warning, with the More info link circled.</desc>
+<rect x="0" y="0" width="560" height="400" rx="22" fill="#eef5fd"/>
+<g font-family="Segoe UI, system-ui, -apple-system, Helvetica, Arial, sans-serif">
+<rect x="40" y="36" width="480" height="328" rx="6" fill="#0869b0"/>
+<rect x="484" y="36" width="36" height="28" fill="#ffffff" fill-opacity="0.92"/>
+<path d="M496 44 l12 12 M508 44 l-12 12" stroke="#1d2a44" stroke-width="1.6"/>
+<text x="62" y="84" font-size="25" fill="#ffffff">Windows protected your PC</text>
+<text x="62" y="116" font-size="13.5" fill="#ffffff">Microsoft Defender SmartScreen prevented an unrecognised app from</text>
+<text x="62" y="134" font-size="13.5" fill="#ffffff">starting. Running this app might put your PC at risk.</text>
+<text x="62" y="156" font-size="13.5" fill="#ffffff" text-decoration="underline">More info</text>
+<rect x="54" y="140" width="76" height="24" rx="12" fill="none" stroke="#e6820e" stroke-width="3"/>
+<circle cx="150" cy="152" r="14" fill="#e6820e"/><text x="150" y="157.5" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+<rect x="404" y="314" width="96" height="32" fill="#ffffff"/><text x="452" y="335" font-size="14" font-weight="600" fill="#1d2a44" text-anchor="middle">Don&#39;t run</text>
+</g>
+</svg>
