@@ -70,7 +70,8 @@ GitHub adds source-code archives on its own.
   must equal the date in the changelog heading `## [X.Y.Z] - YYYY-MM-DD`. `X.Y.Z` is the SemVer version and must
   equal the version in all three manifests; the manifests carry only `X.Y.Z`, because Cargo versions must be
   SemVer.
-- A release is marked **pre-release** while the major version is `0` and always for `-rc.N` tags.
+- A release is marked **pre-release** for `-rc.N` tags only. Until the 2026-12-17 amendment it was also marked
+  pre-release while the major version was `0`; see Amendment of 2026-12-17 below.
 - An `-rc.N` tag uses the `## [X.Y.Z]` section of the changelog, so the changelog pull request merges before a
   rehearsal.
 
@@ -187,3 +188,26 @@ Then delete the draft and the rehearsal tag, and push `vYYYY.MM.DD-0.1.0` on the
   - Re-running the `draft release` job creates a second draft for the same tag.
   - Checked on Windows 11 (build 26220) only. The exact SmartScreen wording is still unverified: files copied
     for the check carried no Mark of the Web, so SmartScreen did not prompt.
+
+## Amendment of 2026-12-17: 0.x releases are marked Latest
+
+**Context.** Every release from 0.1.0 to 0.17.0 was a GitHub pre-release because the major version was `0`.
+GitHub then shows no release as **Latest**: the repository page has no "Latest" badge in its sidebar, and the
+`/releases/latest` URL redirects to the plain release list (the API's `releases/latest` returns 404, checked
+2026-12-17). Visitors who arrive from a search or a
+link see a list of pre-releases and no clear file to download.
+
+**Decision.**
+- Only `-rc.N` rehearsal tags are published as GitHub pre-releases. A final `vYYYY.MM.DD-0.Y.Z` tag is a normal
+  release, so GitHub marks the newest one Latest.
+- The product stays **pre-alpha** while the major version is `0`. That label no longer comes from the GitHub
+  pre-release flag; it comes from the version: `release.json` on the site keeps `"channel": "pre-alpha"` for
+  every `0.y.z` version, and the README and release notes keep their pre-alpha warning.
+- The first release under this rule is 0.18.0.
+
+**Consequences.**
+- `xtask/src/release.rs` (`ReleaseTag::is_prerelease`) and `xtask/src/site.rs` (`channel`) change with tests
+  for both rules.
+- Releases 0.1.0 to 0.17.0 stay pre-releases; they are immutable and are not edited.
+- The pre-alpha warning now depends on the README, the release notes and `release.json`, not on a GitHub badge.
+

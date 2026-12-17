@@ -215,6 +215,15 @@ pub trait Collector {
     fn discriminator(&self) -> Option<&'static str> {
         None
     }
+    /// Whether every observation this collector emits carries [`Self::discriminator`] (ADR 0044),
+    /// or only every observation about one place (ADR 0098 section 5).
+    ///
+    /// A collector returning `false` is skipped by
+    /// `every_observation_carries_its_collectors_discriminator` and binds the narrower promise with
+    /// its own tests.
+    fn discriminator_on_every_observation(&self) -> bool {
+        true
+    }
     /// The two timestamp fields that bound what this collector's source could see, when it has
     /// such a span, or `None` (ADR 0051).
     ///
@@ -649,6 +658,12 @@ mod tests {
                 let Some(discriminator) = collector.discriminator() else {
                     continue;
                 };
+                if !collector.discriminator_on_every_observation() {
+                    // ADR 0098 section 5: this collector carries its discriminator only on
+                    // observations about one place, and binds that narrower promise in its own
+                    // tests.
+                    continue;
+                }
                 let CollectorRun::Measured { observations, .. } = collector.collect(&host) else {
                     continue;
                 };

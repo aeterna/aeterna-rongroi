@@ -379,10 +379,10 @@ fn scope_notes(report: &Report) -> ScopeNotes {
 ///
 /// - `not_admin` and `not_attempted` are never a row. Each is one fact about the **scan** that
 ///   applies to every rule it stopped, and each is stated once in [`ScopeNotes`].
-/// - `partial`, `budget_spent`, `read_failed` and `service_not_running` are always a row, declared or
-///   not. Each says the artifact was reachable and that the read of it did not finish, which is not
-///   something a rule author could have anticipated about the machine and so is not theirs to
-///   declare away (ADR 0030, ADR 0032, ADR 0090).
+/// - `partial`, `budget_spent`, `read_failed`, `service_not_running` and `too_recent` are always a
+///   row, declared or not. Each says the artifact was reachable and that the read of it did not
+///   finish, which is not something a rule author could have anticipated about the machine and so is
+///   not theirs to declare away (ADR 0030, ADR 0032, ADR 0090, ADR 0098).
 fn ss_lists(item: &Evidence) -> bool {
     match &item.state {
         EvidenceState::Found { .. } => true,
@@ -2961,6 +2961,7 @@ mod tests {
             R::ServiceNotRunning,
             R::SourceAbsent,
             R::SourceEmpty,
+            R::TooRecent,
             R::Partial,
             R::BudgetSpent,
             R::ReadFailed,
@@ -2984,7 +2985,11 @@ mod tests {
                 listed,
                 matches!(
                     reason,
-                    R::Partial | R::BudgetSpent | R::ReadFailed | R::ServiceNotRunning
+                    R::Partial
+                        | R::BudgetSpent
+                        | R::ReadFailed
+                        | R::ServiceNotRunning
+                        | R::TooRecent
                 ),
                 "{}",
                 reason.as_str()

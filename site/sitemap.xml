@@ -15,4 +15,20 @@
     <xhtml:link rel="alternate" hreflang="th" href="https://aeterna.github.io/aeterna-rongroi/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://aeterna.github.io/aeterna-rongroi/en/"/>
   </url>
+  <url>
+    <loc>https://aeterna.github.io/aeterna-rongroi/fivem-pc-check/</loc>
+    <lastmod>{{rongroi.published_date}}</lastmod>
+  </url>
+  <url>
+    <loc>https://aeterna.github.io/aeterna-rongroi/pc-check-vs-anticheat/</loc>
+    <lastmod>{{rongroi.published_date}}</lastmod>
+    <xhtml:link rel="alternate" hreflang="th" href="https://aeterna.github.io/aeterna-rongroi/pc-check-vs-anticheat/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aeterna.github.io/aeterna-rongroi/en/pc-check-vs-anticheat/"/>
+  </url>
+  <url>
+    <loc>https://aeterna.github.io/aeterna-rongroi/en/pc-check-vs-anticheat/</loc>
+    <lastmod>{{rongroi.published_date}}</lastmod>
+    <xhtml:link rel="alternate" hreflang="th" href="https://aeterna.github.io/aeterna-rongroi/pc-check-vs-anticheat/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aeterna.github.io/aeterna-rongroi/en/pc-check-vs-anticheat/"/>
+  </url>
 </urlset>

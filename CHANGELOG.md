@@ -5,6 +5,25 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.18.0] - 2026-12-17
+
+### Added
+- A `LICENSE` file at the repository root (GPL-3.0-or-later, the same text as `LICENSES/GPL-3.0-or-later.txt`), so GitHub shows the project's licence.
+- A page in Thai and English, `pc-check-vs-anticheat/` and `en/pc-check-vs-anticheat/`, on how a PC check differs from a runtime anticheat and how a server's anticheat can ask for a PC check before a ban through the `nakara_rongroi` Server Kit and Rongroi Connect. No product is named. Both home pages link to it; it is in the sitemap and `llms.txt`.
+
+### Changed
+- From 0.18.0, a final release is no longer a GitHub pre-release, so GitHub marks the newest one Latest. Only `-rc.N` rehearsals are pre-releases. The product is still pre-alpha while the major version is 0: `release.json` keeps `"channel": "pre-alpha"` for every 0.x version, and the README and release notes keep the warning (ADR 0008 amendment of 2026-12-17).
+- The first screen of the README (both languages) shows the site card and a download button for the desktop app instead of a CLI command.
+- Every page footer on the site links to AETERNA Works and to nakara-oss, which holds the `nakara_rongroi` server kit.
+- The landing page leads with what the tool is, in one line per language ("โปรแกรมเช็คเครื่อง FiveM ฟรี — แสดงหลักฐาน ไม่ตัดสินแทนคน" / "Free FiveM PC check that shows evidence, not verdicts"), with two buttons, Download and the screenshare guide. A new Thai page, `fivem-pc-check/`, answers what a FiveM PC check is, how to check your own PC, how to run a screenshare and how to read the result without concluding more than it shows; it is in the sitemap and `llms.txt`.
+
+### Fixed
+- An Event Log file that holds no records and was written less than five minutes before the scan is no longer read as a log without records: `evtx` names it with `read: too_recent`, and the rules about its channel show the new reason `too_recent` ("written moments before the scan; scanning again in a few minutes may read it") instead of not found. Rules about other channels, and the log-file rules, keep their answers. `evtx` now declares `channel` as its discriminator, so its timeline rows name their channel (ADR 0098).
+
+### Security
+- Dependencies: `serde_json` 1.0.157 (RUSTSEC-2026-0649).
+- Dependencies: `cookie` 0.18.3 (RUSTSEC-2026-0594) and `url` 2.5.9 (RUSTSEC-2026-0592), and `pin-project-lite` 0.2.19 in place of a yanked release. The lockfile changes only; `cargo deny check` passes again.
+
 ## [0.17.0] - 2026-11-19
 
 ### Added

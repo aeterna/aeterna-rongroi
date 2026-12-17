@@ -897,7 +897,7 @@ describe("App", () => {
     expect(statements[0]?.textContent).toContain("not a finding about this PC");
   });
 
-  // Each of the fifteen reasons reaches a reader as a sentence, never as its identifier: a row
+  // Each of the sixteen reasons reaches a reader as a sentence, never as its identifier: a row
   // reading `source_empty` is a row that says nothing to the person it is about (ADR 0030).
   it.each([
     ["not_on_this_os", "this version of Windows does not keep this record"],
@@ -906,6 +906,10 @@ describe("App", () => {
     [
       "service_not_running",
       "the Windows service that answers this is not running; it may still be starting, so scanning again later may read it",
+    ],
+    [
+      "too_recent",
+      "this log was written moments before the scan and may not yet hold what Windows recorded; scanning again in a few minutes may read it",
     ],
     ["source_absent", "this PC has no such record to read"],
     ["source_empty", "the place this is kept is there and holds nothing"],

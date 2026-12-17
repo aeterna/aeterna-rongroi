@@ -98,6 +98,7 @@ a finding:
 | `service_not_running` | the Windows service that answers is not running, and may still be starting (ADR 0090) |
 | `source_absent` | the place the artifact is kept is not on this PC |
 | `source_empty` | the place is on this PC and holds nothing |
+| `too_recent` | an empty log was written moments before the scan and may not yet hold what Windows recorded (ADR 0098) |
 | `partial` | some of it was read and some of it was not |
 | `budget_spent` | a limit **this program** chose ended the read |
 | `read_failed` | it is there and could not be read or understood |
