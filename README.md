@@ -188,6 +188,10 @@ Builds compiled outside the official release pipeline will prominently display a
 
 This project is built to foster fair, transparent, and respectful cheat verification. Contributions designed to evade detection, clean or forge traces, or generate misleading reports are strictly out of scope. See [AGENTS.md](AGENTS.md).
 
+## 🛠️ Need Something Built for Your Server?
+
+Rongroi is free and stays free. If your server needs its own system (tickets, launcher, admin tools, a custom resource), the same team takes paid work at a fixed rate through [AETERNA Works](https://aeterna.github.io/works/). Free FiveM scripts you can check before installing are in [nakara-oss](https://github.com/aeterna/nakara-oss).
+
 ## 📄 License
 
 - Code: **GPL-3.0-or-later** with GPL Section 7 additional terms (attribution, unofficial build marking). See [NOTICE](NOTICE).
