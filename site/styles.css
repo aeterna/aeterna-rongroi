@@ -1063,6 +1063,26 @@ details p {
   max-width: 46em;
 }
 
+/* The two SmartScreen steps in the FAQ: each step's line, then its drawing. */
+.smartscreen-steps {
+  margin: 10px 0 0;
+  padding-left: 1.4em;
+  color: var(--muted);
+}
+
+.smartscreen-steps img {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+  margin: 6px 0 14px;
+  border-radius: 14px;
+}
+
+.smartscreen-note {
+  font-size: 0.85rem;
+}
+
 footer {
   margin-top: 64px;
   padding: 32px 0 48px;

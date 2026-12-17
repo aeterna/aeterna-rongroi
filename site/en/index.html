@@ -51,7 +51,7 @@
     "mainEntity": [
       { "@type": "Question", "name": "Is it free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. It is open source under GPL-3.0-or-later; the rules are CC-BY-SA-4.0." } },
       { "@type": "Question", "name": "Does it send anything from my PC?", "acceptedAnswer": { "@type": "Answer", "text": "The program's own code sends nothing. The window version uses Microsoft WebView2, a Windows component that may send Windows diagnostic data according to your Windows settings. The command-line (CLI) version does not use WebView2. Details: <a href=\"https://github.com/aeterna/aeterna-rongroi/blob/dev/PRIVACY.md\">PRIVACY.md</a>" } },
-      { "@type": "Question", "name": "Why does Windows warn when I open it?", "acceptedAnswer": { "@type": "Answer", "text": "Releases are not code-signed yet. Always check the hash first (step 2), and do not turn SmartScreen off for the whole PC." } },
+      { "@type": "Question", "name": "Why does Windows warn when I open it?", "acceptedAnswer": { "@type": "Answer", "text": "Releases are not code-signed yet. Always check the hash first (step 2). If it matches, select More info, then Run anyway. If there is no Run anyway button, ask whoever looks after the PC, and do not turn SmartScreen off for the whole PC." } },
       { "@type": "Question", "name": "Does it need administrator rights?", "acceptedAnswer": { "@type": "Answer", "text": "No. It scans without them, but some checks then read \"not measured\", and the report says how many." } },
       { "@type": "Question", "name": "Does it catch every cheat?", "acceptedAnswer": { "@type": "Answer", "text": "No. It shows the traces left on the PC. Cheats on a second PC (DMA) and menus hidden from screen capture are out of its sight. It can show traces the hardware leaves on this PC, never the cheat itself." } },
       { "@type": "Question", "name": "Can it tell me a PC is clean?", "acceptedAnswer": { "@type": "Answer", "text": "No, and it never will. Finding nothing does not mean there is nothing." } },
@@ -364,7 +364,13 @@
     <h2>Questions</h2>
     <details><summary>Is it free?</summary><p>Yes. It is open source under GPL-3.0-or-later; the rules are CC-BY-SA-4.0.</p></details>
     <details><summary>Does it send anything from my PC?</summary><p>The program's own code sends nothing. The window version uses Microsoft WebView2, a Windows component that may send Windows diagnostic data according to your Windows settings. The command-line (CLI) version does not use WebView2. Details: <a href="https://github.com/aeterna/aeterna-rongroi/blob/dev/PRIVACY.md">PRIVACY.md</a></p></details>
-    <details><summary>Why does Windows warn when I open it?</summary><p>Releases are not code-signed yet. Always check the hash first (step 2), and do not turn SmartScreen off for the whole PC.</p></details>
+    <details><summary>Why does Windows warn when I open it?</summary><p>Releases are not code-signed yet, so Windows does not know the publisher. Always check the hash first (step 2 above). If it matches, open the file like this:</p>
+      <ol class="smartscreen-steps">
+        <li><p>Select <strong>More info</strong>.</p><img src="../smartscreen-step1.svg" width="560" height="400" loading="lazy" alt="Drawing of the Windows protected your PC warning with the More info link circled"></li>
+        <li><p>Check that the file name starts with aeterna-rongroi, then select <strong>Run anyway</strong>.</p><img src="../smartscreen-step2.svg" width="560" height="400" loading="lazy" alt="Drawing of the same warning after More info, showing the file name, Unknown publisher and the Run anyway button circled"></li>
+      </ol>
+      <p>If there is no Run anyway button, or Windows says the app was blocked, this PC is set to block apps it does not know. Ask whoever looks after the PC, and do not turn SmartScreen off for the whole PC.</p>
+      <p class="smartscreen-note">The pictures are drawings, not screenshots.</p></details>
     <details><summary>Does it need administrator rights?</summary><p>No. It scans without them, but some checks then read "not measured", and the report says how many.</p></details>
     <details><summary>Does it catch every cheat?</summary><p>No. It shows the traces left on the PC. Cheats on a second PC (DMA) and menus hidden from screen capture are out of its sight. It can show traces the hardware leaves on this PC, never the cheat itself.</p></details>
     <details><summary>Can it tell me a PC is clean?</summary><p>No, and it never will. Finding nothing does not mean there is nothing.</p></details>
