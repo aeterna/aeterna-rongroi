@@ -61,6 +61,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - name: Test input for the workflow checks, never to be merged
+        run: echo ${{ github.base_ref }}
       - name: Install the toolchain pinned in rust-toolchain.toml
         run: rustup toolchain install
       # zizmor flags a cache in any workflow with a `release` trigger. This job does not run on that event
