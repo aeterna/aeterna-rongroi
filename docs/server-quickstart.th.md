@@ -3,6 +3,8 @@
 สำหรับเจ้าของเซิร์ฟเวอร์ที่อยากให้ผู้เล่นส่งผลตรวจเครื่องให้ทีมงานผ่าน **Rongroi Connect** Rongroi แสดงหลักฐานให้ทีมงานอ่าน
 ไม่เคยบอกว่าเครื่องไหน "สะอาด" และไม่เตะหรือแบนใคร (ADR 0002)
 
+ข้อความกฎ SS สำเร็จรูปและป้ายสำหรับเซิร์ฟ: [server-rules-template.th.md](server-rules-template.th.md)
+
 English: [server-quickstart.md](server-quickstart.md) · การออกแบบ: [ADR 0097](adr/0097-easy-adoption-relay-and-rr2.md)
 
 ## เลือกทางที่รายงานจะมาถึงคุณ
