@@ -60,7 +60,12 @@ let viewOverride: ReportView | null = null;
 /** Rule texts added to the mocked `rule_texts` answer, for tests that need a timeline selector's. */
 let extraTexts: Record<string, RuleText> = {};
 let headerOverride: ReportHeader | null = null;
-let linksOverride: { repository: string; code: string; commit: string | null; discussions: string } | null = null;
+let linksOverride: {
+  repository: string;
+  code: string;
+  commit: string | null;
+  discussions: string;
+} | null = null;
 // Carried fix (b): a `code_links` call that never resolves, so `links` stays `null` — the same shape
 // the UI sees while the call is still in flight or after it failed.
 let linksNeverResolve = false;

@@ -367,7 +367,10 @@ mod tests {
     #[test]
     fn discussions_url_is_fixed_and_fits_in_a_qr_code() {
         let url = discussions_url();
-        assert_eq!(url, "https://github.com/aeterna/aeterna-rongroi/discussions");
+        assert_eq!(
+            url,
+            "https://github.com/aeterna/aeterna-rongroi/discussions"
+        );
         assert!(crate::qr::svg(&url).is_some());
     }
 }
