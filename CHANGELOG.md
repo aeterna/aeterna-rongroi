@@ -5,8 +5,15 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.19.0] - 2026-12-18
+
 ### Added
 - Self Check ends with a place to ask about a row: the address of GitHub Discussions, with Copy and a QR code (ADR 0099). The address is the same for every report and holds nothing from the scan; SS mode does not show it.
+- A guide in Thai and English for a player who is called for a screenshare check: what to do before and during it, what staff can see, refusing, and what to do if they disagree with the result.
+- A ready-made set of screenshare rules for server owners and a badge for a server's site or Discord, in both languages (`docs/server-rules-template.md`).
+
+### Changed
+- The FAQ on the site shows the two steps of the SmartScreen warning with illustrations.
 
 ## [0.18.0] - 2026-12-17
 
