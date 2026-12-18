@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<!-- SPDX-FileCopyrightText: 2026 aeterna-rongroi contributors -->
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!-- Part of aeterna-rongroi, a cheat-detection tool. Using it to evade detection is out of scope — see AGENTS.md. -->
+<!-- An English page for players called for a FiveM screenshare (SS) check. Plain HTML and the shared stylesheet; no script, no tracker, nothing loaded from another host. Every claim here also stands in docs/screenshare-guide.md. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Called for an SS in FiveM? A guide for players | aeterna-rongroi</title>
+<meta name="description" content="What to prepare for a FiveM screenshare (SS) check, what staff can see, whether you can refuse, and what to do if you disagree with the result.">
+<link rel="canonical" href="https://aeterna.github.io/aeterna-rongroi/en/fivem-ss-player/">
+<link rel="alternate" hreflang="th" href="https://aeterna.github.io/aeterna-rongroi/fivem-ss-player/">
+<link rel="alternate" hreflang="en" href="https://aeterna.github.io/aeterna-rongroi/en/fivem-ss-player/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Called for an SS in FiveM? A guide for players">
+<meta property="og:description" content="What to prepare for a FiveM screenshare (SS) check, what staff can see, whether you can refuse, and what to do if you disagree with the result.">
+<meta property="og:url" content="https://aeterna.github.io/aeterna-rongroi/en/fivem-ss-player/">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://aeterna.github.io/aeterna-rongroi/og.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="aeterna-rongroi, a free FiveM PC check that shows evidence and leaves the decision to a person">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#a9d8ff">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../styles.css">
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@type": "Article",
+"headline": "Called for an SS in FiveM? A guide for players",
+"inLanguage": "en",
+"url": "https://aeterna.github.io/aeterna-rongroi/en/fivem-ss-player/",
+"about": { "@type": "SoftwareApplication", "name": "aeterna-rongroi", "url": "https://aeterna.github.io/aeterna-rongroi/en/" }
+}
+</script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../">aeterna-rongroi<small>traces</small></a>
+    <nav class="lang" aria-label="Language"><a href="../">Home</a><a href="../../fivem-ss-player/" hreflang="th" lang="th">ไทย</a></nav>
+  </div>
+  <div class="ruler" aria-hidden="true"></div>
+</header>
+
+<main class="wrap">
+  <h1>Called for an SS? What to do</h1>
+  <p class="lead">An SS is a PC check during a screenshare, with the server's staff watching along with you. This page covers the player's side when the server uses aeterna-rongroi.</p>
+  <div class="buttons">
+    <a class="btn primary" href="{{rongroi.release_url}}">
+      <svg class="icon" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      Download · version {{rongroi.version}}
+    </a>
+    <a class="btn secondary" href="https://github.com/aeterna/aeterna-rongroi/blob/dev/docs/screenshare-guide.md">
+      <svg class="icon" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+      Full SS guide
+    </a>
+  </div>
+
+  <section>
+    <h2>Before you share your screen</h2>
+    <ul>
+      <li>Close chats, email and any private window you do not want others to see.</li>
+      <li>Ask staff which program they will use and where the server's SS rules are written.</li>
+      <li>Download the program yourself from the <a href="https://github.com/aeterna/aeterna-rongroi/releases">Releases page</a>. Do not open a file someone sends you.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>During the SS</h2>
+    <ol class="steps">
+      <li><strong>Check the file before opening it</strong>Compare its SHA256 with SHA256SUMS on the release page. If they differ, stop.</li>
+      <li><strong>Choose SS mode</strong>Click "Screenshare check (SS mode)".</li>
+      <li><strong>Read the consent screen yourself</strong>You are the one who agrees, not the staff.</li>
+      <li><strong>Look at the report header</strong>It must say official build. If it says UNOFFICIAL BUILD, the result means nothing.</li>
+      <li><strong>Read it together</strong>Every found row lists ordinary things that also produce it. Ask staff to read that part too.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>What staff can see</h2>
+    <p>SS mode shows the rows that matched a rule and the timeline its consent screen names. Your user folder in paths is replaced with %USERPROFILE%. The program's own code has no network code, so the report is not sent anywhere by itself. Staff do see everything on the screen you share. Details are in <a href="https://github.com/aeterna/aeterna-rongroi/blob/main/PRIVACY.md">PRIVACY.md</a>.</p>
+  </section>
+
+  <section>
+    <h2>Can I refuse?</h2>
+    <p>You can refuse the check, and you can refuse administrator rights. Without administrator rights the scan still runs, with more checks shown as "not measured". What the server does after a refusal is the server's own rule; the program has no part in it.</p>
+  </section>
+
+  <section>
+    <h2>If you disagree with the result</h2>
+    <ol class="steps">
+      <li><strong>Ask which row it rests on</strong>Every row says where its evidence came from.</li>
+      <li><strong>Read the ordinary causes under that row</strong>Then explain it to staff from the same information.</li>
+      <li><strong>Think a rule is wrong?</strong>Tell us on <a href="https://github.com/aeterna/aeterna-rongroi/discussions">GitHub Discussions</a>. Remove personal data before you post.</li>
+    </ol>
+    <p>aeterna-rongroi shows evidence for people to read. It does not decide who cheated, and it does not confirm that a PC is clean.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="ruler" aria-hidden="true"></div>
+  <div class="wrap">
+    <p><em>rongroi</em> (ร่องรอย) is Thai for "traces" · Code GPL-3.0-or-later · Rules CC-BY-SA-4.0 · Anuphan and Mali typefaces (OFL-1.1)</p>
+    <p>This page has no tracker, no cookie, and loads nothing from another site.</p>
+    <p><a href="https://github.com/aeterna/aeterna-rongroi">GitHub</a> · <a href="https://github.com/aeterna/aeterna-rongroi/releases">Releases</a> · <a href="https://github.com/aeterna/aeterna-rongroi/discussions">Discussions</a> · <a href="https://discord.gg/eZ8CNrGe2b">Discord</a> · <a href="https://github.com/aeterna/aeterna-rongroi/blob/dev/PRIVACY.md">Privacy</a></p>
+    <p>Want a custom system for your server? → <a href="https://aeterna.github.io/works/?ref=rongroi">AETERNA Works</a></p>
+    <p>Free FiveM scripts you can audit before they reach your server, including the Rongroi server kit (nakara_rongroi) → <a href="https://aeterna.github.io/nakara-oss/?ref=rongroi">nakara-oss</a></p>
+  </div>
+</footer>
+</body>
+</html>
