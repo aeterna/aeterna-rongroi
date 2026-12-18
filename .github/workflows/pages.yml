@@ -63,7 +63,10 @@ jobs:
           persist-credentials: false
       - name: Install the toolchain pinned in rust-toolchain.toml
         run: rustup toolchain install
-      - uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2.9.2
+      # zizmor flags a cache in any workflow with a `release` trigger. This job does not run on that event
+      # (`if` above), nothing here runs on pull requests, and a pull request's cache stays in its own ref's
+      # scope, so the only caches this job can restore were written by runs on a permanent branch.
+      - uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2.9.2 # zizmor: ignore[cache-poisoning]
         with:
           save-if: ${{ github.ref == 'refs/heads/dev' }}
       - name: Download the release list and the latest release's SHA256SUMS

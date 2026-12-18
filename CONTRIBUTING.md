@@ -47,6 +47,20 @@ root `Cargo.toml` does **not** reach `fuzz/`. `fuzz/Cargo.toml` repeats the `evt
 A patch added in one place and not the other would leave the fuzz targets exercising a different
 dependency from the one the product ships — a green gate over code nobody runs.
 
+### Changing a workflow
+
+The `workflows` job in `ci.yml` checks everything under `.github/` on every pull request. Run the same from
+the repository root, with the versions that job pins:
+
+```bash
+actionlint                                    # needs shellcheck on PATH: without it, scripts are skipped silently
+uvx zizmor@1.33.1 --offline --strict-collection --min-severity medium .
+```
+
+Fix a finding rather than silencing it. When one does not apply, ignore that line only
+(`# zizmor: ignore[<audit>]`) and say why in a comment above it. A GitHub runner label that actionlint does not
+know yet goes in `.github/actionlint.yaml`.
+
 ### Re-syncing the vendored `evtx`
 
 `third_party/evtx/` is the `evtx` crate's source with four patches applied: an allocation sized from a
