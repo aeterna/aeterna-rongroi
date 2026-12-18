@@ -3,6 +3,8 @@
 For a server owner who wants players to send a PC check to staff with **Rongroi Connect**. Rongroi shows evidence for
 your staff to read. It never says a PC is clean and never kicks or bans anyone (ADR 0002).
 
+Ready-made SS rules and a badge for your server: [server-rules-template.md](server-rules-template.md)
+
 Thai: [server-quickstart.th.md](server-quickstart.th.md) · Design: [ADR 0097](adr/0097-easy-adoption-relay-and-rr2.md)
 
 ## Choose how reports reach you

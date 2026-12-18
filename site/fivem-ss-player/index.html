@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<!-- SPDX-FileCopyrightText: 2026 aeterna-rongroi contributors -->
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!-- Part of aeterna-rongroi, a cheat-detection tool. Using it to evade detection is out of scope — see AGENTS.md. -->
+<!-- A Thai page for players called for a FiveM screenshare (SS) check. Plain HTML and the shared stylesheet; no script, no tracker, nothing loaded from another host. Every claim here also stands in docs/screenshare-guide.md. -->
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>โดนเรียก SS ใน FiveM ต้องทำอะไรบ้าง คู่มือสำหรับผู้เล่น | aeterna-rongroi</title>
+<meta name="description" content="โดนเรียก SS ใน FiveM ต้องเตรียมอะไร staff เห็นอะไรบ้าง ปฏิเสธได้ไหม และถ้าไม่เห็นด้วยกับผลต้องทำยังไง">
+<link rel="canonical" href="https://aeterna.github.io/aeterna-rongroi/fivem-ss-player/">
+<link rel="alternate" hreflang="th" href="https://aeterna.github.io/aeterna-rongroi/fivem-ss-player/">
+<link rel="alternate" hreflang="en" href="https://aeterna.github.io/aeterna-rongroi/en/fivem-ss-player/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="โดนเรียก SS ใน FiveM ต้องทำอะไรบ้าง คู่มือสำหรับผู้เล่น">
+<meta property="og:description" content="โดนเรียก SS ใน FiveM ต้องเตรียมอะไร staff เห็นอะไรบ้าง ปฏิเสธได้ไหม และถ้าไม่เห็นด้วยกับผลต้องทำยังไง">
+<meta property="og:url" content="https://aeterna.github.io/aeterna-rongroi/fivem-ss-player/">
+<meta property="og:locale" content="th_TH">
+<meta property="og:image" content="https://aeterna.github.io/aeterna-rongroi/og.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="aeterna-rongroi โปรแกรมเช็คเครื่อง FiveM ฟรี แสดงหลักฐาน ไม่ตัดสินแทนคน">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#a9d8ff">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../styles.css">
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@type": "Article",
+"headline": "โดนเรียก SS ใน FiveM ต้องทำอะไรบ้าง คู่มือสำหรับผู้เล่น",
+"inLanguage": "th",
+"url": "https://aeterna.github.io/aeterna-rongroi/fivem-ss-player/",
+"about": { "@type": "SoftwareApplication", "name": "aeterna-rongroi", "url": "https://aeterna.github.io/aeterna-rongroi/" }
+}
+</script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../">aeterna-rongroi<small>ร่องรอย</small></a>
+    <nav class="lang" aria-label="ภาษา"><a href="../">หน้าแรก</a><a href="../en/fivem-ss-player/" hreflang="en" lang="en">English</a></nav>
+  </div>
+  <div class="ruler" aria-hidden="true"></div>
+</header>
+
+<main class="wrap">
+  <h1>โดนเรียก SS ต้องทำอะไรบ้าง</h1>
+  <p class="lead">SS คือการเช็คเครื่องระหว่างแชร์หน้าจอ โดยมี staff ของเซิร์ฟดูไปพร้อมกับคุณ หน้านี้บอกขั้นตอนของฝั่งผู้เล่นเมื่อเซิร์ฟใช้ aeterna-rongroi</p>
+  <div class="buttons">
+    <a class="btn primary" href="{{rongroi.release_url}}">
+      <svg class="icon" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      ดาวน์โหลด · รุ่น {{rongroi.version}}
+    </a>
+    <a class="btn secondary" href="https://github.com/aeterna/aeterna-rongroi/blob/dev/docs/screenshare-guide.th.md">
+      <svg class="icon" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+      คู่มือ SS ฉบับเต็ม
+    </a>
+  </div>
+
+  <section>
+    <h2>ก่อนแชร์หน้าจอ</h2>
+    <ul>
+      <li>ปิดแชท อีเมล และหน้าต่างส่วนตัวที่ไม่อยากให้คนอื่นเห็น</li>
+      <li>ถาม staff ก่อนว่าจะใช้โปรแกรมอะไร และกฎของเซิร์ฟเรื่อง SS อยู่ตรงไหน</li>
+      <li>โหลดโปรแกรมเองจาก<a href="https://github.com/aeterna/aeterna-rongroi/releases">หน้า Releases</a> อย่าเปิดไฟล์ที่คนอื่นส่งมาให้</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>ระหว่าง SS</h2>
+    <ol class="steps">
+      <li><strong>เช็คไฟล์ก่อนเปิด</strong>เทียบ SHA256 ของไฟล์กับ SHA256SUMS ในหน้า release ถ้าไม่ตรงให้หยุด</li>
+      <li><strong>เลือกโหมด SS</strong>กด "ตรวจระหว่างแชร์หน้าจอ (โหมด SS)"</li>
+      <li><strong>อ่านหน้ายินยอมเอง</strong>คุณเป็นคนกดยินยอม ไม่ใช่ staff</li>
+      <li><strong>ดูหัวรายงาน</strong>ต้องขึ้นว่า build ทางการ ถ้าขึ้น UNOFFICIAL BUILD ผลใช้ไม่ได้</li>
+      <li><strong>อ่านไปพร้อมกัน</strong>ทุกแถวที่เจอมีรายการเรื่องปกติที่ทำให้เกิดผลแบบเดียวกัน ขอให้ staff อ่านส่วนนั้นด้วย</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>staff เห็นอะไรบ้าง</h2>
+    <p>โหมด SS แสดงแถวที่ตรงกับ rule และเส้นเวลาตามที่หน้ายินยอมบอกไว้ ชื่อโฟลเดอร์ผู้ใช้ใน path ถูกแทนด้วย %USERPROFILE% โค้ดของโปรแกรมไม่มีส่วนที่ต่อเน็ต รายงานจึงไม่ถูกส่งไปไหนเอง แต่ staff เห็นทุกอย่างที่อยู่บนหน้าจอที่คุณแชร์ รายละเอียดอยู่ใน <a href="https://github.com/aeterna/aeterna-rongroi/blob/main/PRIVACY.md">PRIVACY.md</a></p>
+  </section>
+
+  <section>
+    <h2>ปฏิเสธได้ไหม</h2>
+    <p>ปฏิเสธได้ทั้งการตรวจและการเปิดด้วยสิทธิ์ผู้ดูแลระบบ ถ้าไม่ให้สิทธิ์ผู้ดูแลระบบ โปรแกรมยังตรวจได้ แต่จะมีข้อที่ขึ้นว่า "ยังไม่ได้วัด" มากขึ้น ส่วนปฏิเสธแล้วเซิร์ฟจะทำอย่างไรต่อ เป็นกฎของแต่ละเซิร์ฟ โปรแกรมไม่เกี่ยว</p>
+  </section>
+
+  <section>
+    <h2>ถ้าไม่เห็นด้วยกับผล</h2>
+    <ol class="steps">
+      <li><strong>ถามว่าอ้างแถวไหน</strong>แต่ละแถวบอกที่มาของหลักฐานไว้</li>
+      <li><strong>ดูเรื่องปกติใต้แถวนั้น</strong>แล้วอธิบายกับ staff จากข้อมูลเดียวกัน</li>
+      <li><strong>คิดว่า rule เจอผิด</strong>แจ้งได้ที่ <a href="https://github.com/aeterna/aeterna-rongroi/discussions">GitHub Discussions</a> ลบข้อมูลส่วนตัวออกก่อนโพสต์</li>
+    </ol>
+    <p>aeterna-rongroi แสดงหลักฐานให้คนอ่าน ไม่ได้ตัดสินว่าใครโกง และไม่ได้ยืนยันว่าเครื่องไหนสะอาด</p>
+    <p>อยากรู้ก่อนว่าเครื่องมีอะไร? อ่าน<a href="../fivem-pc-check/">วิธีเช็คเครื่องตัวเอง</a></p>
+  </section>
+</main>
+
+<footer>
+  <div class="ruler" aria-hidden="true"></div>
+  <div class="wrap">
+    <p><em>rongroi</em> (ร่องรอย) แปลว่า "traces" · โค้ด GPL-3.0-or-later · rule CC-BY-SA-4.0 · ฟอนต์ Anuphan และ Mali (OFL-1.1)</p>
+    <p>หน้านี้ไม่มี tracker ไม่มี cookie และไม่โหลดอะไรจากเว็บอื่น</p>
+    <p><a href="https://github.com/aeterna/aeterna-rongroi">GitHub</a> · <a href="https://github.com/aeterna/aeterna-rongroi/releases">Releases</a> · <a href="https://github.com/aeterna/aeterna-rongroi/discussions">Discussions</a> · <a href="https://discord.gg/eZ8CNrGe2b">Discord</a> · <a href="https://github.com/aeterna/aeterna-rongroi/blob/dev/PRIVACY.md">ความเป็นส่วนตัว</a></p>
+    <p>อยากได้ระบบเฉพาะสำหรับเซิร์ฟของคุณ? → <a href="https://aeterna.github.io/works/?ref=rongroi">AETERNA Works</a></p>
+    <p>สคริปต์ FiveM ฟรีที่ตรวจได้ก่อนลงเซิร์ฟ รวมตัวต่อ Rongroi ฝั่งเซิร์ฟ (nakara_rongroi) → <a href="https://aeterna.github.io/nakara-oss/?ref=rongroi">nakara-oss</a></p>
+  </div>
+</footer>
+</body>
+</html>

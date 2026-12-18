@@ -8,7 +8,7 @@
 
 **แสดงหลักฐานตามจริง — ไม่มีวันบอกว่าเครื่อง "สะอาด"**
 
-[![Release](https://img.shields.io/badge/Release-0.18.0-0869b0?style=flat-square&logo=windows)](https://github.com/aeterna/aeterna-rongroi/releases)
+[![Release](https://img.shields.io/badge/Release-0.19.0-0869b0?style=flat-square&logo=windows)](https://github.com/aeterna/aeterna-rongroi/releases)
 [![Rules](https://img.shields.io/badge/Forensic_Rules-85-6a4fe0?style=flat-square)](docs/rules-reference.th.md)
 [![Privacy](https://img.shields.io/badge/Network_Code-0%25_Offline-166534?style=flat-square)](PRIVACY.md)
 [![License](https://img.shields.io/badge/License-GPL--3.0-f4c430?style=flat-square)](LICENSE)
@@ -20,16 +20,16 @@
 
 <a href="https://aeterna.github.io/aeterna-rongroi/"><img src="site/og.png" width="720" alt="aeterna-rongroi โปรแกรมเช็คโปร FiveM ฟรี ทำงาน offline แสดงหลักฐาน ไม่ตัดสินแทนคน"></a>
 
-### [⬇ ดาวน์โหลดแอป (Windows, 0.18.0)](https://github.com/aeterna/aeterna-rongroi/releases/download/v2026.12.17-0.18.0/aeterna-rongroi-0.18.0-windows-x64.exe)
+### [⬇ ดาวน์โหลดแอป (Windows, 0.19.0)](https://github.com/aeterna/aeterna-rongroi/releases/download/v2026.12.18-0.19.0/aeterna-rongroi-0.19.0-windows-x64.exe)
 
-ไฟล์เดียว ไม่ต้องติดตั้ง ไม่ต่อเน็ต · [ไฟล์ทั้งหมดและ SHA256SUMS](https://github.com/aeterna/aeterna-rongroi/releases/tag/v2026.12.17-0.18.0)
+ไฟล์เดียว ไม่ต้องติดตั้ง ไม่ต่อเน็ต · [ไฟล์ทั้งหมดและ SHA256SUMS](https://github.com/aeterna/aeterna-rongroi/releases/tag/v2026.12.18-0.19.0)
 
 </div>
 
 > [!WARNING]
 > **ยังเป็นรุ่นทดลอง (pre-alpha)** ตอนนี้โปรแกรมตรวจด้วย rule ทั้งหมด 85 ตัว จาก collector 27 ตัว เกือบทั้งหมดยังอยู่ในสถานะทดลอง (experimental) และยังไม่ได้ผ่านการสอบทานกับเครื่องจริงมากพอ ห้ามแบนผู้เล่นโดยอาศัยรายงานนี้เพียงอย่างเดียว และห้ามใช้โปรแกรมนี้เพื่อรับรองว่าเครื่อง "สะอาด"
 
-**รุ่นล่าสุด: [0.18.0](https://github.com/aeterna/aeterna-rongroi/releases/tag/v2026.12.17-0.18.0)**, 17 ธันวาคม 2026.
+**รุ่นล่าสุด: [0.19.0](https://github.com/aeterna/aeterna-rongroi/releases/tag/v2026.12.18-0.19.0)**, 18 ธันวาคม 2026.
 
 **โปรแกรมตรวจเครื่อง (PC check) สำหรับชุมชน FiveM แบบ open-source ทำงาน offline** มองหาร่องรอยที่โปรโกงทิ้งไว้บนเครื่อง Windows และการตั้งค่าเครื่องที่เปิดทางให้โกงได้ง่าย แล้วแสดงหลักฐานพร้อมที่มาทางเทคนิคให้คนดู **ไม่มีวันบอกว่าเครื่อง "สะอาด"**
 
@@ -42,7 +42,7 @@
 ## ⚡ เริ่มต้นใช้งานด่วน
 
 ### 1. แอปแบบหน้าต่าง Desktop (แนะนำ)
-1. ดาวน์โหลดไฟล์ `aeterna-rongroi-0.18.0-windows-x64.exe` จาก [Official Releases](https://github.com/aeterna/aeterna-rongroi/releases)
+1. ดาวน์โหลดไฟล์ `aeterna-rongroi-0.19.0-windows-x64.exe` จาก [Official Releases](https://github.com/aeterna/aeterna-rongroi/releases)
 2. เปิดใช้งานได้ทันที (ไม่ต้องติดตั้ง เป็นไฟล์เดี่ยว portable ทำงาน offline 100% ปลอดภัย)
 3. เลือก **ตรวจเครื่องตัวเอง (Self Check)** หรือ **โหมดแชร์หน้าจอ (SS Mode)** สำหรับให้แอดมินตรวจ
 4. สลับดูระหว่าง **สรุปภาพรวม (Overview Summary)** สำหรับคนทั่วไปพร้อมปุ่มส่งให้ AI ช่วยวิเคราะห์ และ **รายงานฉบับเต็ม (Detailed Report)** สำหรับหลักฐานเชิงลึก
@@ -50,11 +50,11 @@
 ### 2. แบบบรรทัดคำสั่ง Standalone CLI (สำหรับเครื่องที่ไม่มี WebView)
 เปิด Command Prompt (`cmd`) แล้วรัน:
 ```bat
-.\aeterna-rongroi-cli-0.18.0-windows-x64.exe scan --mode self --lang th
+.\aeterna-rongroi-cli-0.19.0-windows-x64.exe scan --mode self --lang th
 ```
 สำหรับการตรวจผ่านการแชร์หน้าจอพร้อมซ่อน path ผู้ใช้:
 ```bat
-.\aeterna-rongroi-cli-0.18.0-windows-x64.exe scan --mode ss --lang th
+.\aeterna-rongroi-cli-0.19.0-windows-x64.exe scan --mode ss --lang th
 ```
 
 ---

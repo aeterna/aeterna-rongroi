@@ -52,7 +52,7 @@
     "mainEntity": [
       { "@type": "Question", "name": "ใช้ฟรีไหม", "acceptedAnswer": { "@type": "Answer", "text": "ฟรี เป็น open-source ภายใต้สัญญาอนุญาต GPL-3.0-or-later ส่วน rule ใช้ CC-BY-SA-4.0" } },
       { "@type": "Question", "name": "ส่งข้อมูลเครื่องผมออกไปไหนไหม", "acceptedAnswer": { "@type": "Answer", "text": "โค้ดของโปรแกรมไม่ส่งอะไรออกไปเลย รุ่นที่มีหน้าต่างใช้ Microsoft WebView2 ซึ่งเป็นส่วนหนึ่งของ Windows และอาจส่งข้อมูลวินิจฉัยของ Windows ตามการตั้งค่า Windows ของคุณ ถ้าไม่อยากให้มีส่วนนี้ ใช้รุ่นบรรทัดคำสั่ง (CLI) ซึ่งไม่ใช้ WebView2 รายละเอียดอยู่ใน <a href=\"https://github.com/aeterna/aeterna-rongroi/blob/dev/PRIVACY.md\">PRIVACY.md</a>" } },
-      { "@type": "Question", "name": "ทำไม Windows ขึ้นเตือนตอนเปิด", "acceptedAnswer": { "@type": "Answer", "text": "เพราะรุ่นนี้ยังไม่ได้เซ็นโค้ด ให้เช็ค hash ตามขั้นที่ 2 ก่อนเปิดเสมอ และอย่าปิด SmartScreen ทั้งเครื่อง" } },
+      { "@type": "Question", "name": "ทำไม Windows ขึ้นเตือนตอนเปิด", "acceptedAnswer": { "@type": "Answer", "text": "เพราะรุ่นนี้ยังไม่ได้เซ็นโค้ด Windows จึงยังไม่รู้จักผู้เผยแพร่ ให้เช็ค hash ตามขั้นที่ 2 ก่อนเปิดเสมอ ถ้า hash ตรง กด More info แล้วกด Run anyway ถ้าไม่มีปุ่ม Run anyway ให้ถามคนที่ดูแลเครื่อง และอย่าปิด SmartScreen ทั้งเครื่อง" } },
       { "@type": "Question", "name": "ต้องใช้สิทธิ์ผู้ดูแลระบบ (admin) ไหม", "acceptedAnswer": { "@type": "Answer", "text": "ไม่บังคับ สแกนได้โดยไม่มีสิทธิ์ admin แต่บางข้อจะขึ้นว่า \"ยังไม่ได้วัด\" และรายงานจะบอกจำนวนไว้" } },
       { "@type": "Question", "name": "จับโปรได้ทุกตัวไหม", "acceptedAnswer": { "@type": "Answer", "text": "ไม่ได้ โปรแกรมแสดงร่องรอยที่เหลืออยู่บนเครื่องเท่านั้น โปรบนเครื่องที่สอง (DMA) และเมนูที่ซ่อนจากการแชร์หน้าจอ จะมองไม่เห็น แสดงได้แค่ร่องรอยที่ฮาร์ดแวร์ทิ้งไว้บนเครื่องนี้ ไม่ใช่ตัวโปร" } },
       { "@type": "Question", "name": "บอกได้ไหมว่าเครื่องนี้สะอาด", "acceptedAnswer": { "@type": "Answer", "text": "ไม่ได้ และจะไม่มีวันบอก การไม่เจออะไรไม่ได้แปลว่าไม่มีอะไร" } },
@@ -365,7 +365,15 @@
     <h2>คำถามที่พบบ่อย</h2>
     <details><summary>ใช้ฟรีไหม</summary><p>ฟรี เป็น open-source ภายใต้สัญญาอนุญาต GPL-3.0-or-later ส่วน rule ใช้ CC-BY-SA-4.0</p></details>
     <details><summary>ส่งข้อมูลเครื่องผมออกไปไหนไหม</summary><p>โค้ดของโปรแกรมไม่ส่งอะไรออกไปเลย รุ่นที่มีหน้าต่างใช้ Microsoft WebView2 ซึ่งเป็นส่วนหนึ่งของ Windows และอาจส่งข้อมูลวินิจฉัยของ Windows ตามการตั้งค่า Windows ของคุณ ถ้าไม่อยากให้มีส่วนนี้ ใช้รุ่นบรรทัดคำสั่ง (CLI) ซึ่งไม่ใช้ WebView2 รายละเอียดอยู่ใน <a href="https://github.com/aeterna/aeterna-rongroi/blob/dev/PRIVACY.md">PRIVACY.md</a></p></details>
-    <details><summary>ทำไม Windows ขึ้นเตือนตอนเปิด</summary><p>เพราะรุ่นนี้ยังไม่ได้เซ็นโค้ด ให้เช็ค hash ตามขั้นที่ 2 ก่อนเปิดเสมอ และอย่าปิด SmartScreen ทั้งเครื่อง</p></details>
+    <details><summary>ทำไม Windows ขึ้นเตือนตอนเปิด</summary><p>เพราะรุ่นนี้ยังไม่ได้เซ็นโค้ด Windows จึงยังไม่รู้จักผู้เผยแพร่ ให้เช็ค hash ตามขั้นที่ 2 ก่อนเปิดเสมอ ถ้า hash ตรง กด More info แล้วกด Run anyway ถ้าไม่มีปุ่ม Run anyway ให้ถามคนที่ดูแลเครื่อง และอย่าปิด SmartScreen ทั้งเครื่อง</p></details>
+    <!-- The pictures have their own box: the FAQPage JSON-LD above must say exactly what each answer says (xtask site test). -->
+    <details class="smartscreen-help"><summary>ดูภาพทีละขั้น: More info แล้ว Run anyway</summary>
+      <ol class="smartscreen-steps">
+        <li><p>กด <strong>More info</strong></p><img src="smartscreen-step1.svg" width="560" height="400" loading="lazy" alt="ภาพประกอบหน้าต่าง Windows protected your PC ที่วงลิงก์ More info ไว้"></li>
+        <li><p>ดูว่าชื่อไฟล์ขึ้นต้นด้วย aeterna-rongroi แล้วกด <strong>Run anyway</strong></p><img src="smartscreen-step2.svg" width="560" height="400" loading="lazy" alt="ภาพประกอบหน้าต่างเดิมหลังกด More info มีชื่อไฟล์ Unknown publisher และวงปุ่ม Run anyway ไว้"></li>
+      </ol>
+      <p>ถ้าไม่มีปุ่ม Run anyway หรือขึ้นข้อความว่าบล็อกเลย แปลว่าเครื่องนี้ตั้งให้บล็อกแอปที่ Windows ยังไม่รู้จัก ให้ถามคนที่ดูแลเครื่อง อย่าปิด SmartScreen ทั้งเครื่อง</p>
+      <p class="smartscreen-note">ภาพวาดประกอบ ไม่ใช่ภาพหน้าจอจริง</p></details>
     <details><summary>ต้องใช้สิทธิ์ผู้ดูแลระบบ (admin) ไหม</summary><p>ไม่บังคับ สแกนได้โดยไม่มีสิทธิ์ admin แต่บางข้อจะขึ้นว่า "ยังไม่ได้วัด" และรายงานจะบอกจำนวนไว้</p></details>
     <details><summary>จับโปรได้ทุกตัวไหม</summary><p>ไม่ได้ โปรแกรมแสดงร่องรอยที่เหลืออยู่บนเครื่องเท่านั้น โปรบนเครื่องที่สอง (DMA) และเมนูที่ซ่อนจากการแชร์หน้าจอ จะมองไม่เห็น แสดงได้แค่ร่องรอยที่ฮาร์ดแวร์ทิ้งไว้บนเครื่องนี้ ไม่ใช่ตัวโปร</p></details>
     <details><summary>บอกได้ไหมว่าเครื่องนี้สะอาด</summary><p>ไม่ได้ และจะไม่มีวันบอก การไม่เจออะไรไม่ได้แปลว่าไม่มีอะไร</p></details>
