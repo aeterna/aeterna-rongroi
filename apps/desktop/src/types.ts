@@ -534,11 +534,12 @@ export interface RuleText {
   files: RuleFiles;
 }
 
-/** Where this binary's code can be read (ADR 0045). `commit` is set for an official build only. */
+/** Where this binary's code can be read (ADR 0045), and where to ask about a report (ADR 0099). `commit` is set for an official build only. */
 export interface CodeLinks {
   repository: string;
   code: string;
   commit: string | null;
+  discussions: string;
 }
 
 /** What the window shows about a saved record once it is built (ADR 0073, ADR 0089 §5). */

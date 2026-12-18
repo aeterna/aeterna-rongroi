@@ -60,7 +60,12 @@ let viewOverride: ReportView | null = null;
 /** Rule texts added to the mocked `rule_texts` answer, for tests that need a timeline selector's. */
 let extraTexts: Record<string, RuleText> = {};
 let headerOverride: ReportHeader | null = null;
-let linksOverride: { repository: string; code: string; commit: string | null } | null = null;
+let linksOverride: {
+  repository: string;
+  code: string;
+  commit: string | null;
+  discussions: string;
+} | null = null;
 // Carried fix (b): a `code_links` call that never resolves, so `links` stays `null` — the same shape
 // the UI sees while the call is still in flight or after it failed.
 let linksNeverResolve = false;
@@ -142,7 +147,14 @@ beforeEach(async () => {
         if (linksFail) {
           throw new Error("refused");
         }
-        return linksOverride ?? { repository: REPOSITORY, code: REPOSITORY, commit: null };
+        return (
+          linksOverride ?? {
+            repository: REPOSITORY,
+            code: REPOSITORY,
+            commit: null,
+            discussions: `${REPOSITORY}/discussions`,
+          }
+        );
       case "relaunch_full":
         return "failed";
       case "build_saved_record": {
@@ -1024,7 +1036,12 @@ describe("App", () => {
         return {};
       }
       if (cmd === "code_links") {
-        return { repository: REPOSITORY, code: REPOSITORY, commit: null };
+        return {
+          repository: REPOSITORY,
+          code: REPOSITORY,
+          commit: null,
+          discussions: `${REPOSITORY}/discussions`,
+        };
       }
       if (cmd === "build_saved_record") {
         // The record is built with the same answer the view is (ADR 0073).
@@ -1211,6 +1228,7 @@ describe("App", () => {
       repository: REPOSITORY,
       code: `${REPOSITORY}/tree/${COMMIT}`,
       commit: COMMIT,
+      discussions: `${REPOSITORY}/discussions`,
     };
     stubClipboard("ok");
     render(<App />);
@@ -1248,7 +1266,12 @@ describe("App", () => {
     };
     headerOverride = official;
     viewOverride = { ...selfView, header: official };
-    linksOverride = { repository: REPOSITORY, code: REPOSITORY, commit: null };
+    linksOverride = {
+      repository: REPOSITORY,
+      code: REPOSITORY,
+      commit: null,
+      discussions: `${REPOSITORY}/discussions`,
+    };
     render(<App />);
     fireEvent.click(await screen.findByText("Check my own PC"));
     fireEvent.click(await screen.findByLabelText("Show technical details for every row"));
@@ -1301,6 +1324,7 @@ describe("App", () => {
       repository: REPOSITORY,
       code: `${REPOSITORY}/tree/${COMMIT}`,
       commit: COMMIT,
+      discussions: `${REPOSITORY}/discussions`,
     };
     render(<App />);
     fireEvent.click(await screen.findByText("About & code"));
@@ -1318,7 +1342,12 @@ describe("App", () => {
       ...selfView.header,
       provenance: { ...selfView.header.provenance, official: true, commit: null },
     };
-    linksOverride = { repository: REPOSITORY, code: REPOSITORY, commit: null };
+    linksOverride = {
+      repository: REPOSITORY,
+      code: REPOSITORY,
+      commit: null,
+      discussions: `${REPOSITORY}/discussions`,
+    };
     render(<App />);
     fireEvent.click(await screen.findByText("About & code"));
     expect(

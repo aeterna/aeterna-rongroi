@@ -319,6 +319,13 @@ pub struct CodeLinks {
     pub code: String,
     /// The commit whose code this binary is; `None` unless this is an official build.
     pub commit: Option<String>,
+    /// Where a question about a report can be asked (ADR 0099). The same for every report.
+    pub discussions: String,
+}
+
+/// Fixed GitHub Discussions address for questions after a report (ADR 0099).
+fn discussions_url() -> String {
+    format!("{REPOSITORY_URL}/discussions")
 }
 
 /// Where this binary's code can be read.
@@ -329,6 +336,7 @@ pub fn code_links(state: State<'_, AppState>) -> CodeLinks {
         repository: REPOSITORY_URL.to_owned(),
         code: provenance.code_url(),
         commit: provenance.code_commit().map(str::to_owned),
+        discussions: discussions_url(),
     }
 }
 
@@ -354,5 +362,15 @@ mod tests {
             forwarded_args(args(&["--full", "--full"]), true),
             args(&["--full"])
         );
+    }
+
+    #[test]
+    fn discussions_url_is_fixed_and_fits_in_a_qr_code() {
+        let url = discussions_url();
+        assert_eq!(
+            url,
+            "https://github.com/aeterna/aeterna-rongroi/discussions"
+        );
+        assert!(crate::qr::svg(&url).is_some());
     }
 }

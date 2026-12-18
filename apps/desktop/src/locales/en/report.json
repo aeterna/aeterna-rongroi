@@ -621,5 +621,9 @@
   },
   "skeleton": {
     "loading": "Loading the report"
+  },
+  "ask": {
+    "title": "Is there a row you are unsure about, or think is wrong?",
+    "body": "Ask or tell us on this GitHub page. The page is public: do not post the whole report. The rule's name and the program you think caused it are enough."
   }
 }

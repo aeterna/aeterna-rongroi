@@ -46,7 +46,12 @@ beforeEach(async () => {
       case "age_texts":
         return {};
       case "code_links":
-        return { repository: "https://example.invalid", code: "", commit: null };
+        return {
+          repository: "https://example.invalid",
+          code: "",
+          commit: null,
+          discussions: "https://example.invalid/discussions",
+        };
       default:
         throw new Error(`unexpected command ${cmd}`);
     }
