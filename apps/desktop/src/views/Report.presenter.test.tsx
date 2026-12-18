@@ -44,7 +44,13 @@ beforeEach(async () => {
   vi.mocked(api.reportView).mockResolvedValue(VIEW);
   vi.mocked(api.ruleTexts).mockResolvedValue({});
   vi.mocked(api.ageTexts).mockResolvedValue({});
-  vi.mocked(api.codeLinks).mockResolvedValue({ repository: "r", code: "r", commit: null });
+  vi.mocked(api.codeLinkQr).mockResolvedValue(null);
+  vi.mocked(api.codeLinks).mockResolvedValue({
+    repository: "r",
+    code: "r",
+    commit: null,
+    discussions: "d",
+  });
 });
 
 afterEach(() => {

@@ -22,6 +22,7 @@ import type {
   SsOptions,
 } from "../types";
 import { AiExportButton } from "./AiExportButton";
+import { CodeLink } from "./CodeLink";
 import { CommandPalette, evidenceMatches } from "./CommandPalette";
 import { EvidenceRow } from "./EvidenceRow";
 import { GameWindowsSection } from "./GameWindows";
@@ -457,6 +458,15 @@ export function Report({ mode, options, saved, onBack }: Props) {
           </p>
         )}
       </div>
+
+      {/* Where to ask after a Self Check report (ADR 0099): same words whatever the result, nothing from the scan in the address. */}
+      {mode === "self" && links !== null && (
+        <section className="ask" aria-labelledby="ask-title">
+          <h3 id="ask-title">{t("ask.title")}</h3>
+          <p>{t("ask.body")}</p>
+          <CodeLink text={links.discussions} copy={links.discussions} qr />
+        </section>
+      )}
 
       <button type="button" onClick={onBack}>
         {t("common:actions.back")}
