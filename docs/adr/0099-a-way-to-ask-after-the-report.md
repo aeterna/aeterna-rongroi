@@ -1,6 +1,6 @@
 # ADR 0099 — A way to ask after the report
 
-- Status: proposed — needs the owner's decision before any code
+- Status: accepted (owner, 2026-12-18)
 - Date: 2026-12-18
 - Author: Claude Code - Claude Opus 5.5
 - Related: ADR 0002 (evidence, never a verdict), ADR 0003 (no network code), ADR 0045 (code links without a
