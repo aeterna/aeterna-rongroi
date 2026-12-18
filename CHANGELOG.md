@@ -5,6 +5,9 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+- Self Check ends with a place to ask about a row: the address of GitHub Discussions, with Copy and a QR code (ADR 0099). The address is the same for every report and holds nothing from the scan; SS mode does not show it.
+
 ## [0.18.0] - 2026-12-17
 
 ### Added
