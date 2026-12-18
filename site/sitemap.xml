@@ -31,4 +31,16 @@
     <xhtml:link rel="alternate" hreflang="th" href="https://aeterna.github.io/aeterna-rongroi/pc-check-vs-anticheat/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://aeterna.github.io/aeterna-rongroi/en/pc-check-vs-anticheat/"/>
   </url>
+  <url>
+    <loc>https://aeterna.github.io/aeterna-rongroi/fivem-ss-player/</loc>
+    <lastmod>{{rongroi.published_date}}</lastmod>
+    <xhtml:link rel="alternate" hreflang="th" href="https://aeterna.github.io/aeterna-rongroi/fivem-ss-player/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aeterna.github.io/aeterna-rongroi/en/fivem-ss-player/"/>
+  </url>
+  <url>
+    <loc>https://aeterna.github.io/aeterna-rongroi/en/fivem-ss-player/</loc>
+    <lastmod>{{rongroi.published_date}}</lastmod>
+    <xhtml:link rel="alternate" hreflang="th" href="https://aeterna.github.io/aeterna-rongroi/fivem-ss-player/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aeterna.github.io/aeterna-rongroi/en/fivem-ss-player/"/>
+  </url>
 </urlset>
