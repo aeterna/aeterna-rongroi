@@ -363,7 +363,7 @@ jobs:
   # required check that is skipped never reports. Run the same two commands locally; see CONTRIBUTING.md.
   workflows:
     name: workflows
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
       ACTIONLINT_VERSION: 1.7.12
