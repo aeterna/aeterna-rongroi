@@ -1,4 +1,17 @@
 {
   "version": 1,
-  "leases": []
+  "leases": [
+    {
+      "id": "w2-r5-2ff47a52",
+      "repo": "aeterna-rongroi",
+      "lane": "w2-r5",
+      "host": "win",
+      "scope": [
+        "site/**"
+      ],
+      "plan": "growth-2026-12",
+      "acquired": "2026-12-18T02:40:33Z",
+      "expires": "2026-12-18T06:40:33Z"
+    }
+  ]
 }
