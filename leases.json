@@ -1,4 +1,17 @@
 {
   "version": 1,
-  "leases": []
+  "leases": [
+    {
+      "id": "w2-r4-83057d73",
+      "repo": "aeterna-rongroi",
+      "lane": "w2-r4",
+      "host": "win",
+      "scope": [
+        "apps/desktop/**"
+      ],
+      "plan": "growth-2026-12",
+      "acquired": "2026-12-18T03:44:04Z",
+      "expires": "2026-12-18T07:44:04Z"
+    }
+  ]
 }
