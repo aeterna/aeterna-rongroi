@@ -51,11 +51,12 @@ jobs:
             fi
             changed=$(git diff --name-only HEAD^1 HEAD)
             # docs/assets/ holds the README diagrams `cargo xtask readme-diagram --check` compares, so a
-            # change there is not docs-only.
+            # change there is not docs-only. site/ has tests of its own in xtask (the FAQ and its JSON-LD, the
+            # scan scene, the build): #331 broke one unseen while site/ was on the fast path.
             if ! grep -q -E '^docs/assets/' <<<"$changed" && \
-               ! grep -q -v -E '^(\.github/workflows/pages\.yml|\.github/ISSUE_TEMPLATE/|docs/|site/|LICENSES/|.*\.md$|_typos\.toml$)' <<<"$changed"; then
+               ! grep -q -v -E '^(\.github/workflows/pages\.yml|\.github/ISSUE_TEMPLATE/|docs/|LICENSES/|.*\.md$|_typos\.toml$)' <<<"$changed"; then
               echo "skip=true" >> "$GITHUB_OUTPUT"
-              echo "PR changes only docs/site/text: fast-pass Rust compile and tests."
+              echo "PR changes only docs/text: fast-pass Rust compile and tests."
               exit 0
             fi
           fi
