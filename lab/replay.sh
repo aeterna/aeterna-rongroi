@@ -307,7 +307,7 @@ run_check() {
   # ADR 0076 §1: ledger rows are only meaningful from a check that included the control scan.
   if [[ -n "${RONGROI_LAB_CONTROL:-}" ]]; then
     echo "replay: to print ledger rows, run: cargo xtask lab-check --expect \"$SCEN_DIR/expect.yaml\"" \
-      "--scan \"$RESULTS/scan.json\" --control \"$RONGROI_LAB_CONTROL\" --evidence \"lab/scenarios/$NAME (run $RUN_ID)\" --date $(date -u +%Y-%m-%d)"
+      "--scan \"$RESULTS/scan.json\" --control \"$RONGROI_LAB_CONTROL\" --evidence \"lab/scenarios/$NAME (run $RUN_ID)\" --date $(date -u +%Y-%m-%d) --commit <commit cli.exe was built from>"
   else
     echo "replay: no RONGROI_LAB_CONTROL set; run lab/replay.sh control first and pass its scan.json before recording ledger rows"
   fi

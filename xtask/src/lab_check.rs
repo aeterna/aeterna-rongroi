@@ -37,11 +37,15 @@ pub struct Args {
     #[arg(long)]
     control: Option<PathBuf>,
     /// Ledger evidence text; with every check passing, prints one `measured.csv` row per expected rule.
-    #[arg(long, requires = "date")]
+    #[arg(long, requires_all = ["date", "commit"])]
     evidence: Option<String>,
     /// Run date for the ledger rows, `YYYY-MM-DD`; required with `--evidence`.
     #[arg(long, requires = "evidence")]
     date: Option<String>,
+    /// Commit the tested `cli.exe` was built from, 7 to 40 lowercase hexadecimal digits; required with
+    /// `--evidence`.
+    #[arg(long, requires = "evidence")]
+    commit: Option<String>,
 }
 
 /// A scenario's `expect.yaml`: the rules that must read `found`, the neighbours that must not, the
@@ -194,6 +198,11 @@ pub fn run(root: &Path, args: &Args) -> anyhow::Result<()> {
     {
         bail!("lab-check: --date must be YYYY-MM-DD, got `{date}`");
     }
+    if let Some(commit) = args.commit.as_deref()
+        && !crate::measured::is_commit_hash(commit)
+    {
+        bail!("lab-check: --commit must be 7 to 40 lowercase hexadecimal digits, got `{commit}`");
+    }
     let known = rule_ids(root)?;
     let expect = parse_expect(&read(&args.expect)?)?;
     validate_expect(&expect, &known)?;
@@ -214,8 +223,12 @@ pub fn run(root: &Path, args: &Args) -> anyhow::Result<()> {
             report.failed
         );
     }
-    if let (Some(evidence), Some(date)) = (args.evidence.as_deref(), args.date.as_deref()) {
-        for row in ledger_rows(&expect, &scan, evidence, date) {
+    if let (Some(evidence), Some(date), Some(commit)) = (
+        args.evidence.as_deref(),
+        args.date.as_deref(),
+        args.commit.as_deref(),
+    ) {
+        for row in ledger_rows(&expect, &scan, evidence, date, commit) {
             println!("{row}");
         }
     }
@@ -457,8 +470,14 @@ fn is_fact_value(text: &str) -> bool {
 }
 
 /// The `measured.csv` rows for a passing scan: one per expected id, `found` then `not_found`, in the
-/// column order of `rules/measured.csv`.
-pub(crate) fn ledger_rows(expect: &Expect, scan: &Scan, evidence: &str, date: &str) -> Vec<String> {
+/// column order of `rules/measured.csv`, with `commit` last.
+pub(crate) fn ledger_rows(
+    expect: &Expect,
+    scan: &Scan,
+    evidence: &str,
+    date: &str,
+    commit: &str,
+) -> Vec<String> {
     let token = if scan.elevated { "elevated" } else { "limited" };
     let evidence = csv_field(evidence);
     let os_build = &scan.os_build;
@@ -468,7 +487,9 @@ pub(crate) fn ledger_rows(expect: &Expect, scan: &Scan, evidence: &str, date: &s
         .map(|id| (id, "found"))
         .chain(expect.not_found.iter().map(|id| (id, "not_found")))
         .map(|(id, seen)| {
-            format!("{id},lab-vm-arm64,{os_build},client,arm64,{token},{seen},{evidence},{date}")
+            format!(
+                "{id},lab-vm-arm64,{os_build},client,arm64,{token},{seen},{evidence},{date},{commit}"
+            )
         })
         .collect()
 }
