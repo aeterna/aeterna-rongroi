@@ -276,4 +276,5 @@ All eleven scenarios, one after another, against one control replay (`20261222T0
 - **The lab account's password had expired.** The first control replay stopped at the Windows logon screen and timed out.
   The installed disk now has no maximum password age. That was set in one boot with the virtual clock put back to
   2026-11-05; every replay above ran at the real date.
-- **The ledger has no rows from these runs yet.** `rules/measured.csv` still holds the October rows.
+- **The ledger has fifteen rows from these runs**, with the commit of the tested build (ADR 0074, "Amendment
+  (2026-12-22)"). The four game-window scenarios name no rule, so they have none.
