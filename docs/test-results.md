@@ -13,10 +13,10 @@ Thai: [test-results.th.md](test-results.th.md) · How to help: [CONTRIBUTING.md]
 
 ## Shown in the lab
 
-All eleven scenarios were replayed on 2026-12-22 with a build made from the 0.19.0 tag ([`37181bd`](https://github.com/aeterna/aeterna-rongroi/commit/37181bd)). It is the same
-source as the release, built by the maintainer, and not the released file itself.
+Eleven scenarios passed in October 2026, on the development builds in the table. They have not all been replayed on
+0.19.0 yet.
 
-| Scenario | Added in | First tested build |
+| Scenario | Added in | Tested build |
 |---|---|---|
 | [An unsigned program set to start with the user account](../lab/scenarios/autostart/unsigned-program-in-profile-run-key/README.md) | [`61e149b`](https://github.com/aeterna/aeterna-rongroi/commit/61e149b) | [`2d0c11d`](https://github.com/aeterna/aeterna-rongroi/commit/2d0c11d) |
 | [The FiveM folder excluded from Microsoft Defender](../lab/scenarios/defender_exclusion/fivem-folder-excluded/README.md) | [`61e149b`](https://github.com/aeterna/aeterna-rongroi/commit/61e149b) | [`2d0c11d`](https://github.com/aeterna/aeterna-rongroi/commit/2d0c11d) |

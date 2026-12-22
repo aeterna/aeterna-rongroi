@@ -13,10 +13,9 @@ English: [test-results.md](test-results.md) · วิธีช่วยทดส
 
 ## แสดงได้จริงใน lab
 
-รันซ้ำครบสิบเอ็ดฉากเมื่อ 2026-12-22 ด้วย build ที่สร้างจาก tag 0.19.0 ([`37181bd`](https://github.com/aeterna/aeterna-rongroi/commit/37181bd)) เป็น source เดียวกับ release
-แต่ผู้ดูแลสร้างเอง ไม่ใช่ไฟล์ที่แจกใน release
+ผ่านครบสิบเอ็ดฉากในเดือนตุลาคม 2026 บน build ระหว่างพัฒนาตามตาราง และยังไม่ได้รันซ้ำครบทุกฉากบน 0.19.0
 
-| ฉาก | เพิ่มใน | build แรกที่ทดสอบ |
+| ฉาก | เพิ่มใน | build ที่ทดสอบ |
 |---|---|---|
 | [โปรแกรมไม่มีลายเซ็นที่ตั้งให้เปิดพร้อมบัญชีผู้ใช้](../lab/scenarios/autostart/unsigned-program-in-profile-run-key/README.md) | [`61e149b`](https://github.com/aeterna/aeterna-rongroi/commit/61e149b) | [`2d0c11d`](https://github.com/aeterna/aeterna-rongroi/commit/2d0c11d) |
 | [โฟลเดอร์ FiveM ถูกยกเว้นจาก Microsoft Defender](../lab/scenarios/defender_exclusion/fivem-folder-excluded/README.md) | [`61e149b`](https://github.com/aeterna/aeterna-rongroi/commit/61e149b) | [`2d0c11d`](https://github.com/aeterna/aeterna-rongroi/commit/2d0c11d) |
