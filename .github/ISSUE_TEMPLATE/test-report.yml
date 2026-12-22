@@ -46,9 +46,10 @@ body:
     attributes:
       label: Result / ผล
       options:
+        # GitHub selects the first option of a required dropdown, so the first one must not claim a result.
+        - Not sure / ไม่แน่ใจ
         - As expected / ตรงตามคาด
         - Not as expected / ไม่ตรงตามคาด
-        - Not sure / ไม่แน่ใจ
         - An opinion, no right answer / เป็นความเห็น
     validations:
       required: true
