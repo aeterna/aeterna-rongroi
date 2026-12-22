@@ -1,0 +1,77 @@
+# SPDX-FileCopyrightText: 2026 aeterna-rongroi contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+name: I tested it / ฉันทดสอบแล้ว
+description: Tell us what you tried and what you saw. บอกเราว่าลองอะไร และเห็นอะไร
+labels: ["type: test report"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This issue is public.** Do not paste a full scan report or a screenshot, and leave out names, paths and addresses.
+        Found a way around a detection? Stop here and [report it privately](https://github.com/aeterna/aeterna-rongroi/security/advisories/new).
+        Do not run the scenarios in `lab/` on a PC you use. Some clear logs or change Windows settings.
+        A maintainer reads these in rounds, so a reply can take a while.
+
+        **issue นี้เป็นสาธารณะ** อย่าวางรายงานสแกนเต็มหรือภาพหน้าจอ และอย่าใส่ชื่อ path หรือที่อยู่
+        ถ้าเจอวิธีหลบการตรวจ หยุดตรงนี้ แล้ว[แจ้งแบบส่วนตัว](https://github.com/aeterna/aeterna-rongroi/security/advisories/new)
+        อย่ารันฉากใน `lab/` บนเครื่องที่ใช้จริง บางฉากล้าง log หรือแก้ค่า Windows
+        ผู้ดูแลอ่านเป็นรอบ จึงอาจตอบช้า
+  - type: dropdown
+    id: what
+    attributes:
+      label: What did you test? / ทดสอบอะไร
+      options:
+        - A test mission / ภารกิจทดสอบ
+        - Self Check / ตรวจเครื่องตัวเอง
+        - SS mode / โหมด SS
+        - Something else / อื่นๆ
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version, and official or UNOFFICIAL BUILD / เวอร์ชัน และเป็น official หรือไม่
+      placeholder: 0.19.0, official
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version and build / Windows เวอร์ชันและ build
+      placeholder: Windows 10 22H2, build 19045
+    validations:
+      required: true
+  - type: dropdown
+    id: result
+    attributes:
+      label: Result / ผล
+      options:
+        - As expected / ตรงตามคาด
+        - Not as expected / ไม่ตรงตามคาด
+        - Not sure / ไม่แน่ใจ
+        - An opinion, no right answer / เป็นความเห็น
+    validations:
+      required: true
+  - type: textarea
+    id: seen
+    attributes:
+      label: What did you see? / เห็นอะไร
+      description: In your own words, without personal data. If it was a mission, say which one. เขียนเอง ไม่ใส่ข้อมูลส่วนตัว ถ้าเป็นภารกิจให้บอกว่าข้อไหน
+    validations:
+      required: true
+  - type: input
+    id: credit
+    attributes:
+      label: Name for the credit (optional) / ชื่อที่อยากให้ขึ้นเครดิต (ไม่ใส่ก็ได้)
+      description: Shown on the public test results page. Leave empty for no credit. แสดงบนหน้าผลทดสอบสาธารณะ เว้นว่างถ้าไม่ต้องการ
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Before you send / ก่อนส่ง
+      options:
+        - label: There is no personal data here. / ไม่มีข้อมูลส่วนตัว
+          required: true
+        - label: There is no way around a detection here. / ไม่มีวิธีหลบการตรวจ
+          required: true
+        - label: I did not get or run a cheat for this test. / ไม่ได้หาหรือรันชีตเพื่อการทดสอบนี้
+          required: true

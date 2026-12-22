@@ -104,6 +104,20 @@ pnpm -C apps/desktop typecheck && pnpm -C apps/desktop lint && pnpm -C apps/desk
 The PR title must be a Conventional Commit (`rules(posture): add …`). The template asks whether the change
 adds network access (it must not) and whether it weakens a detection (explain why).
 
+## Help test
+
+You do not need to write code. What has been tested so far is in [docs/test-results.md](docs/test-results.md).
+
+- **You tried the tool:** fill in the
+  [I tested it](https://github.com/aeterna/aeterna-rongroi/issues/new?template=test-report.yml) form. It is public, so
+  leave out personal data and do not attach a scan report. A maintainer checks it before it is added to the page.
+- **You can write a lab scenario:** follow [lab/scenarios/README.md](lab/scenarios/README.md) and try it only in a
+  virtual machine you can throw away. If the tool does not see the trace your scenario expects, do not open a pull
+  request: report it privately first (see [SECURITY.md](SECURITY.md)). A maintainer reads the whole script and replays
+  it in the lab before it is merged.
+
+Never get or run a cheat to test this tool.
+
 ## False positives
 
 If a rule flags legitimate software, open a **false-positive** issue with the tool version, the executable
