@@ -13,9 +13,10 @@ English: [test-results.md](test-results.md) · วิธีช่วยทดส
 
 ## แสดงได้จริงใน lab
 
-ผ่านครบสิบเอ็ดฉากในเดือนตุลาคม 2026 บน build ระหว่างพัฒนาตามตาราง และยังไม่ได้รันซ้ำครบทุกฉากบน 0.19.0
+ผ่านครบสิบเอ็ดฉากเมื่อ 2026-12-22 ด้วย build จาก tag 0.19.0 ([`37181bd`](https://github.com/aeterna/aeterna-rongroi/commit/37181bd)) ผู้ดูแลสร้างเองจาก source เดียวกับ release
+ไม่ใช่ไฟล์ที่แจกใน release รายการรันอยู่ใน [ADR 0076](adr/0076-lab-replay.md)
 
-| ฉาก | เพิ่มใน | build ที่ทดสอบ |
+| ฉาก | เพิ่มใน | build ก่อนหน้าที่ทดสอบ |
 |---|---|---|
 | [โปรแกรมไม่มีลายเซ็นที่ตั้งให้เปิดพร้อมบัญชีผู้ใช้](../lab/scenarios/autostart/unsigned-program-in-profile-run-key/README.md) | [`61e149b`](https://github.com/aeterna/aeterna-rongroi/commit/61e149b) | [`2d0c11d`](https://github.com/aeterna/aeterna-rongroi/commit/2d0c11d) |
 | [โฟลเดอร์ FiveM ถูกยกเว้นจาก Microsoft Defender](../lab/scenarios/defender_exclusion/fivem-folder-excluded/README.md) | [`61e149b`](https://github.com/aeterna/aeterna-rongroi/commit/61e149b) | [`2d0c11d`](https://github.com/aeterna/aeterna-rongroi/commit/2d0c11d) |
@@ -29,7 +30,7 @@ English: [test-results.md](test-results.md) · วิธีช่วยทดส
 | [โปรแกรมที่เปลี่ยนชื่อ รัน แล้วถูกลบ](../lab/scenarios/game_windows/renamed-program-run-then-deleted/README.md) | [`85f4215`](https://github.com/aeterna/aeterna-rongroi/commit/85f4215) | [`508ab46`](https://github.com/aeterna/aeterna-rongroi/commit/508ab46) |
 | [โปรแกรมที่เปลี่ยนชื่อขณะรันอยู่](../lab/scenarios/game_windows/program-renamed-while-running/README.md) | [`bb1f48f`](https://github.com/aeterna/aeterna-rongroi/commit/bb1f48f) | [`d5c4975`](https://github.com/aeterna/aeterna-rongroi/commit/d5c4975) |
 
-ฉากเปลี่ยนเวลาเครื่องเปลี่ยนเวลาสองครั้ง ตอนรันครั้งแรกโปรแกรมแสดงหนึ่งในสองครั้ง และยังไม่ทราบสาเหตุ
+ฉากเปลี่ยนเวลาเครื่องเปลี่ยนเวลาสองครั้ง โปรแกรมแสดงหนึ่งในสองครั้ง ทั้งในเดือนตุลาคมและบน 0.19.0 และยังไม่ทราบสาเหตุ
 ([ADR 0078](adr/0078-programs-recorded-near-a-game-session.md)) ฉากนี้กำหนดไว้แค่ว่าต้องเห็นอย่างน้อยหนึ่งครั้ง
 
 ## เจอ แก้ และ release แล้ว

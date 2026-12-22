@@ -13,10 +13,11 @@ Thai: [test-results.th.md](test-results.th.md) · How to help: [CONTRIBUTING.md]
 
 ## Shown in the lab
 
-Eleven scenarios passed in October 2026, on the development builds in the table. They have not all been replayed on
-0.19.0 yet.
+All eleven scenarios passed on 2026-12-22 with a build of the 0.19.0 tag ([`37181bd`](https://github.com/aeterna/aeterna-rongroi/commit/37181bd)). The maintainer built it
+from the same source as the release; it is not the released file itself. The runs are listed in
+[ADR 0076](adr/0076-lab-replay.md).
 
-| Scenario | Added in | Tested build |
+| Scenario | Added in | Earlier tested build |
 |---|---|---|
 | [An unsigned program set to start with the user account](../lab/scenarios/autostart/unsigned-program-in-profile-run-key/README.md) | [`61e149b`](https://github.com/aeterna/aeterna-rongroi/commit/61e149b) | [`2d0c11d`](https://github.com/aeterna/aeterna-rongroi/commit/2d0c11d) |
 | [The FiveM folder excluded from Microsoft Defender](../lab/scenarios/defender_exclusion/fivem-folder-excluded/README.md) | [`61e149b`](https://github.com/aeterna/aeterna-rongroi/commit/61e149b) | [`2d0c11d`](https://github.com/aeterna/aeterna-rongroi/commit/2d0c11d) |
@@ -30,8 +31,8 @@ Eleven scenarios passed in October 2026, on the development builds in the table.
 | [A renamed program, run and then deleted](../lab/scenarios/game_windows/renamed-program-run-then-deleted/README.md) | [`85f4215`](https://github.com/aeterna/aeterna-rongroi/commit/85f4215) | [`508ab46`](https://github.com/aeterna/aeterna-rongroi/commit/508ab46) |
 | [A program renamed while it was running](../lab/scenarios/game_windows/program-renamed-while-running/README.md) | [`bb1f48f`](https://github.com/aeterna/aeterna-rongroi/commit/bb1f48f) | [`d5c4975`](https://github.com/aeterna/aeterna-rongroi/commit/d5c4975) |
 
-The clock scenario changes the clock twice. When it was first replayed, the tool listed one of the two changes, and why is
-not known ([ADR 0078](adr/0078-programs-recorded-near-a-game-session.md)). The scenario asks only for at least one.
+The clock scenario changes the clock twice. The tool listed one of the two changes, in October and again on 0.19.0, and
+why is not known ([ADR 0078](adr/0078-programs-recorded-near-a-game-session.md)). The scenario asks only for at least one.
 
 ## Found, fixed and released
 
