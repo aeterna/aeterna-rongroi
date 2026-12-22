@@ -12,9 +12,9 @@
 [![Rules](https://img.shields.io/badge/Forensic_Rules-85-6a4fe0?style=flat-square)](docs/rules-reference.md)
 [![Privacy](https://img.shields.io/badge/Network_Code-0%25_Offline-166534?style=flat-square)](PRIVACY.md)
 [![License](https://img.shields.io/badge/License-GPL--3.0-f4c430?style=flat-square)](LICENSE)
-[![Invariants](https://img.shields.io/badge/Anti--Verdict-ADR_0002_Enforced-b45309?style=flat-square)](docs/adr/0002-no-clean-verdict.md)
+[![Invariants](https://img.shields.io/badge/Anti--Verdict-ADR_0002_Enforced-b45309?style=flat-square)](docs/adr/0002-evidence-not-verdict.md)
 
-**[Official Website](https://aeterna.github.io/aeterna-rongroi/) · [Screenshare Guide](docs/screenshare-guide.md) · [85 Rules Reference](docs/rules-reference.md) · [Privacy Policy](PRIVACY.md) · [Discord](https://discord.gg/eZ8CNrGe2b)**
+**[Official Website](https://aeterna.github.io/aeterna-rongroi/) · [Screenshare Guide](docs/screenshare-guide.md) · [85 Rules Reference](docs/rules-reference.md) · [Test Results](docs/test-results.md) · [Privacy Policy](PRIVACY.md) · [Discord](https://discord.gg/eZ8CNrGe2b)**
 
 [Quick start](#quick-start) · [What it is](#what-it-is--and-what-it-is-not) · [Forensic Architecture](#forensic-architecture) · [3-Layer Evidence Model](#the-3-layer-evidence-model-adr-0045) · [85 Rules](#what-it-inspects-85-rules-across-27-collectors) · [Verification](#verifying-a-download)
 
