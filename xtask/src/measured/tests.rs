@@ -49,7 +49,7 @@ fn write(path: &Path, contents: &str) {
 
 const RULE_ID: &str = "00000000-0000-4000-8000-000000000001";
 
-/// Column indexes of the nine fields, in header order.
+/// Column indexes of the ten fields, in header order.
 const SUBJECT: usize = 0;
 const MACHINE: usize = 1;
 const OS_BUILD: usize = 2;
@@ -59,12 +59,13 @@ const TOKEN: usize = 5;
 const SEEN: usize = 6;
 const EVIDENCE: usize = 7;
 const DATE: usize = 8;
+const COMMIT: usize = 9;
 
 /// A valid collector row: `pca` measured on an owner PC.
 const COLLECTOR_ROW: &str =
-    "pca,owner-pc,26100.4061,client,x64,elevated,observations,ci run 123,2026-10-18";
+    "pca,owner-pc,26100.4061,client,x64,elevated,observations,ci run 123,2026-10-18,unrecorded";
 /// A valid rule row (`RULE_ID`) measured on a lab VM.
-const RULE_ROW: &str = "00000000-0000-4000-8000-000000000001,lab-vm-arm64,26100,server,arm64,limited,found,docs/evidence/x.md,2026-10-18";
+const RULE_ROW: &str = "00000000-0000-4000-8000-000000000001,lab-vm-arm64,26100,server,arm64,limited,found,docs/evidence/x.md,2026-10-18,2d0c11d";
 
 fn rule_ids() -> BTreeSet<String> {
     BTreeSet::from([RULE_ID.to_owned()])
@@ -78,7 +79,7 @@ fn day(text: &str) -> Date {
     text.parse().expect("a valid day")
 }
 
-/// A CSV row with one of its nine fields replaced. `value` is written as given, so a comma in it
+/// A CSV row with one of its ten fields replaced. `value` is written as given, so a comma in it
 /// must be quoted by the caller.
 fn set_field(base: &str, field: usize, value: &str) -> String {
     let mut fields: Vec<&str> = base.split(',').collect();
@@ -159,6 +160,10 @@ fn os_build_message(value: &str) -> String {
 
 fn date_message(value: &str) -> String {
     format!("`date` `{value}` must be a day written `YYYY-MM-DD`")
+}
+
+fn commit_message(value: &str) -> String {
+    format!("`commit` `{value}` must be `unrecorded` or 7 to 40 lowercase hexadecimal digits")
 }
 
 fn collector_seen_message(value: &str) -> String {
@@ -344,7 +349,7 @@ fn a_date_not_written_as_a_real_day_is_reported() {
 fn a_row_with_the_wrong_field_count_is_reported() {
     let short = COLLECTOR_ROW
         .rsplit_once(',')
-        .expect("nine fields")
+        .expect("ten fields")
         .0
         .to_owned();
     let long = format!("{COLLECTOR_ROW},extra");
@@ -353,9 +358,66 @@ fn a_row_with_the_wrong_field_count_is_reported() {
         rejected(
             "field-count",
             record,
-            &format!("expected the 9 fields of `{HEADER}`, found {found}"),
+            &format!("expected the 10 fields of `{HEADER}`, found {found}"),
         );
     }
+}
+
+#[test]
+fn commit_accepts_unrecorded_a_short_commit_and_a_full_hash() {
+    let tmp = TempRoot::new("good-commit");
+    let text = with_header(&[
+        set_field(COLLECTOR_ROW, COMMIT, "unrecorded"),
+        set_field(COLLECTOR_ROW, COMMIT, "2d0c11d"),
+        set_field(
+            COLLECTOR_ROW,
+            COMMIT,
+            "0123456789abcdef0123456789abcdef01234567",
+        ),
+    ]);
+    let (rows, problems) = read_text(&tmp, &text);
+    let lines: Vec<usize> = rows.iter().map(|parsed| parsed.line).collect();
+    assert_eq!(lines, [2, 3, 4]);
+    assert!(problems.is_empty(), "unexpected problems: {problems:?}");
+}
+
+#[test]
+fn a_commit_that_is_not_unrecorded_or_lowercase_hex_of_7_to_40_is_reported() {
+    let long = "0".repeat(41);
+    for value in [
+        "",
+        "2d0c11",
+        long.as_str(),
+        "2D0C11D",
+        "2d0c11g",
+        "UNRECORDED",
+    ] {
+        let row = set_field(COLLECTOR_ROW, COMMIT, value);
+        rejected("bad-commit", row, &commit_message(value));
+    }
+}
+
+#[test]
+fn two_rows_that_differ_only_in_commit_are_both_kept() {
+    let tmp = TempRoot::new("commit-differs");
+    let other = set_field(COLLECTOR_ROW, COMMIT, "37181bd");
+    let text = with_header(&[COLLECTOR_ROW.to_owned(), other]);
+    let (rows, problems) = read_text(&tmp, &text);
+    let lines: Vec<usize> = rows.iter().map(|parsed| parsed.line).collect();
+    assert_eq!(lines, [2, 3]);
+    assert!(problems.is_empty(), "unexpected problems: {problems:?}");
+}
+
+#[test]
+fn the_old_nine_field_header_is_refused() {
+    let tmp = TempRoot::new("old-header");
+    let old = "subject,machine,os_build,edition,arch,token,seen,evidence,date";
+    let (rows, problems) = read_text(&tmp, &format!("{old}\n{COLLECTOR_ROW}\n"));
+    assert_eq!(rows, [collector(2)]);
+    assert_eq!(
+        problems,
+        [format!("{MEASURED}:1: the header must be `{HEADER}`")]
+    );
 }
 
 #[test]

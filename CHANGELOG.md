@@ -5,6 +5,11 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+- A page of test results in Thai and English (`docs/test-results.md`): the lab scenarios that pass, the problems that were found, fixed and released, the commit for each, and what the lab does not show. Community reports have a table of their own.
+- An "I tested it" issue form in both languages, and a "Help test" section in `CONTRIBUTING.md`.
+- `rules/measured.csv` names the commit of the tested build, and `cargo xtask lab-check --evidence` asks for it with `--commit` (ADR 0074 amendment of 2026-12-22).
+
 ## [0.19.0] - 2026-12-18
 
 ### Added
