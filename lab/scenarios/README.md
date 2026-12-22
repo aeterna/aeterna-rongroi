@@ -53,6 +53,6 @@ There is no teardown: the disk is a throwaway overlay.
 
 1. Run `lab/replay.sh control` for the batch and keep its `scan.json`.
 2. Run the scenario with `RONGROI_LAB_CONTROL` set; every line must be `ok`.
-3. Add the ledger rows `lab-check --evidence … --date …` prints to `rules/measured.csv`, then run
+3. Add the ledger rows `lab-check --evidence … --date … --commit …` prints to `rules/measured.csv`, then run
    `cargo xtask coverage`.
 4. Review `setup.ps1` against the list above as you would a fixture.

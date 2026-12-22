@@ -53,6 +53,9 @@ settings if you have not seen that yourself.
 7. Publishing starts the `pages` workflow, which rebuilds the landing page and `release.json` from the new release.
    It refuses to deploy when GitHub's digest of an executable differs from its line in `SHA256SUMS`; check that the
    run is green and that `https://aeterna.github.io/aeterna-rongroi/release.json` names the new version.
+8. Replay the lab scenarios on a build of the new tag (`lab/README.md`), add the ledger rows, and bring
+   `docs/test-results.md` and its Thai copy up to date: the version, the fixes that are now released and checked
+   again, the community reports, and the tests that would help next.
 
 ## Becoming a maintainer
 
