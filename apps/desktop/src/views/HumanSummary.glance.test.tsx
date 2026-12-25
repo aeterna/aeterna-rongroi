@@ -131,7 +131,7 @@ describe("HumanSummary glance effects", () => {
     const frames = queueFrames();
     const view = snapshot("secure_boot_off_self_view");
     const { container } = render(
-      <HumanSummary view={view} header={view.header} texts={{}} onSwitchToTechnical={vi.fn()} />,
+      <HumanSummary view={view} texts={{}} onSwitchToTechnical={vi.fn()} />,
     );
     // Drop the odometer's mount frames; this test runs only the glance frame.
     frames.pending.length = 0;
@@ -158,13 +158,7 @@ describe("HumanSummary glance effects", () => {
     const frames = queueFrames();
     const view = snapshot("secure_boot_off_self_view");
     const { container } = render(
-      <HumanSummary
-        view={view}
-        header={view.header}
-        texts={{}}
-        onSwitchToTechnical={vi.fn()}
-        mode="ss"
-      />,
+      <HumanSummary view={view} texts={{}} onSwitchToTechnical={vi.fn()} mode="ss" />,
     );
     // Drop the odometer's mount frames; only a pointer move could ask for more.
     frames.pending.length = 0;

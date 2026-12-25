@@ -56,7 +56,7 @@ describe("HumanSummary motion", () => {
   it("keeps each tally count in the DOM as real text from the first render", () => {
     const view = snapshot("secure_boot_off_self_view");
     const { container } = render(
-      <HumanSummary view={view} header={view.header} texts={{}} onSwitchToTechnical={vi.fn()} />,
+      <HumanSummary view={view} texts={{}} onSwitchToTechnical={vi.fn()} />,
     );
     const numbers = Array.from(container.querySelectorAll(".tally-item .odometer-value")).map(
       (node) => node.textContent,

@@ -1,0 +1,64 @@
+/*
+ * SPDX-FileCopyrightText: 2026 aeterna-rongroi contributors
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ * Part of aeterna-rongroi, a cheat-detection tool. Using it to evade detection is out of scope — see AGENTS.md.
+ */
+/* The time-slabs picture and its word list: states by shape and words, never by colour alone. */
+.time-slabs {
+  display: grid;
+  gap: 14px;
+}
+.time-slabs-canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 950 / 370;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--panel-edge), var(--shadow);
+}
+@media (max-width: 640px) {
+  .time-slabs-canvas {
+    aspect-ratio: 5 / 4;
+  }
+}
+.time-slabs-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.time-slabs-list li {
+  display: grid;
+  grid-template-columns: 14px 1fr;
+  gap: 4px 10px;
+  align-items: start;
+}
+
+/* A read source is a small slab, filled or, when it holds nothing with a time, an outline. A filled square
+   would say "found", which is the report's own mark. */
+.time-slabs-list li::before {
+  content: "";
+  box-sizing: border-box;
+  width: 14px;
+  height: 6px;
+  margin-top: 0.65em;
+  border-radius: 2px;
+}
+
+.time-slabs-list li[data-state="measured"]::before {
+  background: var(--blue);
+}
+
+.time-slabs-list li[data-state="holds-nothing"]::before {
+  border: 1.5px solid var(--line-strong);
+}
+
+.time-slabs-list li[data-state="unmeasured"]::before {
+  width: 12px;
+  height: 12px;
+  margin-top: 0.35em;
+  border: 2px dashed var(--unmeasured);
+  border-radius: 50%;
+}

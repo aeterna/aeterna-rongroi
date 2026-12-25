@@ -25,6 +25,8 @@ repository = "https://github.com/aeterna/aeterna-rongroi"
 publish = false
 
 [workspace.dependencies]
+# Terminal styling: turns on Windows' escape sequences, strips them where a console has none (ADR 0100).
+anstream = "1.0.0"
 rongroi-core = { path = "crates/rongroi-core" }
 rongroi-host = { path = "crates/rongroi-host" }
 rongroi-host-windows = { path = "crates/rongroi-host-windows" }

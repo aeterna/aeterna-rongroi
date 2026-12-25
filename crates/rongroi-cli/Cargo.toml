@@ -17,6 +17,7 @@ name = "aeterna-rongroi-cli"
 path = "src/main.rs"
 
 [dependencies]
+anstream.workspace = true
 anyhow.workspace = true
 clap.workspace = true
 jiff.workspace = true

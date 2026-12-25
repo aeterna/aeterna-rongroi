@@ -260,6 +260,16 @@
     "index_beside_no_file": "ดัชนีของ resource cache ({{variant}}): โฟลเดอร์ดัชนีสร้างเมื่อ {{index}} ไม่มีไฟล์ cache ที่มีเวลาสร้าง",
     "index_beside_empty": "ดัชนีของ resource cache ({{variant}}): โฟลเดอร์ดัชนีสร้างเมื่อ {{index}} cache นี้ไม่มีไฟล์ cache"
   },
+  "time_slabs": {
+    "title": "แต่ละแหล่งย้อนดูได้ไกลแค่ไหน",
+    "note": "ภาพนี้แสดงสิ่งที่สแกนอ่านมาแล้ว แผ่นสั้นเป็นเรื่องปกติของเครื่องจำนวนมาก ก่อนหน้านั้นมีอะไรไม่ทราบ",
+    "marks_one": "มีเวลา {{count}} จุดจากสิ่งที่เจอ",
+    "marks_other": "มีเวลา {{count}} จุดจากสิ่งที่เจอ",
+    "unmeasured": "ยังไม่ได้วัด",
+    "tick_today": "วันนี้",
+    "tick_days": "{{count}} วัน",
+    "tick_beyond": "{{count}} วันขึ้นไป"
+  },
   "cross_source": {
     "title": "FiveM ในเครื่องนี้ เทียบกับบันทึกของ Windows ว่าโปรแกรมใดเคยรัน",
     "fivem": "FiveM",
@@ -407,18 +417,8 @@
     "reassurance_tamper": "พบ {{count}} ข้อระดับ tamper คือร่องรอยว่ามีบางอย่างเปลี่ยนสิ่งที่ Windows บันทึก หรือสิ่งที่การสแกนอ่าน สิ่งที่อยู่ก่อนหน้านั้นอาจมองไม่เห็น แต่ละข้ออยู่ด้านล่าง",
     "reassurance_unmeasured": "การสแกนนี้ทำงานด้วยสิทธิ์ผู้ใช้ทั่วไป ทำให้มีรายการตรวจสอบเชิงลึก {{count}} ข้อที่ไม่สามารถเข้าถึงได้ แนะนำให้เปิดด้วยสิทธิ์ผู้ดูแลระบบ"
   },
-  "horizon_timeline": {
-    "title": "ขอบเขตเวลาที่ตรวจย้อนหลังได้",
-    "badge_not_found": "ไม่พบการล้าง log ในสิ่งที่อ่านได้",
-    "badge_broken": "พบหลักฐานระดับ tamper",
-    "badge_unmeasured": "สิทธิ์ไม่พอ · ตรวจได้บางส่วน",
-    "step_history_start": "เริ่มบันทึกประวัติ",
-    "step_history_start_sub_install": "ติดตั้ง Windows",
-    "step_history_start_sub_boot": "เปิดเครื่องล่าสุด",
-    "step_boot_time": "เปิดเครื่องล่าสุด",
-    "step_fivem_session": "เล่น FiveM ล่าสุด",
-    "step_current_scan": "จุดที่ทำการสแกน",
-    "step_current_scan_sub": "การสแกนนี้"
+  "overview": {
+    "server_reports": "เทียบเวลากับรายงานจากเซิร์ฟเวอร์ก่อนตัดสิน"
   },
   "glance": {
     "fivem_title": "การเล่น FiveM ล่าสุด",

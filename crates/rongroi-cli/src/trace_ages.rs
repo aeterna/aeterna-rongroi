@@ -66,7 +66,7 @@ impl Words {
     }
 
     /// "3 days", "1 day", "3 วัน".
-    fn days(&self, days: i64) -> String {
+    pub(crate) fn days(&self, days: i64) -> String {
         let count = days.to_string();
         let key = if days == 1 {
             "trace_ages.days_before_one"
@@ -270,7 +270,7 @@ fn lang_code(lang: Lang) -> &'static str {
 
 /// `not_admin` is "not known", never "empty"; `source_absent` and `source_empty` keep their own
 /// words, since the place was looked at; every other reason is "not read" and the report's word.
-fn not_read(words: &Words, why: UnmeasuredReason) -> String {
+pub(crate) fn not_read(words: &Words, why: UnmeasuredReason) -> String {
     match why {
         UnmeasuredReason::NotAdmin => words.get("trace_ages.not_admin", &[]),
         UnmeasuredReason::SourceAbsent | UnmeasuredReason::SourceEmpty => {

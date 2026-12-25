@@ -260,6 +260,16 @@
     "index_beside_no_file": "Resource cache index ({{variant}}): index folder created {{index}}; no cache file has a creation time",
     "index_beside_empty": "Resource cache index ({{variant}}): index folder created {{index}}; the cache holds no cache file"
   },
+  "time_slabs": {
+    "title": "How far back each source reaches",
+    "note": "This shows what the finished scan read. A short slab is ordinary on many PCs: what came before it is not known.",
+    "marks_one": "{{count}} time from what was found",
+    "marks_other": "{{count}} times from what was found",
+    "unmeasured": "Not measured",
+    "tick_today": "Today",
+    "tick_days": "{{count}} days",
+    "tick_beyond": "{{count}} days or more"
+  },
   "cross_source": {
     "title": "FiveM on this PC, beside Windows' records of programs that ran",
     "fivem": "FiveM",
@@ -407,18 +417,8 @@
     "reassurance_tamper": "{{count}} found of strength tamper: traces that something changed what Windows records or what a scan reads. What came before may not be visible. Each one is listed below.",
     "reassurance_unmeasured": "This scan ran with standard user rights. {{count}} deep checks could not be measured. Running as Administrator is recommended."
   },
-  "horizon_timeline": {
-    "title": "Forensic Time Horizon",
-    "badge_not_found": "No log clearing found in what was read",
-    "badge_broken": "Tamper evidence found",
-    "badge_unmeasured": "Partial Coverage · Limited Rights",
-    "step_history_start": "History Origin",
-    "step_history_start_sub_install": "Windows installed",
-    "step_history_start_sub_boot": "Last boot",
-    "step_boot_time": "Last Boot",
-    "step_fivem_session": "Last FiveM Play",
-    "step_current_scan": "Current Scan",
-    "step_current_scan_sub": "This scan"
+  "overview": {
+    "server_reports": "Compare the times with the server's own reports before deciding."
   },
   "glance": {
     "fivem_title": "Recent FiveM Session",
