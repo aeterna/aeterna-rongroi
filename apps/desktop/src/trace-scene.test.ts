@@ -8,7 +8,10 @@ import { camera, createScene, type SceneData } from "../../../site/trace-scene.j
 type Call = { name: string; args: unknown[] };
 const DATA: SceneData = {
   horizon: 30,
-  ticks: [{ day: 0, label: "today" }, { day: 30, label: "30 days" }],
+  ticks: [
+    { day: 0, label: "today" },
+    { day: 30, label: "30 days" },
+  ],
   lanes: [{ id: "p", label: "Prefetch", days: 7, traces: [] }],
   unmeasuredLabel: "not measured",
 };
@@ -96,7 +99,10 @@ afterEach(() => {
 });
 describe("camera", () => {
   it("keeps the floor corners inside and scales far points smaller", () => {
-    for (const [width, height] of [[1160, 600], [335, 340]] as const) {
+    for (const [width, height] of [
+      [1160, 600],
+      [335, 340],
+    ] as const) {
       const project = camera(width, height, 0);
       for (const x of [-1.17, 1.17]) {
         for (const z of [0, -3.24]) {
