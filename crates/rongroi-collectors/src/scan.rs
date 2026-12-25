@@ -1369,12 +1369,10 @@ mod tests {
         let bundle = Bundle::embedded().unwrap();
         let fixture = host("platform: windows\n");
         let mut steps = 0usize;
-        let progress = run_with_progress(
-            &fixture,
-            &bundle,
-            context(ScanTier::Standard),
-            &mut |_| steps += 1,
-        );
+        let progress =
+            run_with_progress(&fixture, &bundle, context(ScanTier::Standard), &mut |_| {
+                steps += 1
+            });
         let plain = run(&fixture, &bundle, context(ScanTier::Standard));
         assert_eq!(progress, plain);
         assert!(steps > 0, "a standard scan reports steps");
