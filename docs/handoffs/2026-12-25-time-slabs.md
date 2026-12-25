@@ -32,7 +32,7 @@ the same file, so the two cannot drift. It holds no words: every label comes fro
 
 ```ts
 export interface Trace { id: string; day: number; label: string; ghost?: boolean }
-export interface Lane { id: string; label: string; days: number | null; traces: Trace[] }
+export interface Lane { id: string; label: string; days: number | null; traces: Trace[]; ring?: boolean }
 export interface SceneData { horizon: number; ticks: { day: number; label: string }[]; lanes: Lane[];
   unmeasuredLabel: string; thread?: string[] }
 export interface SceneOptions { reduced: () => boolean; still?: boolean; onDay?: (day: number) => void }
@@ -46,9 +46,27 @@ export function createScene(canvas: HTMLCanvasElement, data: SceneData, options:
 - `days: null` is a source that was not measured: a dashed outline over the whole horizon, never a slab.
 - `days` past `horizon` draws a slab to the horizon. `ghost` is a mark whose thing is gone: a dashed cube.
 - `thread` lists trace ids to join with a line. The window never passes it.
-- Colours are the bright sky tokens. Found is the orange cube. An empty measured lane gets a grey open ring.
-- One animation loop. It stops when nothing moves, off screen, and in a hidden tab.
+- Colours are the bright sky tokens. Found is the orange cube. An empty measured lane gets a grey open ring;
+  `ring: false` turns it off when the lane is empty for another reason than "not found".
+- One animation loop. It stops when nothing moves and in a hidden tab. Off screen every call shows its end
+  state at once, so words that follow `onDay` never stop half way. `onDay` can fire inside `createScene`.
+- `goTo` stays between today and the horizon.
 - `still` or `reduced()` means no movement at all: each change draws its end state once.
+
+## What the window's picture says
+
+- One slab per collector. The event log is many files, so its slab is the log with the most found times, then
+  one that was read; it names that log and shows only that log's times.
+- The count is of times, not findings: one found row can hold several times.
+- A found time older than 30 days stands on the last line, "30 days or more", under its own date.
+- The grey ring needs every check of that collector to answer "not found".
+
+## State (2026-12-25)
+
+All lanes are joined on the branch. Part of the code was written by the Orchestrator on the owner's order,
+because the delegated engines had run out of quota; those commits carry an `Exempt:` trailer, and another
+model reviewed the whole branch. **Not tested yet:** the window in WebView2, and the CLI's colours and progress
+line in Windows Terminal and in the older console host.
 
 ## Way back
 
