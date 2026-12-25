@@ -910,6 +910,11 @@ mod tests {
                 return Err(format!("`{hook}` is not `hidden` in the HTML"));
             }
         }
+        if attribute_value(tag_with(figure, "data-slabs-status")?, "role").as_deref()
+            != Some("status")
+        {
+            return Err("the figure has no live status line".to_owned());
+        }
         let slider = tag_with(figure, "data-slabs-day")?;
         for (name, expected) in [("type", "range"), ("min", "0"), ("max", "30")] {
             if attribute_value(slider, name).as_deref() != Some(expected) {
@@ -1055,6 +1060,8 @@ mod tests {
             "restore",
             "today",
             "unmeasured",
+            "none-one",
+            "yesterday",
         ] {
             assert!(thai.0.contains(&format!("data-msg-{name}")), "no {name}");
         }

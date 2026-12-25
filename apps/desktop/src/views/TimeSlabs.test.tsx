@@ -8,7 +8,7 @@ import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import i18n, { initI18n } from "../i18n";
 import type { ReportView, TimelineEntry, TraceAge } from "../types";
-import { TimeSlabs } from "./TimeSlabs";
+import { sceneData, TimeSlabs } from "./TimeSlabs";
 import { slabsOf } from "./TimeSlabs.data";
 
 const SNAPSHOTS = resolve(process.cwd(), "../../crates/rongroi-collectors/tests/snapshots");
@@ -33,6 +33,9 @@ function entry(at: string, collector: string, ruleId = FOUND): TimelineEntry {
     subject: null,
     source: { kind: "evidence", rule_id: ruleId },
   };
+}
+function row(i: number) {
+  return { rule_id: `rule-${i}`, collector: "prefetch", strength: "execution" };
 }
 function withEmptyPrefetch(): ReportView {
   const view = copy();
@@ -76,9 +79,6 @@ describe("slabsOf", () => {
       "pca",
       "evtx",
     ]);
-    expect(slabs.find((slab) => slab.id === "evtx")?.name).toBe(
-      "evtx · Microsoft-Windows-CodeIntegrity%4Operational.evtx",
-    );
   });
   it("keeps an unmeasured reason, and gives a row without days 0 and holdsNothing", () => {
     expect(slabsOf(BASE).find((slab) => slab.id === "bam")).toMatchObject({
@@ -104,6 +104,25 @@ describe("slabsOf", () => {
     expect(slabsOf(BASE).find((slab) => slab.id === "evtx")?.marks).toHaveLength(2);
     expect(slabsOf(BASE).find((slab) => slab.id === "pca")?.marks).toEqual([]);
   });
+  it("shows the event log its found times are from, never another log's reach", () => {
+    // The first log in the report is absent; the found times are from System.evtx.
+    expect(slabsOf(BASE).find((slab) => slab.id === "evtx")).toMatchObject({
+      subject: "System.evtx",
+      days: 2732,
+      foundWithTime: 2,
+    });
+    const other = copy();
+    other.timeline.entries = [
+      { ...entry("2025-12-30T00:00:00Z", "evtx"), subject: "C:\\Logs\\Security.evtx" },
+    ];
+    const evtx = slabsOf(other).find((slab) => slab.id === "evtx");
+    expect(evtx).toMatchObject({ subject: "Security.evtx", days: null, foundWithTime: 1 });
+  });
+  it("shows a log that was read before one that was not, when nothing was found", () => {
+    const view = copy();
+    view.timeline.entries = [];
+    expect(slabsOf(view).find((slab) => slab.id === "evtx")?.subject).toBe("System.evtx");
+  });
   it("counts every found time, not only the three it draws", () => {
     const view = copy();
     view.timeline.entries = [1, 2, 3, 4, 5].map((n) =>
@@ -123,7 +142,17 @@ describe("slabsOf", () => {
   it("says not found only of a source that was read and has no found evidence", () => {
     const ring = (view: ReportView, id: string) =>
       slabsOf(view).find((slab) => slab.id === id)?.notFound;
-    expect(ring(BASE, "prefetch")).toBe(true);
+    // With no not-found row, or one that was not measured, there is nothing to say "not found" about.
+    const answered = (...states: ("not_found" | "unmeasured")[]) => {
+      const view = copy();
+      view.evidence = states.map((state, i) =>
+        state === "unmeasured" ? { ...row(i), state, reason: "not_admin" } : { ...row(i), state },
+      ) as ReportView["evidence"];
+      return ring(view, "prefetch");
+    };
+    expect(answered("not_found")).toBe(true);
+    expect(answered("not_found", "unmeasured")).toBe(false);
+    expect(answered()).toBe(false);
     expect(ring(BASE, "bam")).toBe(false);
     expect(ring(withEmptyPrefetch(), "prefetch")).toBe(false);
     expect(ring(withLatePrefetch(), "prefetch")).toBe(false);
@@ -145,6 +174,26 @@ describe("slabsOf", () => {
     expect(prefetch?.marks.map((mark) => mark.day)).toEqual([1]);
   });
 });
+describe("the picture's data", () => {
+  const label = (key: string) => key;
+  it("keeps a found time past the horizon on the floor, under its own date", () => {
+    const lane = sceneData(label as never, slabsOf(BASE)).lanes.find((l) => l.id === "evtx");
+    expect(lane?.traces.map((trace) => [trace.day, trace.label])).toEqual([
+      [30, "2018-08-03"],
+      [30, "2018-07-09"],
+    ]);
+  });
+  it("names the log in front of the event-log slab", () => {
+    const evtx = (subject: string) => {
+      const [slab] = slabsOf(BASE).filter((s) => s.id === "evtx");
+      return slab && sceneData(label as never, [{ ...slab, subject }]).lanes[0]?.label;
+    };
+    expect(evtx("System.evtx")).toBe("Event log (System)");
+    expect(evtx("Microsoft-Windows-CodeIntegrity%4Operational.evtx")).toBe(
+      "Event log (CodeIntegrity)",
+    );
+  });
+});
 describe("TimeSlabs", () => {
   it("lists every slab in words in English, with its span, reason and marks", () => {
     const { container, rerender } = render(<TimeSlabs view={BASE} />);
@@ -157,12 +206,12 @@ describe("TimeSlabs", () => {
     expect(container.querySelectorAll(".time-slabs-list li")).toHaveLength(6);
     const list = container.querySelector(".time-slabs-list")?.textContent ?? "";
     for (const text of [
-      "NTFS change journal",
-      "Windows Prefetch",
-      "Microsoft-Windows-CodeIntegrity%4Operational.evtx",
+      "USN Journal",
+      "Prefetch: ",
+      "Event log · System.evtx",
       "3641 days",
       "not read — Windows refused to open this",
-      "2 found with a time",
+      "2 times from what was found",
     ]) {
       expect(list).toContain(text);
     }
@@ -170,6 +219,11 @@ describe("TimeSlabs", () => {
     expect(screen.getByRole("img", { name: "How far back each source reaches" }).tagName).toBe(
       "CANVAS",
     );
+    // Nothing was read, so there is no count to give, not even a zero.
+    const bam = [...container.querySelectorAll(".time-slabs-list li")].find((li) =>
+      li.textContent?.startsWith("BAM"),
+    );
+    expect(bam?.textContent).toBe("BAM: not read — Windows refused to open this");
     rerender(<TimeSlabs view={withEmptyPrefetch()} />);
     expect(container.querySelector(".time-slabs-list")?.textContent).toContain(
       "holds nothing with a time",
@@ -184,10 +238,10 @@ describe("TimeSlabs", () => {
     const { container } = render(<TimeSlabs view={BASE} />);
     expect(screen.getByText("แต่ละแหล่งย้อนดูได้ไกลแค่ไหน")).toBeTruthy();
     const list = container.querySelector(".time-slabs-list")?.textContent ?? "";
-    expect(list).toContain("Prefetch ของ Windows");
+    expect(list).toContain("Prefetch: ");
     expect(list).toContain("3641 วัน");
     expect(list).toContain("อ่านไม่ได้ — Windows ไม่อนุญาตให้เปิดอ่าน");
-    expect(list).toContain("เจอแบบมีเวลา 2 รายการ");
+    expect(list).toContain("มีเวลา 2 จุดจากสิ่งที่เจอ");
   });
   it("renders nothing without trace_ages or rows", () => {
     const view = copy();

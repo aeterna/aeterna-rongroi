@@ -91,20 +91,21 @@
     </div>
   </div>
 
-  <figure class="slabs" data-slabs aria-labelledby="slabs-tag" data-msg-found="เจอ {n} รายการ" data-msg-none="ไม่เจอใน {n} วันล่าสุด" data-msg-end="ไม่เจอใน {n} วันที่เก็บไว้ ก่อนหน้านั้นย้อนไม่ถึง" data-msg-beyond="ก่อน {n} วันย้อนไม่ถึง" data-msg-unmeasured="ยังไม่ได้วัด" data-msg-admin="ยังไม่ได้วัด: ต้องใช้สิทธิ์ผู้ดูแลระบบ" data-msg-here="เจอ loader.exe ตอนนี้" data-msg-gone="ไม่เจอไฟล์ ตอนนี้" data-msg-deleted="ลบแล้ว" data-msg-restore="เอาไฟล์กลับมา" data-msg-today="วันนี้" data-msg-ago="{n} วันก่อน" data-msg-days="{n} วัน">
+  <figure class="slabs" data-slabs aria-labelledby="slabs-tag" data-msg-found="เจอ {n} รายการ" data-msg-none="ไม่เจอใน {n} วันล่าสุด" data-msg-none-one="ไม่เจอใน 1 วันล่าสุด" data-msg-yesterday="1 วันก่อน" data-msg-end="ไม่เจอใน {n} วันที่เก็บไว้ ก่อนหน้านั้นย้อนไม่ถึง" data-msg-beyond="ก่อน {n} วันย้อนไม่ถึง" data-msg-unmeasured="ยังไม่ได้วัด" data-msg-admin="ยังไม่ได้วัด: ต้องใช้สิทธิ์ผู้ดูแลระบบ" data-msg-here="เจอ loader.exe ตอนนี้" data-msg-gone="ไม่เจอไฟล์ ตอนนี้" data-msg-deleted="ลบแล้ว" data-msg-restore="เอาไฟล์กลับมา" data-msg-today="วันนี้" data-msg-ago="{n} วันก่อน" data-msg-days="{n} วัน">
     <p class="slabs-tag" id="slabs-tag">ข้อมูลตัวอย่าง ไม่ใช่เครื่องของคุณ</p>
     <canvas data-slabs-canvas hidden aria-hidden="true"></canvas>
     <div class="slabs-panel">
       <div class="slabs-controls">
         <button type="button" data-slabs-play hidden>สแกนอีกรอบ</button>
-        <button type="button" data-slabs-delete aria-pressed="false" hidden>ลบไฟล์ loader.exe</button>
+        <button type="button" data-slabs-delete hidden>ลบไฟล์ loader.exe</button>
         <button type="button" data-slabs-admin aria-pressed="false" hidden>สิทธิ์ผู้ดูแลระบบ</button>
         <div class="slabs-day">
           <label data-slabs-day-label for="slabs-day" hidden>ลากเพื่อย้อนเวลา</label>
-          <output data-slabs-day-out for="slabs-day" hidden></output>
+          <output aria-live="off" data-slabs-day-out for="slabs-day" hidden></output>
           <input type="range" id="slabs-day" data-slabs-day min="0" max="30" step="0.5" value="30" hidden>
         </div>
       </div>
+      <p class="visually-hidden" role="status" data-slabs-status></p>
       <ul class="slabs-read">
         <li data-lane="file" data-days="1" data-file data-traces="[{&quot;day&quot;:0.45,&quot;label&quot;:&quot;loader.exe&quot;}]" class="found"><span class="mark mark-found" aria-hidden="true"></span> <b>ไฟล์ในเครื่อง</b> <span>เจอ loader.exe ตอนนี้</span></li>
         <li data-lane="usn" data-days="2" data-admin data-traces-when="deleted" data-traces="[{&quot;day&quot;:1.3,&quot;label&quot;:&quot;บันทึกการลบ&quot;}]" class="unmeasured"><span class="mark mark-unmeasured" aria-hidden="true"></span> <b>USN Journal</b> <span>ยังไม่ได้วัด: ต้องใช้สิทธิ์ผู้ดูแลระบบ</span></li>

@@ -65,9 +65,14 @@ function advanceTo(time: number): void {
   frames.clear();
   for (const callback of due) callback(time);
 }
+let onScreen = true;
+let views: ((visible: boolean) => void)[] = [];
 class FakeObserver {
   constructor(private readonly callback: (entries: unknown[]) => void) {}
-  observe = (target: unknown) => this.callback([{ isIntersecting: true, target }]);
+  observe = (target: unknown) => {
+    views.push((isIntersecting) => this.callback([{ isIntersecting, target }]));
+    this.callback([{ isIntersecting: onScreen, target }]);
+  };
   unobserve = () => {};
   disconnect = () => {};
 }
@@ -84,6 +89,8 @@ Reflect.set(globalThis, "ResizeObserver", FakeObserver);
 Reflect.set(window, "ResizeObserver", FakeObserver);
 beforeEach(() => {
   frames.clear();
+  onScreen = true;
+  views = [];
   clock = 0;
   nextFrame = 0;
   rafCalls = 0;
@@ -183,6 +190,38 @@ describe("createScene", () => {
     const destroyed = rafCalls;
     advanceTo(1300);
     expect(rafCalls).toBe(destroyed);
+  });
+  it("answers at once while nobody can see the canvas", () => {
+    onScreen = false;
+    const { canvas } = makeCanvas(1160, 600);
+    const days: number[] = [];
+    const scene = sceneOn(canvas, (day) => days.push(day));
+    // Before its first view the end state stands, never an empty floor of day 0.
+    expect(days.every((day) => day === DATA.horizon)).toBe(true);
+    scene.goTo(12);
+    expect(days.at(-1)).toBe(12);
+    scene.play();
+    expect(days.at(-1)).toBe(DATA.horizon);
+    expect(frames.size).toBe(0);
+  });
+  it("finishes a run that is scrolled out of view", () => {
+    const { canvas } = makeCanvas(1160, 600);
+    const days: number[] = [];
+    sceneOn(canvas, (day) => days.push(day));
+    advanceTo(0);
+    advanceTo(1000);
+    expect(days.at(-1)).toBeLessThan(DATA.horizon);
+    for (const see of views) see(false);
+    expect(days.at(-1)).toBe(DATA.horizon);
+  });
+  it("never moves the pane past the floor", () => {
+    const { canvas } = makeCanvas(1160, 600);
+    const days: number[] = [];
+    const scene = sceneOn(canvas, (day) => days.push(day), true);
+    scene.goTo(2732);
+    expect(days.at(-1)).toBe(DATA.horizon);
+    scene.goTo(-3);
+    expect(days.at(-1)).toBe(0);
   });
   it("draws the not-found ring for an empty lane unless the caller says it is not one", () => {
     const rings = (ring?: boolean) => {

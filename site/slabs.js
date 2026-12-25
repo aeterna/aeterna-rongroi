@@ -19,9 +19,10 @@ function start(root) {
   const day = part("day");
   const dayLabel = part("day-label");
   const dayOut = part("day-out");
+  const status = part("status");
   const items = Array.from(root.querySelectorAll("[data-lane]"));
   const controls = [play, remove, admin, dayLabel, dayOut, day];
-  if (!canvas || controls.includes(null) || items.length === 0) return;
+  if (!canvas || !status || controls.includes(null) || items.length === 0) return;
 
   const say = (name, n) => (root.getAttribute("data-msg-" + name) || "").replace("{n}", String(n));
   const horizon = Number(day.max);
@@ -32,7 +33,7 @@ function start(root) {
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
   let deleted = false;
   let elevated = false;
-  let holding = false; // a hand is on the slider, so the pane follows it and not the other way round
+  let dragged = false; // the reader set the slider last, so the pane follows it and never moves it
 
   function readLane(item) {
     const name = item.querySelector("b");
@@ -99,17 +100,19 @@ function start(root) {
       const more = past ? " · " + say("beyond", lane.days) : "";
       return ["found", say("found", seen) + more];
     }
-    return ["not_found", past ? say("end", lane.days) : say("none", Math.max(1, Math.round(at)))];
+    if (past) return ["not_found", say("end", lane.days)];
+    const whole = Math.round(at);
+    return ["not_found", whole <= 1 ? say("none-one") : say("none", whole)];
   }
 
   function showDay(at) {
     const whole = Math.round(at);
-    const words = whole === 0 ? say("today") : say("ago", whole);
+    const words = whole === 0 ? say("today") : whole === 1 ? say("yesterday") : say("ago", whole);
     if (dayOut.textContent !== words) {
       dayOut.textContent = words;
       day.setAttribute("aria-valuetext", words);
     }
-    if (!holding) day.value = String(at);
+    if (!dragged) day.value = String(at);
     for (const lane of lanes) {
       const [state, text] = answer(lane, at);
       if (lane.words.textContent !== text) lane.words.textContent = text;
@@ -127,28 +130,31 @@ function start(root) {
     onDay: showDay,
   });
 
-  function toggle(button, pressed) {
-    button.setAttribute("aria-pressed", String(pressed));
+  // A toggle shows every source's answer again, and says the new list once for a screen reader.
+  function changed() {
+    dragged = false;
     scene.setData(sceneData());
     scene.goTo(horizon);
+    status.textContent = lanes.map((lane) => lane.label + ": " + answer(lane, horizon)[1]).join(". ");
   }
 
-  play.addEventListener("click", () => scene.play());
+  play.addEventListener("click", () => {
+    dragged = false;
+    scene.play();
+  });
   remove.addEventListener("click", () => {
     deleted = !deleted;
     remove.textContent = deleted ? say("restore") : removeText;
-    toggle(remove, deleted);
+    changed();
   });
   admin.addEventListener("click", () => {
     elevated = !elevated;
-    toggle(admin, elevated);
+    admin.setAttribute("aria-pressed", String(elevated));
+    changed();
   });
   day.addEventListener("input", () => {
-    holding = true;
+    dragged = true;
     scene.goTo(Number(day.value));
-  });
-  day.addEventListener("change", () => {
-    holding = false;
   });
   // The canvas draws its own text, so it is drawn again once the page's typeface has arrived.
   if (document.fonts) document.fonts.ready.then(() => scene.setData(sceneData()));

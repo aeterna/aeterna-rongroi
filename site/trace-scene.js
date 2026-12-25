@@ -131,7 +131,11 @@ class Scene {
       this.io = new IntersectionObserver((entries) => {
         // Entries can arrive batched; the newest one carries the current visibility.
         this.vis = entries[entries.length - 1].isIntersecting;
-        if (!this.vis) { return; }
+        if (!this.vis) {
+          // Its end state stands while nobody sees it, so the words beside it never stop half way.
+          if (this.seen) { this.settle(); }
+          return;
+        }
         if (!this.seen) { this.seen = true; this.play(); }
         this.kick();
       }, { threshold: 0.25 });
@@ -167,13 +171,13 @@ class Scene {
         this.byId.set(trace.id, entry);
       });
     });
-    if (this.frozen()) { this.settle(); } else { this.kick(); }
+    if (this.frozen() || !this.vis) { this.settle(); } else { this.kick(); }
   }
 
   shown(trace) { return this.day >= trace.day - 0.01; }
 
   play() {
-    if (this.frozen()) {
+    if (this.frozen() || !this.vis) {
       this.goal = this.data.horizon;
       this.settle();
       return;
@@ -186,8 +190,8 @@ class Scene {
 
   goTo(day) {
     this.auto = null;
-    this.goal = day;
-    if (this.frozen()) { this.settle(); } else { this.kick(); }
+    this.goal = Math.max(0, Math.min(day, this.data.horizon));
+    if (this.frozen() || !this.vis) { this.settle(); } else { this.kick(); }
   }
 
   settle() {
@@ -270,6 +274,7 @@ class Scene {
     if (!W) { return; }
     const H = this.H;
     const small = W < 600;
+    const names = [];
     const data = this.data;
     const horizon = data.horizon;
     const dayDepth = HORIZON_Z / horizon;
@@ -344,12 +349,17 @@ class Scene {
           g.stroke();
         }
       }
-      const p = P([x, 0, 0.12]);
-      font(small ? 12 : 14, 600);
-      g.textAlign = "center"; g.textBaseline = "top";
-      g.fillStyle = rgb(SKY.ink); g.fillText(lane.label, p[0], p[1]);
-      g.textBaseline = "middle";
+      names.push([lane.label, P([x, 0, 0.12])]);
     }
+    // The names stand on top of every slab. A long one starts under its own slab and runs outward, but
+    // never past the canvas.
+    font(small ? 12 : 14, 600);
+    g.textAlign = "center"; g.textBaseline = "top"; g.fillStyle = rgb(SKY.ink);
+    for (const [name, p] of names) {
+      const half = g.measureText(name).width / 2;
+      g.fillText(name, Math.min(p[0] + Math.max(0, half - (small ? 40 : 48)), W - half - 6), p[1]);
+    }
+    g.textBaseline = "middle";
     for (const tick of data.ticks) {
       const p = P([1.24, 0, tick.day * dayDepth]);
       font(small ? 11 : 13);

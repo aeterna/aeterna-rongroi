@@ -263,11 +263,12 @@
   "time_slabs": {
     "title": "How far back each source reaches",
     "note": "This shows what the finished scan read. A short slab is ordinary on many PCs: what came before it is not known.",
-    "marks_one": "{{count}} found with a time",
-    "marks_other": "{{count}} found with a time",
+    "marks_one": "{{count}} time from what was found",
+    "marks_other": "{{count}} times from what was found",
     "unmeasured": "Not measured",
     "tick_today": "Today",
-    "tick_days": "{{count}} days"
+    "tick_days": "{{count}} days",
+    "tick_beyond": "{{count}} days or more"
   },
   "cross_source": {
     "title": "FiveM on this PC, beside Windows' records of programs that ran",

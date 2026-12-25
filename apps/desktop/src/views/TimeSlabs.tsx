@@ -14,36 +14,52 @@ import { type Slab, slabsOf } from "./TimeSlabs.data";
 
 const HORIZON = 30;
 const TICKS = [0, 7, 14, 30] as const;
+/** The name in front of a slab. The event log is many files, so its slab says which one it is. */
+function laneLabel(slab: Slab): string {
+  const short = SHORT[slab.id] ?? slab.id;
+  const log = slab.subject
+    ?.replace(/\.evtx$/i, "")
+    .replace(/%4.*$/, "")
+    .replace(/^Microsoft-Windows-/, "");
+  return log ? `${short} (${log})` : short;
+}
+
 /** `not_admin` is "not known", never "empty"; `source_absent` and `source_empty` keep their words. */
 function notRead(t: TFunction, reason: UnmeasuredReason): string {
   if (reason === "not_admin") return t("trace_ages.not_admin");
   if (reason === "source_absent" || reason === "source_empty") return t(`reason.${reason}`);
   return t("trace_ages.not_read", { reason: t(`reason.${reason}`) });
 }
-/** The slab's name in words; the raw name starts with its collector id, then subject or place. */
-function slabName(t: TFunction, slab: Slab): string {
-  const prefix = `${slab.id} · `;
-  const detail = slab.name.startsWith(prefix) ? slab.name.slice(prefix.length) : null;
-  const collector = t(`collector.${slab.id}`, { defaultValue: slab.id });
-  if (!detail) return collector;
-  return `${collector} · ${t(`trace_ages.place.${detail}`, { defaultValue: detail })}`;
-}
+/** Windows' own names, the same in every language and short enough to stand in front of a slab. */
+const SHORT: Record<string, string> = {
+  usn: "USN Journal",
+  prefetch: "Prefetch",
+  userassist: "UserAssist",
+  bam: "BAM",
+  pca: "PCA",
+  evtx: "Event log",
+};
+
 /** The scene's data with translated labels; marks carry their entry's date from their id. */
-function sceneData(t: TFunction, slabs: Slab[]): SceneData {
+export function sceneData(t: TFunction, slabs: Slab[]): SceneData {
   return {
     horizon: HORIZON,
     ticks: TICKS.map((day) => ({
       day,
-      label: day === 0 ? t("time_slabs.tick_today") : t("time_slabs.tick_days", { count: day }),
+      label:
+        day === 0
+          ? t("time_slabs.tick_today")
+          : t(day === HORIZON ? "time_slabs.tick_beyond" : "time_slabs.tick_days", { count: day }),
     })),
     lanes: slabs.map((slab) => ({
       id: slab.id,
-      label: slabName(t, slab),
+      label: laneLabel(slab),
       days: slab.days,
       ring: slab.notFound,
       traces: slab.marks.map((mark) => ({
         id: mark.id,
-        day: mark.day,
+        // Older than the floor: it stands on the last line, which reads "or more", under its own date.
+        day: Math.min(mark.day, HORIZON),
         label: mark.id.slice(0, 10),
       })),
     })),
@@ -88,8 +104,10 @@ export function TimeSlabs({ view, mode, focusRule }: Props) {
           return (
             <li key={slab.id} data-state={state}>
               <span className="time-slabs-line">
-                <strong>{slabName(t, slab)}</strong>: {far} ·{" "}
-                {t("time_slabs.marks", { count: slab.foundWithTime })}
+                <strong>{SHORT[slab.id] ?? slab.id}</strong>
+                {slab.subject && ` · ${slab.subject}`}: {far}
+                {(slab.foundWithTime > 0 || (slab.days !== null && !slab.holdsNothing)) &&
+                  ` · ${t("time_slabs.marks", { count: slab.foundWithTime })}`}
               </span>
             </li>
           );
