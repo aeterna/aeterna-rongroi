@@ -1,4 +1,17 @@
 {
   "version": 1,
-  "leases": []
+  "leases": [
+    {
+      "id": "slabs-l1-57376981",
+      "repo": "aeterna-rongroi",
+      "lane": "slabs-l1",
+      "host": "mac",
+      "scope": [
+        "site/trace-scene.js"
+      ],
+      "plan": "time-slabs",
+      "acquired": "2026-12-25T03:50:51Z",
+      "expires": "2026-12-25T07:50:51Z"
+    }
+  ]
 }
