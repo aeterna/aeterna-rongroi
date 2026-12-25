@@ -14,5 +14,7 @@ export default defineConfig({
   },
   test: {
     environment: "jsdom",
+    // The tests that render a whole report take 4 to 5 s on a CI runner, right at Vitest's default of 5 s.
+    testTimeout: 20_000,
   },
 });

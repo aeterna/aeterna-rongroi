@@ -13,13 +13,13 @@
 </picture>
 </a>
 
-### [Download the desktop app (Windows, 0.19.0)](https://github.com/aeterna/aeterna-rongroi/releases/download/v2026.12.18-0.19.0/aeterna-rongroi-0.19.0-windows-x64.exe)
+### [Download the desktop app (Windows, 0.20.0)](https://github.com/aeterna/aeterna-rongroi/releases/download/v2026.12.25-0.20.0/aeterna-rongroi-0.20.0-windows-x64.exe)
 
-One portable file · no install · no network · [all files and SHA256SUMS](https://github.com/aeterna/aeterna-rongroi/releases/tag/v2026.12.18-0.19.0)
+One portable file · no install · no network · [all files and SHA256SUMS](https://github.com/aeterna/aeterna-rongroi/releases/tag/v2026.12.25-0.20.0)
 
 **[Try it on the website](https://aeterna.github.io/aeterna-rongroi/en/) · [Screenshare guide](docs/screenshare-guide.md) · [Rules](docs/rules-reference.md) · [Test results](docs/test-results.md) · [Privacy](PRIVACY.md) · [Discord](https://discord.gg/eZ8CNrGe2b)**
 
-[![Release](https://img.shields.io/badge/Release-0.19.0-0869b0?style=flat-square&logo=windows)](https://github.com/aeterna/aeterna-rongroi/releases)
+[![Release](https://img.shields.io/badge/Release-0.20.0-0869b0?style=flat-square&logo=windows)](https://github.com/aeterna/aeterna-rongroi/releases)
 [![Rules](https://img.shields.io/badge/Rules-85-6a4fe0?style=flat-square)](docs/rules-reference.md)
 [![License](https://img.shields.io/badge/License-GPL--3.0-4f5d77?style=flat-square)](LICENSE)
 
@@ -30,7 +30,7 @@ One portable file · no install · no network · [all files and SHA256SUMS](http
 > [!WARNING]
 > **Pre-alpha.** The scanner currently implements 85 rules across 27 collectors. Most rules are experimental and calibrated for research and testing. Never ban a player solely based on these results, and never proclaim a machine is "clean".
 
-**Latest release: [0.19.0](https://github.com/aeterna/aeterna-rongroi/releases/tag/v2026.12.18-0.19.0)**, 18 December 2026.
+**Latest release: [0.20.0](https://github.com/aeterna/aeterna-rongroi/releases/tag/v2026.12.25-0.20.0)**, 25 December 2026.
 
 **An offline, open-source PC-check tool for FiveM communities.** It looks for traces that cheats leave on a Windows PC and for machine settings that make cheating easier, then presents the evidence with full technical provenance. **It never gives a "clean" verdict.**
 
@@ -41,7 +41,7 @@ Players can run it to inspect their own machines, or server staff can review fin
 ## Quick Start
 
 ### Graphical Desktop App (Recommended)
-1. Download `aeterna-rongroi-0.19.0-windows-x64.exe` from [Official Releases](https://github.com/aeterna/aeterna-rongroi/releases).
+1. Download `aeterna-rongroi-0.20.0-windows-x64.exe` from [Official Releases](https://github.com/aeterna/aeterna-rongroi/releases).
 2. Run the application (portable single-file, 100% offline, zero network dependencies).
 3. Choose **Self Check** to inspect your own machine or **SS Mode** for staff review.
 4. Easily switch between the **Overview Summary** (plain-language breakdown with AI export) and the **Detailed Report** (forensic technical facts).
@@ -49,11 +49,11 @@ Players can run it to inspect their own machines, or server staff can review fin
 ### Standalone CLI (Zero-GUI / Minimal Environment)
 Open Command Prompt (`cmd`) and run:
 ```bat
-.\aeterna-rongroi-cli-0.19.0-windows-x64.exe scan --mode self
+.\aeterna-rongroi-cli-0.20.0-windows-x64.exe scan --mode self
 ```
 For screenshare review with user path redaction:
 ```bat
-.\aeterna-rongroi-cli-0.19.0-windows-x64.exe scan --mode ss
+.\aeterna-rongroi-cli-0.20.0-windows-x64.exe scan --mode ss
 ```
 
 ## Use it with your server's reports
