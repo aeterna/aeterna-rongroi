@@ -138,6 +138,11 @@ fn text(lang: Lang, key: &str) -> &'static str {
     }
 }
 
+/// The word `render` prints for an evidence state's label, for the terminal view (ADR 0100).
+pub(crate) fn state_label(lang: Lang, key: &str) -> &'static str {
+    text(lang, key)
+}
+
 /// Text for the elevation and consent flow, kept apart from [`text`] so that function stays under
 /// clippy's line limit.
 fn text_elevate(lang: Lang, key: &str) -> &'static str {

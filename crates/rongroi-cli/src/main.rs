@@ -6,6 +6,7 @@
 
 mod game_windows;
 mod output;
+mod terminal;
 mod trace_ages;
 
 use std::io::{BufRead, Write};

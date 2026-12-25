@@ -1413,7 +1413,7 @@ mod tests {
         assert!(total > 0, "a standard scan calls collectors");
         assert_eq!(steps.len(), total * 2, "one Started and one Finished each");
         let mut expected = 0;
-        for pair in steps.chunks_exact(2) {
+        for pair in steps.as_chunks::<2>().0 {
             let (started, index, step_total, collector) = &pair[0];
             let (finished, other_index, other_total, other_collector) = &pair[1];
             assert!(*started, "a pair opens with Started: {collector}");
