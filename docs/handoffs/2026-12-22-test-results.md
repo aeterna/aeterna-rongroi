@@ -5,7 +5,7 @@ SPDX-License-Identifier: CC-BY-SA-4.0
 
 # Handoff — หน้าผลทดสอบ ฟอร์ม tester และ ledger ที่บอก commit
 
-> **สถานะ:** เปิดใช้บน `dev` แล้วเมื่อ 2026-12-22 · เหลือสรุปผลหลัง release ถัดไป (หัวข้อ 4)
+> **สถานะ:** เปิดใช้บน `dev` แล้วเมื่อ 2026-12-22 · อัปเดตหลัง release 0.20.0 เมื่อ 2026-12-25 (หัวข้อ 4)
 > **ADR:** [0074](../adr/0074-a-coverage-table-for-the-rules.md) และ [0076](../adr/0076-lab-replay.md) (หัวข้อที่ลงวันที่ 2026-12-22)
 > **เจ้าของการตัดสินใจ:** Pik · **ทำโดย:** Claude Code - Claude Opus 5.6 (Orchestrator) กับ engineer run ผ่าน `aeterna-delegate`
 
@@ -18,6 +18,7 @@ SPDX-License-Identifier: CC-BY-SA-4.0
 | วิธีช่วยทดสอบ | [`CONTRIBUTING.md`](../../CONTRIBUTING.md) หัวข้อ "Help test" |
 | โพสต์ชวน tester | [Discussion 344](https://github.com/aeterna/aeterna-rongroi/discussions/344) |
 | ผล lab บน 0.19.0 | ผ่าน 11 จาก 11 ฉาก รหัสการรันอยู่ใน ADR 0076 และมี 15 แถวใน `rules/measured.csv` |
+| ผล lab บน 0.20.0 | ผ่าน 11 จาก 11 ฉาก (2026-12-25) อยู่ใน ADR 0076 และมีอีก 15 แถวใน `rules/measured.csv` |
 | ช่อง `commit` ใน ledger | `cargo xtask lab-check --evidence … --date … --commit …` |
 
 ## 2. กฎสั้นสำหรับ session อื่น
@@ -49,6 +50,9 @@ SPDX-License-Identifier: CC-BY-SA-4.0
 - อัปเดตหน้าผลทั้งสองภาษา รวมจำนวน rule ที่ยังเป็น experimental
 - เปลี่ยนภารกิจทดสอบ 3 ถึง 5 ข้อ
 - สรุปให้ Pik: มีคนส่งผลไหม ข้อมูลครบไหม ใช้เวลาคัดกรองเท่าไร แล้วให้ Pik ตัดสินเรื่องขึ้นเว็บ
+
+**ทำครบสำหรับ 0.20.0 แล้ว (2026-12-25)** ยังไม่มีใครส่งผลเข้ามา ทั้งใน issue และใน Discussion 344 จึงคงภารกิจเดิมไว้และเพิ่มเรื่องภาพวันที่ในหน้าภาพรวม
+รายการด้านบนใช้ซ้ำทุก release
 
 **ยังไม่ทราบสาเหตุ:** ฉากเปลี่ยนเวลาเครื่องเห็นการเปลี่ยนหนึ่งครั้งจากสองครั้ง (ADR 0078)
 

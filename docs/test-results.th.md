@@ -9,12 +9,12 @@ English: [test-results.md](test-results.md) · วิธีช่วยทดส
 - lab คือเครื่องเสมือนหนึ่งเครื่อง: Windows 11 บน Arm, build 26300 ไม่ใช่ PC เล่นเกมทั่วไป
 - ฉากที่ผ่านแปลว่าโปรแกรมแสดงร่องรอยนั้นได้ ไม่ได้แปลว่าหาชีตเจอทุกแบบ
 - ไม่มีผลใดในหน้านี้บอกว่าเครื่องสะอาด ([ADR 0002](adr/0002-evidence-not-verdict.md))
-- ใน 0.19.0 มี rule 74 จาก 85 ตัวที่ยังเป็น experimental ดูจำนวนเต็มที่ [coverage.md](coverage.md)
+- ใน 0.20.0 มี rule 74 จาก 85 ตัวที่ยังเป็น experimental ดูจำนวนเต็มที่ [coverage.md](coverage.md)
 
 ## แสดงได้จริงใน lab
 
-ผ่านครบสิบเอ็ดฉากเมื่อ 2026-12-22 ด้วย build จาก tag 0.19.0 ([`37181bd`](https://github.com/aeterna/aeterna-rongroi/commit/37181bd)) ผู้ดูแลสร้างเองจาก source เดียวกับ release
-ไม่ใช่ไฟล์ที่แจกใน release รายการรันอยู่ใน [ADR 0076](adr/0076-lab-replay.md)
+ผ่านครบสิบเอ็ดฉากเมื่อ 2026-12-25 ด้วย build จาก tag 0.20.0 ([`383164b`](https://github.com/aeterna/aeterna-rongroi/commit/383164b)) ผู้ดูแลสร้างเองจาก source เดียวกับ release
+ไม่ใช่ไฟล์ที่แจกใน release และผ่านครบเช่นกันเมื่อ 2026-12-22 ด้วย build ของ 0.19.0 ([`37181bd`](https://github.com/aeterna/aeterna-rongroi/commit/37181bd)) รายการรันอยู่ใน [ADR 0076](adr/0076-lab-replay.md)
 
 | ฉาก | เพิ่มใน | build ก่อนหน้าที่ทดสอบ |
 |---|---|---|
@@ -30,7 +30,7 @@ English: [test-results.md](test-results.md) · วิธีช่วยทดส
 | [โปรแกรมที่เปลี่ยนชื่อ รัน แล้วถูกลบ](../lab/scenarios/game_windows/renamed-program-run-then-deleted/README.md) | [`85f4215`](https://github.com/aeterna/aeterna-rongroi/commit/85f4215) | [`508ab46`](https://github.com/aeterna/aeterna-rongroi/commit/508ab46) |
 | [โปรแกรมที่เปลี่ยนชื่อขณะรันอยู่](../lab/scenarios/game_windows/program-renamed-while-running/README.md) | [`bb1f48f`](https://github.com/aeterna/aeterna-rongroi/commit/bb1f48f) | [`d5c4975`](https://github.com/aeterna/aeterna-rongroi/commit/d5c4975) |
 
-ฉากเปลี่ยนเวลาเครื่องเปลี่ยนเวลาสองครั้ง โปรแกรมแสดงหนึ่งในสองครั้ง ทั้งในเดือนตุลาคมและบน 0.19.0 และยังไม่ทราบสาเหตุ
+ฉากเปลี่ยนเวลาเครื่องเปลี่ยนเวลาสองครั้ง โปรแกรมแสดงหนึ่งในสองครั้ง ทั้งในเดือนตุลาคม บน 0.19.0 และบน 0.20.0 และยังไม่ทราบสาเหตุ
 ([ADR 0078](adr/0078-programs-recorded-near-a-game-session.md)) ฉากนี้กำหนดไว้แค่ว่าต้องเห็นอย่างน้อยหนึ่งครั้ง
 
 ## เจอ แก้ และ release แล้ว
@@ -43,6 +43,9 @@ English: [test-results.md](test-results.md) · วิธีช่วยทดส
 | Event Log service ที่ไม่ตอบ ทำให้ rule อื่นเรื่อง event log ใช้ไม่ได้ไปด้วย | [`9ec9498`](https://github.com/aeterna/aeterna-rongroi/commit/9ec9498) | 0.3.0 | `a_service_that_never_answers_costs_the_configuration_and_not_the_logs` |
 | การอ่านที่ล้มอาจถูกนับรวมแทนที่จะแสดงให้เห็น | [`5f42c5c`](https://github.com/aeterna/aeterna-rongroi/commit/5f42c5c) | 0.2.0 | `ss_view_lists_a_read_failed_result_even_though_its_rule_declared_it` |
 | ด่านตรวจ rule ของเราเองสองตัวไม่มีวันล้ม | [`44dde86`](https://github.com/aeterna/aeterna-rongroi/commit/44dde86) | 0.2.0 | `a_match_field_the_collector_cannot_emit_is_rejected` |
+| หน้าภาพรวมอาจบอกว่าสแกนโดยไม่มีสิทธิ์ผู้ดูแลระบบ ทั้งที่มีสิทธิ์นั้น | [`56de0ee`](https://github.com/aeterna/aeterna-rongroi/commit/56de0ee) | 0.20.0 | `does not say an administrator's scan ran without those rights` |
+
+รายการสุดท้ายตรวจซ้ำด้วยไฟล์ที่แจกใน release 0.20.0 ด้วย โดยรันแบบผู้ดูแลระบบบน PC Windows 11
 
 เราเพิ่มรายการที่นี่เมื่อตัวแก้อยู่ใน release และตรวจซ้ำแล้วเท่านั้น ส่วนรายงานเรื่องวิธีหลบการตรวจจัดการแบบส่วนตัว
 ([SECURITY.md](../SECURITY.md))
@@ -59,5 +62,6 @@ English: [test-results.md](test-results.md) · วิธีช่วยทดส
 
 1. **รัน Self Check หนึ่งครั้งบน Windows 10** ผลที่คาด: สแกนจบ และรายการที่วัดไม่ได้มีเหตุผลกำกับ
 2. **รัน Self Check บนเครื่องที่ใช้ antivirus อื่นนอกจาก Microsoft Defender** ผลที่คาด: เหมือนข้อ 1
-3. **เปิดโหมด SS กับเพื่อน** ผลที่คาด: ไม่เห็นชื่อผู้ใช้ Windows ของคุณ
-4. **อ่านผลของตัวเอง** แล้วบอกเราว่าประโยคไหนอ่านยาก ข้อนี้ไม่มีคำตอบที่ถูกหรือผิด
+3. **ดูภาพวันที่ในหน้าภาพรวมบนจอของคุณ** ผลที่คาด: วันที่ไม่ทับกัน และไม่ถูกตัดที่ขอบภาพ บอกขนาดจอและค่า scale ของ Windows มาด้วย
+4. **เปิดโหมด SS กับเพื่อน** ผลที่คาด: ไม่เห็นชื่อผู้ใช้ Windows ของคุณ
+5. **อ่านผลของตัวเอง** แล้วบอกเราว่าประโยคไหนอ่านยาก ข้อนี้ไม่มีคำตอบที่ถูกหรือผิด

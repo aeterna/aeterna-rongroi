@@ -278,3 +278,27 @@ All eleven scenarios, one after another, against one control replay (`20261222T0
   2026-11-05; every replay above ran at the real date.
 - **The ledger has fifteen rows from these runs**, with the commit of the tested build (ADR 0074, "Amendment
   (2026-12-22)"). The four game-window scenarios name no rule, so they have none.
+
+## Replay of all scenarios on 0.20.0 (2026-12-25)
+
+The same eleven scenarios, against one control replay (`20261225T104658Z-control`), on the same machine (Windows 11 build
+26300, Arm64). The build is `x86_64-pc-windows-gnu`, made from the tag `v2026.12.25-0.20.0` (`383164b`). The rules bundle is
+the one 0.19.0 carried (`6a22506c…`, 85 rules). It is not the released executable.
+
+| Run | Scenario | `lab-check` |
+|---|---|---|
+| `20261225T104916Z` | `autostart/unsigned-program-in-profile-run-key` | 2 ok, 0 failed |
+| `20261225T105237Z` | `defender_exclusion/fivem-folder-excluded` | 2 ok, 0 failed |
+| `20261225T105505Z` | `evtx/application-log-cleared` | 3 ok, 0 failed |
+| `20261225T105859Z` | `evtx/application-log-read-only` | 3 ok, 0 failed |
+| `20261225T110107Z` | `game_windows/clock-changed-before-the-session` | 1 ok, 0 failed |
+| `20261225T110350Z` | `game_windows/downloaded-program-with-its-zone` | 3 ok, 0 failed |
+| `20261225T110629Z` | `game_windows/program-renamed-while-running` | 2 ok, 0 failed |
+| `20261225T110922Z` | `game_windows/renamed-program-run-then-deleted` | 3 ok, 0 failed |
+| `20261225T111231Z` | `net_config/fivem-name-in-hosts` | 2 ok, 0 failed |
+| `20261225T111546Z` | `posture/pwsh-script-block-logging-off-by-machine-policy` | 5 ok, 0 failed |
+| `20261225T111805Z` | `posture/script-block-logging-off-by-machine-policy` | 5 ok, 0 failed |
+
+- **The clock scenario still lists one change of two**, the change back, as in October and on 0.19.0. The other three
+  game-window scans list none.
+- **The ledger has fifteen rows from these runs.** The four game-window scenarios name no rule, so they have none.
