@@ -23,6 +23,7 @@ mod release_notes;
 mod release_verify;
 mod rules_reference;
 mod site;
+mod trace_picture;
 
 use std::path::{Path, PathBuf};
 
@@ -47,6 +48,8 @@ enum Command {
     RulesReference(rules_reference::Args),
     /// Write the light and dark README architecture diagrams from the template; `--check` fails if they are stale.
     ReadmeDiagram(readme_diagram::Args),
+    /// Write the light and dark README time-slab pictures with example data; `--check` fails if they are stale.
+    TracePicture(trace_picture::Args),
     /// Write docs/coverage.md from the rules, baseline lists, retention texts and the measurement ledger; `--check` fails if it is stale.
     Coverage(coverage::Args),
     /// Check one lab-replay scan against a scenario's `expect.yaml` (ADR 0076): `cargo xtask lab-check --expect <path> --scan <path>`.
@@ -89,6 +92,7 @@ fn main() -> anyhow::Result<()> {
         Command::CheckPinExpiry(args) => certificate_pins::run_expiry(&root, &args),
         Command::RulesReference(args) => rules_reference::run(&root, &args),
         Command::ReadmeDiagram(args) => readme_diagram::run(&root, &args),
+        Command::TracePicture(args) => trace_picture::run(&root, &args),
         Command::Coverage(args) => coverage::run(&root, &args),
         Command::LabCheck(args) => lab_check::run(&root, &args),
         Command::CheckLocales => check_locales::run(&root),
