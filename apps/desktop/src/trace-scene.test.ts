@@ -223,6 +223,29 @@ describe("createScene", () => {
     scene.goTo(-3);
     expect(days.at(-1)).toBe(0);
   });
+  it("never prints the unmeasured words over themselves", () => {
+    const { canvas, calls } = makeCanvas(946, 368);
+    const lanes = ["a", "b", "c", "d", "e", "f"].map((id) => ({
+      id,
+      label: id,
+      days: null,
+      traces: [],
+    }));
+    createScene(canvas, { ...UNMEASURED, lanes }, { reduced: () => true }).destroy();
+    const last = calls.map((call) => call.name).lastIndexOf("clearRect");
+    const words = calls
+      .slice(last)
+      .filter((call) => call.name === "fillText" && call.args[0] === UNMEASURED.unmeasuredLabel);
+    expect(words.length).toBeGreaterThan(0);
+    for (const [i, a] of words.entries()) {
+      for (const b of words.slice(i + 1)) {
+        const apart =
+          Math.abs(Number(a.args[1]) - Number(b.args[1])) > 40 ||
+          Math.abs(Number(a.args[2]) - Number(b.args[2])) > 16;
+        expect(apart).toBe(true);
+      }
+    }
+  });
   it("draws the not-found ring for an empty lane unless the caller says it is not one", () => {
     const rings = (ring?: boolean) => {
       const { canvas, calls } = makeCanvas(900, 400);

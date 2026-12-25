@@ -275,6 +275,7 @@ class Scene {
     const H = this.H;
     const small = W < 600;
     const names = [];
+    const said = [];
     const data = this.data;
     const horizon = data.horizon;
     const dayDepth = HORIZON_Z / horizon;
@@ -331,7 +332,13 @@ class Scene {
         const lp = P([x, 0.01, -(small ? 0.45 + i * 0.55 : 0.93)]);
         font(small ? 11 : 13);
         g.textAlign = "center"; g.textBaseline = "middle";
-        g.fillStyle = rgb(SKY.un); g.fillText(data.unmeasuredLabel, lp[0], lp[1]);
+        // Of slabs side by side only one carries the words where they would run into each other; each one
+        // keeps its dashed outline, and the caller's list gives every source its words.
+        const wide = g.measureText(data.unmeasuredLabel).width + 8;
+        if (said.every((q) => Math.abs(q[0] - lp[0]) > wide || Math.abs(q[1] - lp[1]) > 16)) {
+          said.push(lp);
+          g.fillStyle = rgb(SKY.un); g.fillText(data.unmeasuredLabel, lp[0], lp[1]);
+        }
       } else {
         box(x - hw, x + hw, 0, 0.055, 0, end, rgba(SKY.slab, SKY.slabAlpha), rgba(SKY.slab, Math.min(1, SKY.slabAlpha + 0.15)), rgba(SKY.side, 0.75), rgba(SKY.edge, 0.42));
         const pr = Math.min(this.day, lane.days) * dayDepth;

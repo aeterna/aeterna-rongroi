@@ -64,7 +64,9 @@ fn a_pipe_gets_plain_text_and_no_progress() {
         let output = run(&["scan", "--lang", lang], "");
         assert!(output.status.success(), "{}", text(&output.stderr));
         let stdout = text(&output.stdout);
-        assert!(!stdout.contains(['\x1b', '■', '━']), "{stdout}");
+        assert!(!stdout.contains(['\x1b', '━']), "{stdout}");
+        // The game-window section has always used the square; only the styled view puts it before a state.
+        assert!(!stdout.contains("■ ["), "{stdout}");
         assert!(
             !text(&output.stderr).contains('\r'),
             "{}",

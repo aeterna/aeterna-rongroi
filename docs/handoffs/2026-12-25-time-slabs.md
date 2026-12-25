@@ -65,8 +65,12 @@ export function createScene(canvas: HTMLCanvasElement, data: SceneData, options:
 
 All lanes are joined on the branch. Part of the code was written by the Orchestrator on the owner's order,
 because the delegated engines had run out of quota; those commits carry an `Exempt:` trailer, and another
-model reviewed the whole branch. **Not tested yet:** the window in WebView2, and the CLI's colours and progress
-line in Windows Terminal and in the older console host.
+model reviewed the whole branch. **Tried on real Windows**
+(Windows 11 build 26320, 2026-12-25): the window in WebView2 as a standard user, with the picture playing once
+and then standing still; the CLI in Windows Terminal and in the older console host; a pipe and `--json`, which
+hold no escape code. Two faults found there are fixed: "Not measured" printed over itself when several sources
+could not be read, and the bars shifted by one cell. The older console host spaces Thai marks apart, as it does
+in the plain text. **Not tried:** the window as administrator, and Windows 10.
 
 ## Way back
 

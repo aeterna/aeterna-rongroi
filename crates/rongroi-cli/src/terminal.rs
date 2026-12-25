@@ -176,7 +176,8 @@ fn source_name(row: &TraceAge) -> String {
         .flatten()
     {
         name.push(' ');
-        name.push_str(part);
+        // Most event logs share this prefix, which would leave several rows with the same cut name.
+        name.push_str(part.strip_prefix("Microsoft-Windows-").unwrap_or(part));
     }
     // A place or a subject is text read from the PC, so it never reaches the terminal as a control code.
     let mut chars: Vec<char> = name
@@ -184,8 +185,9 @@ fn source_name(row: &TraceAge) -> String {
         .map(|c| if c.is_control() { '?' } else { c })
         .collect();
     if chars.len() > NAME_CELLS {
-        chars.truncate(NAME_CELLS - 1);
-        chars.push('…');
+        // Three dots, not `…`: the older console host draws that one two cells wide in some fonts.
+        chars.truncate(NAME_CELLS - 3);
+        chars.extend("...".chars());
     }
     let width = chars.len();
     let mut out: String = chars.into_iter().collect();
@@ -457,6 +459,17 @@ mod tests {
         assert!(!late.contains("holds nothing"), "{late}");
         let empty = row_line(&words, &measured("a", None));
         assert!(empty.contains("holds nothing"), "{empty}");
+    }
+
+    #[test]
+    fn a_long_log_name_keeps_the_part_that_tells_it_apart_and_its_width() {
+        let name = source_name(&measured(
+            "Microsoft-Windows-CodeIntegrity%4Operational.evtx",
+            None,
+        ));
+        assert!(name.starts_with("prefetch CodeIntegrity"), "{name:?}");
+        assert!(name.is_ascii() && name.contains("... "), "{name:?}");
+        assert_eq!(name.len(), NAME_CELLS + 1);
     }
 
     #[test]
