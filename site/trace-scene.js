@@ -110,8 +110,8 @@ class Scene {
       if (this.raf) { cancelAnimationFrame(this.raf); }
       this.hiddenAt = performance.now(); this.raf = 0;
     } else {
-      if (this.auto && this.hiddenAt) { this.auto += performance.now() - this.hiddenAt; }
-      this.hiddenAt = 0; this.kick();
+      if (this.auto !== null && this.hiddenAt !== null) { this.auto += performance.now() - this.hiddenAt; }
+      this.hiddenAt = null; this.kick();
     }
   };
 
@@ -120,7 +120,7 @@ class Scene {
     this.o = options || {};
     this.reduced = typeof this.o.reduced === "function" ? this.o.reduced : () => false;
     this.day = 0; this.goal = data.horizon; this.yaw = 0; this.yg = 0; this.thr = 0;
-    this.auto = null; this.raf = 0; this.hiddenAt = 0;
+    this.auto = null; this.raf = 0; this.hiddenAt = null;
     this.vis = false; this.seen = false; this.W = 0; this.H = 0;
     this.ro = null; this.io = null;
     this.byId = new Map(); this.traces = [];
@@ -192,7 +192,7 @@ class Scene {
 
   settle() {
     // The end state of the current goal; a run that was playing settles at the horizon.
-    if (this.auto) { this.goal = this.data.horizon; }
+    if (this.auto !== null) { this.goal = this.data.horizon; }
     this.auto = null; this.day = this.goal;
     for (const e of this.traces) {
       e.k = this.shown(e.trace) ? 1 : 0;
@@ -214,7 +214,7 @@ class Scene {
   }
 
   kick() {
-    if (this.raf || !this.vis || !this.W || this.tabHidden()) { return; }
+    if (this.raf || !this.vis || !this.W || this.tabHidden() || this.frozen()) { return; }
     // No frames to schedule (an old engine, a plain test host): the end state stands at once.
     if (typeof requestAnimationFrame !== "function") { this.settle(); return; }
     this.raf = requestAnimationFrame((t) => { this.step(t); });
@@ -224,15 +224,16 @@ class Scene {
     this.raf = 0;
     if (this.frozen()) { this.settle(); return; }
     const horizon = this.data.horizon;
-    if (this.auto) {
+    if (this.auto !== null) {
       const q = Math.min(1, (t - this.auto) / RUN_MS);
       this.day = horizon * (q < 0.5 ? 2 * q * q : 1 - 2 * (1 - q) * (1 - q));
       this.goal = this.day;
       if (q >= 1) { this.auto = null; }
     } else {
       this.day = lerp(this.day, this.goal, 0.16);
+      if (Math.abs(this.day - this.goal) <= 0.02) { this.day = this.goal; }
     }
-    let moving = !!this.auto || Math.abs(this.day - this.goal) > 0.02;
+    let moving = this.auto !== null || Math.abs(this.day - this.goal) > 0.02;
     // A value close enough to its target snaps, so the loop can end instead of chasing forever.
     const ease = (v, target, speed) => {
       const n = lerp(v, target, speed);
@@ -246,7 +247,7 @@ class Scene {
       e.gone = ease(e.gone, e.ghost ? 1 : 0, 0.07);
     }
     this.yaw = ease(this.yaw, this.yg, 0.08);
-    this.thr = ease(this.thr, this.day >= last && !this.auto ? 1 : 0, this.day < last ? 0.2 : 0.06);
+    this.thr = ease(this.thr, this.day >= last && this.auto === null ? 1 : 0, this.day < last ? 0.2 : 0.06);
     this.draw();
     if (moving) { this.kick(); }
   }
@@ -391,7 +392,7 @@ class Scene {
       g.globalAlpha = 1;
     };
     const pane = () => {
-      const near = (this.auto || Math.abs(this.day - horizon) > 0.3) ? 1 : 0.35;
+      const near = (this.auto !== null || Math.abs(this.day - horizon) > 0.3) ? 1 : 0.35;
       poly([[-1.17, 0, zPane], [1.17, 0, zPane], [1.17, 0.4, zPane], [-1.17, 0.4, zPane]], rgba(SKY.pane, 0.13 * near), rgba(SKY.pane, 0.85 * near), 1.5);
       line([-1.17, 0.012, zPane], [1.17, 0.012, zPane], rgba(SKY.pane, near), 3);
     };
