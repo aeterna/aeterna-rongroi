@@ -20,9 +20,9 @@ const HALF_SCALE = 0.185 / 0.47; // slab half width per unit of spacing (0.185 a
 const SKY = {
   ink: "29,42,68", // --text
   un: "70,85,184", // --unmeasured
-  slab: "227,241,252", // --blue-soft
-  side: "213,227,241", // --line
-  edge: "180,203,227", // --line-strong
+  slab: "255,255,255", // --surface-solid
+  side: "150,190,225", // the approved slab side
+  edge: "8,105,176", // --blue
   pane: "8,105,176", // --blue
   mark: "230,130,14", // --found-mark
   chip: "255,255,255", // --surface-solid
