@@ -228,8 +228,8 @@ impl Camera {
         let scale_vertical = vertical_fit.min(scale_horizontal);
         Self {
             basis: basis(yaw),
-            mid_horizontal: (left_edge + right_edge) / 2.0,
-            mid_vertical: (top_edge + bottom_edge) / 2.0,
+            mid_horizontal: f64::midpoint(left_edge, right_edge),
+            mid_vertical: f64::midpoint(top_edge, bottom_edge),
             scale_horizontal,
             scale_vertical,
         }
@@ -270,8 +270,8 @@ fn label_width(label: &str, lang: Lang) -> f64 {
 
 /// The box of a mark's label: left, top and width. Every box is `LABEL_HEIGHT` tall.
 fn label_box(camera: &Camera, mark: Mark, labels: &Text, lang: Lang) -> [f64; 3] {
-    let Mark(lane, day, _, label_index) = mark;
-    let [x, y] = camera.project([LANE_X[lane], 0.3, day * Z]);
+    let Mark(source, day, _, label_index) = mark;
+    let [x, y] = camera.project([LANE_X[source], 0.3, day * Z]);
     let width = label_width(labels.marks[label_index], lang);
     [x - width / 2.0, y - 27.0, width]
 }
@@ -404,7 +404,7 @@ fn render_marks(
     let mut ordered: Vec<&Mark> = MARKS.iter().collect();
     ordered.sort_by(|left, right| right.1.total_cmp(&left.1));
     for (index, mark) in ordered.into_iter().enumerate() {
-        let Mark(lane, day, file, label_index) = *mark;
+        let Mark(source, day, file, label_index) = *mark;
         let rise = 8.0 + day / DAYS * 42.0;
         let rise_end = rise + 3.0;
         let stay_until = if file { 60 } else { 94 };
@@ -421,7 +421,7 @@ fn render_marks(
                 "@keyframes q{index}{open_brace}0%,{rise:.1}%{open_brace}opacity:0;transform:translateY(-14px){close_brace}{rise_end:.1}%,{stay_until}%{open_brace}opacity:1;transform:none{close_brace}{leave_from}%,100%{open_brace}opacity:0;transform:{exit}{close_brace}{close_brace}"
             ),
         );
-        let lane_x = LANE_X[lane];
+        let lane_x = LANE_X[source];
         let depth = day * Z;
         let cube_y = 0.075;
         let top_y = cube_y + MARK_HALF * 2.0;

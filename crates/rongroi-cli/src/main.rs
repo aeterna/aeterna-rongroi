@@ -231,17 +231,21 @@ fn scan(args: &ScanArgs) -> anyhow::Result<()> {
     if args.json {
         println!("{}", serde_json::to_string_pretty(&view)?);
     } else {
-        let plain = output::render(&view, &bundle, args.lang);
-        if styled(
-            std::io::stdout().is_terminal(),
-            std::env::var_os("NO_COLOR").as_deref(),
-        ) {
-            anstream::print!("{}", terminal::style(&plain, &view.trace_ages, args.lang));
-        } else {
-            print!("{plain}");
-        }
+        print_text(&output::render(&view, &bundle, args.lang), &view, args.lang);
     }
     Ok(())
+}
+
+/// Prints the text report: styled on a terminal, and the plain text exactly as it is anywhere else.
+fn print_text(plain: &str, view: &view::ReportView, lang: Lang) {
+    if styled(
+        std::io::stdout().is_terminal(),
+        std::env::var_os("NO_COLOR").as_deref(),
+    ) {
+        anstream::print!("{}", terminal::style(plain, &view.trace_ages, lang));
+    } else {
+        print!("{plain}");
+    }
 }
 
 /// Whether the text report is styled: only on a terminal, and only without `NO_COLOR`, which counts when

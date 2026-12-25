@@ -1371,7 +1371,7 @@ mod tests {
         let mut steps = 0usize;
         let progress =
             run_with_progress(&fixture, &bundle, context(ScanTier::Standard), &mut |_| {
-                steps += 1
+                steps += 1;
             });
         let plain = run(&fixture, &bundle, context(ScanTier::Standard));
         assert_eq!(progress, plain);
