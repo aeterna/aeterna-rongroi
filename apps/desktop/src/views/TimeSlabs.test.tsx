@@ -10,6 +10,7 @@ import i18n, { initI18n } from "../i18n";
 import type { ReportView, TimelineEntry, TraceAge } from "../types";
 import { TimeSlabs } from "./TimeSlabs";
 import { slabsOf } from "./TimeSlabs.data";
+
 const SNAPSHOTS = resolve(process.cwd(), "../../crates/rongroi-collectors/tests/snapshots");
 const FOUND = "87a53c8f-b0e4-477d-91e7-93b904ba965f";
 const NOT_FOUND = "d7191cf3-ce56-480b-8501-66a198f83e08";

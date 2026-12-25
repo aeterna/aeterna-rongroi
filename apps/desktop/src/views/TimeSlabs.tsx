@@ -11,6 +11,7 @@ import { motionReduced, useAnimationsOff } from "../motion";
 import type { Mode, ReportView, UnmeasuredReason } from "../types";
 import "./TimeSlabs.css";
 import { type Slab, slabsOf } from "./TimeSlabs.data";
+
 const HORIZON = 30;
 const TICKS = [0, 7, 14, 30] as const;
 /** `not_admin` is "not known", never "empty"; `source_absent` and `source_empty` keep their words. */
