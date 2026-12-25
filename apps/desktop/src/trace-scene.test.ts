@@ -246,20 +246,36 @@ describe("createScene", () => {
       }
     }
   });
-  it("stacks the labels of marks that stand close together", () => {
-    const { canvas, calls } = makeCanvas(946, 368);
-    const traces = [2, 2.4, 3].map((day) => ({ id: `t${day}`, day, label: `2026-12-${day}` }));
-    const data = { ...DATA, lanes: [{ id: "b", label: "BAM", days: 7, traces }] };
-    createScene(canvas, data, { reduced: () => true }).destroy();
-    const last = calls.map((call) => call.name).lastIndexOf("clearRect");
-    const boxes = calls.slice(last).filter((call) => call.name === "roundRect");
-    expect(boxes).toHaveLength(3);
-    for (const [i, a] of boxes.entries()) {
-      for (const b of boxes.slice(i + 1)) {
-        const [ax, ay, aw, ah] = a.args.map(Number);
-        const [bx, by] = b.args.map(Number);
-        const apart = Math.abs((ax ?? 0) - (bx ?? 0)) >= (aw ?? 0);
-        expect(apart || Math.abs((ay ?? 0) - (by ?? 0)) >= (ah ?? 0)).toBe(true);
+  it("keeps the labels of close marks apart and on the canvas", () => {
+    const lane = (id: string, days: number[]) => ({
+      id,
+      label: id,
+      days: 30,
+      traces: days.map((day, i) => ({ id: `${id}${i}`, day, label: `2026-12-${day}` })),
+    });
+    const cases: [number, number, ReturnType<typeof lane>[]][] = [
+      [946, 368, [lane("a", [2, 2.4, 3])]],
+      [950, 370, [lane("a", [30, 30, 30])]],
+      [950, 370, [lane("a", [3, 3, 3]), lane("b", [3, 3, 3]), lane("c", [3, 3, 3])]],
+      [700, 273, [lane("a", [0, 0, 0]), lane("b", [0, 0, 0])]],
+      [360, 288, [lane("a", [25, 27, 29])]],
+    ];
+    for (const [width, height, lanes] of cases) {
+      const { canvas, calls } = makeCanvas(width, height);
+      createScene(canvas, { ...DATA, lanes }, { reduced: () => true }).destroy();
+      const last = calls.map((call) => call.name).lastIndexOf("clearRect");
+      const boxes = calls
+        .slice(last)
+        .filter((call) => call.name === "roundRect")
+        .map((call) => call.args.map(Number) as [number, number, number, number]);
+      const marks = lanes.flatMap((l) => l.traces).length;
+      expect(boxes).toHaveLength(marks);
+      for (const [i, [x, y, w, h]] of boxes.entries()) {
+        expect(y).toBeGreaterThanOrEqual(0);
+        expect(y + h).toBeLessThanOrEqual(height);
+        for (const [bx, by] of boxes.slice(i + 1)) {
+          expect(Math.abs(x - bx) >= w || Math.abs(y - by) >= h).toBe(true);
+        }
       }
     }
   });

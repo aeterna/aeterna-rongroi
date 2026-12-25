@@ -454,10 +454,15 @@ class Scene {
       const w = g.measureText(text).width + 16;
       const h = 24;
       const bx = Math.min(W - w - 2, Math.max(2, p[0] - w / 2));
-      let by = p[1] - h - (o.ghost ? 2 : 4);
-      // Marks a day or two apart would print their labels over each other: a later one moves up.
-      while (placed.some((q) => Math.abs(q[0] - bx) < Math.max(q[2], w) && Math.abs(q[1] - by) < h)) {
-        by -= h + 2;
+      // Marks a day or two apart would print their labels over each other, so a later one takes the
+      // nearest free place above or below, always inside the canvas.
+      const inside = (y) => Math.min(H - h - 2, Math.max(2, y));
+      const taken = (y) => placed.some((q) => Math.abs(q[0] - bx) < Math.max(q[2], w) && Math.abs(q[1] - y) < h);
+      const home = inside(p[1] - h - (o.ghost ? 2 : 4));
+      let by = home;
+      for (let step = 1; taken(by) && step * (h + 2) < H; step++) {
+        by = inside(home - step * (h + 2));
+        if (taken(by)) { by = inside(home + step * (h + 2)); }
       }
       placed.push([bx, by, w]);
       g.globalAlpha = (o.k - 0.5) * 2;
