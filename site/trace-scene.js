@@ -119,7 +119,7 @@ class Scene {
     this.canvas = canvas; this.g = g;
     this.o = options || {};
     this.reduced = typeof this.o.reduced === "function" ? this.o.reduced : () => false;
-    this.day = 0; this.goal = data.horizon; this.yaw = 0; this.yg = 0; this.thr = 0;
+    this.day = 0; this.goal = data.horizon; this.yaw = 0; this.yg = 0; this.threadShown = 0;
     this.auto = null; this.raf = 0; this.hiddenAt = null;
     this.vis = false; this.seen = false; this.W = 0; this.H = 0;
     this.ro = null; this.io = null;
@@ -178,7 +178,7 @@ class Scene {
       this.settle();
       return;
     }
-    this.day = 0; this.goal = 0; this.thr = 0;
+    this.day = 0; this.goal = 0; this.threadShown = 0;
     for (const e of this.traces) { e.k = 0; }
     this.auto = performance.now();
     this.kick();
@@ -198,7 +198,7 @@ class Scene {
       e.k = this.shown(e.trace) ? 1 : 0;
       e.gone = e.ghost ? 1 : 0;
     }
-    this.thr = this.day >= this.data.horizon - 1 ? 1 : 0;
+    this.threadShown = this.day >= this.data.horizon - 1 ? 1 : 0;
     this.yaw = 0;
     this.draw();
   }
@@ -247,7 +247,7 @@ class Scene {
       e.gone = ease(e.gone, e.ghost ? 1 : 0, 0.07);
     }
     this.yaw = ease(this.yaw, this.yg, 0.08);
-    this.thr = ease(this.thr, this.day >= last && this.auto === null ? 1 : 0, this.day < last ? 0.2 : 0.06);
+    this.threadShown = ease(this.threadShown, this.day >= last && this.auto === null ? 1 : 0, this.day < last ? 0.2 : 0.06);
     this.draw();
     if (moving) { this.kick(); }
   }
@@ -402,7 +402,7 @@ class Scene {
       cube(o);
     }
     if (!paneDrawn) { pane(); }
-    if (this.thr > 0.01) {
+    if (this.threadShown > 0.01) {
       // Only the ids the caller listed, in that order, and only the marks already standing.
       const live = [];
       (data.thread || []).forEach((id) => {
@@ -411,7 +411,7 @@ class Scene {
       });
       if (live.length > 1) {
         const threadPoint = (o) => [o.x, 0.17 + (o.k < 1 ? (1 - o.k) * 0.12 : 0), o.z];
-        const n = (live.length - 1) * this.thr; const sag = small ? 16 : 34;
+        const n = (live.length - 1) * this.threadShown; const sag = small ? 16 : 34;
         g.strokeStyle = rgb(SKY.mark); g.lineWidth = 2;
         g.beginPath();
         for (let q = 0; q < Math.ceil(n); q++) {
