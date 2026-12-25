@@ -416,18 +416,8 @@
     "reassurance_tamper": "{{count}} found of strength tamper: traces that something changed what Windows records or what a scan reads. What came before may not be visible. Each one is listed below.",
     "reassurance_unmeasured": "This scan ran with standard user rights. {{count}} deep checks could not be measured. Running as Administrator is recommended."
   },
-  "horizon_timeline": {
-    "title": "Forensic Time Horizon",
-    "badge_not_found": "No log clearing found in what was read",
-    "badge_broken": "Tamper evidence found",
-    "badge_unmeasured": "Partial Coverage · Limited Rights",
-    "step_history_start": "History Origin",
-    "step_history_start_sub_install": "Windows installed",
-    "step_history_start_sub_boot": "Last boot",
-    "step_boot_time": "Last Boot",
-    "step_fivem_session": "Last FiveM Play",
-    "step_current_scan": "Current Scan",
-    "step_current_scan_sub": "This scan"
+  "overview": {
+    "server_reports": "Compare the times with the server's own reports before deciding."
   },
   "glance": {
     "fivem_title": "Recent FiveM Session",

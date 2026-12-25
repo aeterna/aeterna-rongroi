@@ -261,7 +261,6 @@ export function Report({ mode, options, saved, onBack }: Props) {
       >
         <HumanSummary
           view={view}
-          header={header}
           texts={texts}
           onSwitchToTechnical={() => setViewMode("technical")}
           mode={mode}

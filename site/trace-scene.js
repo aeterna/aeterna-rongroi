@@ -332,8 +332,9 @@ class Scene {
         const pr = Math.min(this.day, lane.days) * dayDepth;
         poly([[x - hw, 0.056, 0], [x + hw, 0.056, 0], [x + hw, 0.056, pr], [x - hw, 0.056, pr]], rgba(SKY.pane, 0.13));
         line([x - hw, 0.057, end], [x + hw, 0.057, end], rgb(SKY.edge), 2);
-        if (lane.traces.length === 0 && this.day >= Math.min(lane.days, horizon)) {
-          // An empty measured lane gets a grey open ring at the middle of what it still reaches.
+        if (lane.traces.length === 0 && lane.ring !== false && this.day >= Math.min(lane.days, horizon)) {
+          // An empty measured lane gets a grey open ring at the middle of what it still reaches: not
+          // found. A caller whose lane is empty for another reason turns it off with `ring: false`.
           const z = end * 0.5;
           const a = P([x, 0.06, z]); const b = P([x + 0.09, 0.06, z]);
           const v = P([x, 0.06, z - 0.09]);

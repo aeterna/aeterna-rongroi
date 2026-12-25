@@ -184,4 +184,14 @@ describe("createScene", () => {
     advanceTo(1300);
     expect(rafCalls).toBe(destroyed);
   });
+  it("draws the not-found ring for an empty lane unless the caller says it is not one", () => {
+    const rings = (ring?: boolean) => {
+      const { canvas, calls } = makeCanvas(900, 400);
+      const data = { ...DATA, lanes: [{ id: "p", label: "Prefetch", days: 7, traces: [], ring }] };
+      createScene(canvas, data, { reduced: () => true }).destroy();
+      return calls.filter((call) => call.name === "ellipse").length;
+    };
+    expect(rings()).toBeGreaterThan(0);
+    expect(rings(false)).toBe(0);
+  });
 });

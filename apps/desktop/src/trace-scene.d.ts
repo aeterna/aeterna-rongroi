@@ -14,6 +14,8 @@ declare module "*/trace-scene.js" {
     label: string;
     days: number | null;
     traces: Trace[];
+    /** `false` when an empty lane does not mean "not found"; the scene then draws no ring. */
+    ring?: boolean;
   }
   export interface SceneData {
     horizon: number;

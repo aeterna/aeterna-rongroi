@@ -16,7 +16,14 @@ export interface Slab {
   name: string;
   days: number | null;
   reason?: UnmeasuredReason;
+  /** Read, and it holds nothing with a time. */
   holdsNothing: boolean;
+  /** Its oldest time, when that is later than the scan: no day count is made up for it (ADR 0088). */
+  afterScan?: string;
+  /** Read, and no evidence was found in it. Evidence without a time is still found. */
+  notFound: boolean;
+  /** Every found time, of which `marks` holds the newest three. */
+  foundWithTime: number;
   marks: SlabMark[];
 }
 /** The collectors the picture has room for, in the order the lanes appear. */
@@ -41,6 +48,9 @@ export function slabsOf(view: ReportView): Slab[] {
   const found = new Set(
     view.evidence.filter((entry) => entry.state === "found").map((entry) => entry.rule_id),
   );
+  const foundIn = new Set(
+    view.evidence.filter((entry) => entry.state === "found").map((entry) => entry.collector),
+  );
   const scan = instant(view.header.generated_at);
   const slabs: Slab[] = [];
   for (const collector of ORDER) {
@@ -61,14 +71,16 @@ export function slabsOf(view: ReportView): Slab[] {
       .sort((a, b) => b.at - a.at)
       .slice(0, 3)
       .map((time) => time.mark);
-    const base = { id: collector, name: rowName(row), marks };
+    const base = { id: collector, name: rowName(row), marks, foundWithTime: times.length };
     if (row.state === "unmeasured") {
-      slabs.push({ ...base, days: null, reason: row.reason, holdsNothing: false });
+      slabs.push({ ...base, days: null, reason: row.reason, holdsNothing: false, notFound: false });
     } else {
       slabs.push({
         ...base,
         days: row.days_before ?? 0,
-        holdsNothing: row.days_before === undefined,
+        holdsNothing: row.oldest === undefined,
+        afterScan: row.days_before === undefined ? row.oldest : undefined,
+        notFound: row.days_before !== undefined && !foundIn.has(collector),
       });
     }
   }

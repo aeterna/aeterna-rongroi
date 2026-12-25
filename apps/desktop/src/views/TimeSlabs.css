@@ -31,26 +31,34 @@
 }
 .time-slabs-list li {
   display: grid;
-  grid-template-columns: 12px 1fr;
+  grid-template-columns: 14px 1fr;
   gap: 4px 10px;
   align-items: start;
 }
+
+/* A read source is a small slab, filled or, when it holds nothing with a time, an outline. A filled square
+   would say "found", which is the report's own mark. */
 .time-slabs-list li::before {
   content: "";
+  box-sizing: border-box;
+  width: 14px;
+  height: 6px;
+  margin-top: 0.65em;
+  border-radius: 2px;
+}
+
+.time-slabs-list li[data-state="measured"]::before {
+  background: var(--blue);
+}
+
+.time-slabs-list li[data-state="holds-nothing"]::before {
+  border: 1.5px solid var(--line-strong);
+}
+
+.time-slabs-list li[data-state="unmeasured"]::before {
   width: 12px;
   height: 12px;
   margin-top: 0.35em;
-  box-sizing: border-box;
-}
-.time-slabs-list li[data-state="measured"]::before {
-  background: var(--blue);
-  border-radius: 3px;
-}
-.time-slabs-list li[data-state="holds-nothing"]::before {
-  border: 2px solid var(--not-found);
-  border-radius: 50%;
-}
-.time-slabs-list li[data-state="unmeasured"]::before {
   border: 2px dashed var(--unmeasured);
   border-radius: 50%;
 }

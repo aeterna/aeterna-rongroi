@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Part of aeterna-rongroi, a cheat-detection tool. Using it to evade detection is out of scope — see AGENTS.md.
 // The window's time slabs: the shared scene beside its words (ADR 0045, amendment 2026-12-25). Only
-// `trace_ages` gives the lengths; the scene is decoration and the list is the accessible content.
+// `trace_ages` gives the lengths; the picture is named by the title and the list says it in words.
 import type { TFunction } from "i18next";
 import { useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
@@ -40,6 +40,7 @@ function sceneData(t: TFunction, slabs: Slab[]): SceneData {
       id: slab.id,
       label: slabName(t, slab),
       days: slab.days,
+      ring: slab.notFound,
       traces: slab.marks.map((mark) => ({
         id: mark.id,
         day: mark.day,
@@ -79,6 +80,8 @@ export function TimeSlabs({ view, mode, focusRule }: Props) {
             far = slab.reason ? notRead(t, slab.reason) : t("time_slabs.unmeasured");
           } else if (slab.holdsNothing) {
             far = t("trace_ages.holds_nothing");
+          } else if (slab.afterScan !== undefined) {
+            far = t("trace_ages.oldest_after_scan", { at: slab.afterScan });
           } else {
             far = t("trace_ages.days_before", { count: slab.days });
           }
@@ -86,7 +89,7 @@ export function TimeSlabs({ view, mode, focusRule }: Props) {
             <li key={slab.id} data-state={state}>
               <span className="time-slabs-line">
                 <strong>{slabName(t, slab)}</strong>: {far} ·{" "}
-                {t("time_slabs.marks", { count: slab.marks.length })}
+                {t("time_slabs.marks", { count: slab.foundWithTime })}
               </span>
             </li>
           );
@@ -154,5 +157,12 @@ function SlabScene({
       .find((candidate) => candidate.ruleId === focusRule);
     if (mark) sceneRef.current?.goTo(mark.day);
   }, [focusRule, slabs]);
-  return <canvas ref={canvasRef} className="time-slabs-canvas" aria-hidden="true" />;
+  return (
+    <canvas
+      ref={canvasRef}
+      className="time-slabs-canvas"
+      role="img"
+      aria-labelledby="time-slabs-title"
+    />
+  );
 }

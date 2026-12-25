@@ -44,6 +44,17 @@ function withEmptyPrefetch(): ReportView {
   }
   return view;
 }
+const LATE = "2026-02-01T00:00:00Z";
+function withLatePrefetch(): ReportView {
+  const view = copy();
+  const late: TraceAge = { collector: "prefetch", state: "measured", oldest: LATE, count: 1 };
+  if (view.trace_ages) {
+    view.trace_ages.rows = view.trace_ages.rows.map((row) =>
+      row.collector === "prefetch" ? late : row,
+    );
+  }
+  return view;
+}
 beforeAll(async () => {
   await initI18n("en");
 });
@@ -93,6 +104,36 @@ describe("slabsOf", () => {
     expect(slabsOf(BASE).find((slab) => slab.id === "evtx")?.marks).toHaveLength(2);
     expect(slabsOf(BASE).find((slab) => slab.id === "pca")?.marks).toEqual([]);
   });
+  it("counts every found time, not only the three it draws", () => {
+    const view = copy();
+    view.timeline.entries = [1, 2, 3, 4, 5].map((n) =>
+      entry(`2025-12-${31 - n}T00:00:00Z`, "prefetch"),
+    );
+    const prefetch = slabsOf(view).find((slab) => slab.id === "prefetch");
+    expect(prefetch).toMatchObject({ foundWithTime: 5 });
+    expect(prefetch?.marks).toHaveLength(3);
+  });
+  it("keeps a time later than the scan apart from a source that holds nothing", () => {
+    expect(slabsOf(withLatePrefetch()).find((slab) => slab.id === "prefetch")).toMatchObject({
+      days: 0,
+      holdsNothing: false,
+      afterScan: LATE,
+    });
+  });
+  it("says not found only of a source that was read and has no found evidence", () => {
+    const ring = (view: ReportView, id: string) =>
+      slabsOf(view).find((slab) => slab.id === id)?.notFound;
+    expect(ring(BASE, "prefetch")).toBe(true);
+    expect(ring(BASE, "bam")).toBe(false);
+    expect(ring(withEmptyPrefetch(), "prefetch")).toBe(false);
+    expect(ring(withLatePrefetch(), "prefetch")).toBe(false);
+    const undated = copy();
+    undated.timeline.entries = [];
+    undated.evidence = [
+      { rule_id: FOUND, collector: "evtx", strength: "tamper", state: "found", observations: [] },
+    ];
+    expect(ring(undated, "evtx")).toBe(false);
+  });
   it("leaves out entries later than the scan and rules that are not found", () => {
     const view = copy();
     view.timeline.entries = [
@@ -125,10 +166,17 @@ describe("TimeSlabs", () => {
     ]) {
       expect(list).toContain(text);
     }
-    expect(container.querySelector("canvas")?.getAttribute("aria-hidden")).toBe("true");
+    // The picture is named by the section's title; its words are the list.
+    expect(screen.getByRole("img", { name: "How far back each source reaches" }).tagName).toBe(
+      "CANVAS",
+    );
     rerender(<TimeSlabs view={withEmptyPrefetch()} />);
     expect(container.querySelector(".time-slabs-list")?.textContent).toContain(
       "holds nothing with a time",
+    );
+    rerender(<TimeSlabs view={withLatePrefetch()} />);
+    expect(container.querySelector(".time-slabs-list")?.textContent).toContain(
+      `oldest ${LATE}, later than this scan's own time`,
     );
   });
   it("lists every slab in Thai, with the unmeasured reason in words", async () => {

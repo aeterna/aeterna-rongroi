@@ -4,16 +4,15 @@
 
 import { type ReactNode, useState } from "react";
 import { useTranslation } from "react-i18next";
-import type { Evidence, Mode, ReportHeader, ReportView, RuleText } from "../types";
-import { HorizonTimeline } from "./HorizonTimeline";
+import type { Evidence, Mode, ReportView, RuleText } from "../types";
 import { useGlanceFx } from "./HumanSummary.glance";
 import { Odometer } from "./HumanSummary.odometer";
+import { TimeSlabs } from "./TimeSlabs";
 import "./HumanSummary.glance.css";
 import "./HumanSummary.motion.css";
 
 interface Props {
   view: ReportView;
-  header: ReportHeader;
   texts: Record<string, RuleText>;
   onSwitchToTechnical: () => void;
   mode?: Mode;
@@ -29,13 +28,15 @@ function GlanceCard({ children, enabled }: { children: ReactNode; enabled: boole
   );
 }
 
-export function HumanSummary({ view, header, texts, onSwitchToTechnical, mode }: Props) {
+export function HumanSummary({ view, texts, onSwitchToTechnical, mode }: Props) {
   const { t } = useTranslation("report");
   // Pointer decoration follows the pointer in Self mode only; SS mode keeps the cards still.
   const glanceEnabled = mode !== "ss";
   const [currentCategory, setCurrentCategory] = useState<string>("all");
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [openRows, setOpenRows] = useState<Record<string, boolean>>({});
+  // The rule of the row opened last: the time slabs move to its newest time.
+  const [focusRule, setFocusRule] = useState<string | null>(null);
 
   const foundItems = view.evidence.filter((e) => e.state === "found");
   const unmeasuredItems = view.evidence.filter((e) => e.state === "unmeasured");
@@ -78,7 +79,10 @@ export function HumanSummary({ view, header, texts, onSwitchToTechnical, mode }:
   };
 
   const toggleRow = (ruleId: string) => {
-    setOpenRows((prev) => ({ ...prev, [ruleId]: !prev[ruleId] }));
+    const opens = !openRows[ruleId];
+    setOpenRows((prev) => ({ ...prev, [ruleId]: opens }));
+    if (opens) setFocusRule(ruleId);
+    else if (focusRule === ruleId) setFocusRule(null);
   };
 
   // Filter items
@@ -117,24 +121,10 @@ export function HumanSummary({ view, header, texts, onSwitchToTechnical, mode }:
           <span>{t("hero_note.title")}</span>
         </div>
         <p className="hero-desc">{heroDesc}</p>
+        <p className="hero-desc">{t("overview.server_reports")}</p>
       </div>
 
-      {/* Interactive Visual Horizon Timeline */}
-      <HorizonTimeline
-        view={view}
-        header={header}
-        onStepClick={(stepIndex) => {
-          if (stepIndex === 0 && hasTamper) {
-            setCurrentCategory("script");
-          } else if (stepIndex === 1) {
-            setCurrentCategory("hardware");
-          } else if (stepIndex === 2) {
-            setCurrentCategory("fivem");
-          } else {
-            setCurrentCategory("all");
-          }
-        }}
-      />
+      <TimeSlabs view={view} mode={mode} focusRule={focusRule} />
 
       {/* Tally Stats Cards */}
       <div className="tally">
