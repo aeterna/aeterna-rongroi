@@ -260,6 +260,15 @@
     "index_beside_no_file": "ดัชนีของ resource cache ({{variant}}): โฟลเดอร์ดัชนีสร้างเมื่อ {{index}} ไม่มีไฟล์ cache ที่มีเวลาสร้าง",
     "index_beside_empty": "ดัชนีของ resource cache ({{variant}}): โฟลเดอร์ดัชนีสร้างเมื่อ {{index}} cache นี้ไม่มีไฟล์ cache"
   },
+  "time_slabs": {
+    "title": "แต่ละแหล่งย้อนดูได้ไกลแค่ไหน",
+    "note": "ภาพนี้แสดงสิ่งที่สแกนอ่านมาแล้ว แผ่นสั้นเป็นเรื่องปกติของเครื่องจำนวนมาก ก่อนหน้านั้นไม่มีใครรู้",
+    "marks_one": "เจอแบบมีเวลา {{count}} รายการ",
+    "marks_other": "เจอแบบมีเวลา {{count}} รายการ",
+    "unmeasured": "ยังไม่ได้วัด",
+    "tick_today": "วันนี้",
+    "tick_days": "{{count}} วัน"
+  },
   "cross_source": {
     "title": "FiveM ในเครื่องนี้ เทียบกับบันทึกของ Windows ว่าโปรแกรมใดเคยรัน",
     "fivem": "FiveM",

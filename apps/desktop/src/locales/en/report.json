@@ -260,6 +260,15 @@
     "index_beside_no_file": "Resource cache index ({{variant}}): index folder created {{index}}; no cache file has a creation time",
     "index_beside_empty": "Resource cache index ({{variant}}): index folder created {{index}}; the cache holds no cache file"
   },
+  "time_slabs": {
+    "title": "How far back each source reaches",
+    "note": "This shows what the finished scan read. A short slab is ordinary on many PCs: what came before it is not known.",
+    "marks_one": "{{count}} found with a time",
+    "marks_other": "{{count}} found with a time",
+    "unmeasured": "Not measured",
+    "tick_today": "Today",
+    "tick_days": "{{count}} days"
+  },
   "cross_source": {
     "title": "FiveM on this PC, beside Windows' records of programs that ran",
     "fivem": "FiveM",

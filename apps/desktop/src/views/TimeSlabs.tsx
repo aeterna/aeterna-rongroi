@@ -1,0 +1,157 @@
+// SPDX-FileCopyrightText: 2026 aeterna-rongroi contributors
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Part of aeterna-rongroi, a cheat-detection tool. Using it to evade detection is out of scope — see AGENTS.md.
+// The window's time slabs: the shared scene beside its words (ADR 0045, amendment 2026-12-25). Only
+// `trace_ages` gives the lengths; the scene is decoration and the list is the accessible content.
+import type { TFunction } from "i18next";
+import { useEffect, useRef } from "react";
+import { useTranslation } from "react-i18next";
+import { createScene, type Scene, type SceneData } from "../../../../site/trace-scene.js";
+import { motionReduced, useAnimationsOff } from "../motion";
+import type { Mode, ReportView, UnmeasuredReason } from "../types";
+import "./TimeSlabs.css";
+import { type Slab, slabsOf } from "./TimeSlabs.data";
+const HORIZON = 30;
+const TICKS = [0, 7, 14, 30] as const;
+/** `not_admin` is "not known", never "empty"; `source_absent` and `source_empty` keep their words. */
+function notRead(t: TFunction, reason: UnmeasuredReason): string {
+  if (reason === "not_admin") return t("trace_ages.not_admin");
+  if (reason === "source_absent" || reason === "source_empty") return t(`reason.${reason}`);
+  return t("trace_ages.not_read", { reason: t(`reason.${reason}`) });
+}
+/** The slab's name in words; the raw name starts with its collector id, then subject or place. */
+function slabName(t: TFunction, slab: Slab): string {
+  const prefix = `${slab.id} · `;
+  const detail = slab.name.startsWith(prefix) ? slab.name.slice(prefix.length) : null;
+  const collector = t(`collector.${slab.id}`, { defaultValue: slab.id });
+  if (!detail) return collector;
+  return `${collector} · ${t(`trace_ages.place.${detail}`, { defaultValue: detail })}`;
+}
+/** The scene's data with translated labels; marks carry their entry's date from their id. */
+function sceneData(t: TFunction, slabs: Slab[]): SceneData {
+  return {
+    horizon: HORIZON,
+    ticks: TICKS.map((day) => ({
+      day,
+      label: day === 0 ? t("time_slabs.tick_today") : t("time_slabs.tick_days", { count: day }),
+    })),
+    lanes: slabs.map((slab) => ({
+      id: slab.id,
+      label: slabName(t, slab),
+      days: slab.days,
+      traces: slab.marks.map((mark) => ({
+        id: mark.id,
+        day: mark.day,
+        label: mark.id.slice(0, 10),
+      })),
+    })),
+    unmeasuredLabel: t("time_slabs.unmeasured"),
+  };
+}
+interface Props {
+  view: ReportView;
+  mode?: Mode;
+  focusRule?: string | null;
+}
+export function TimeSlabs({ view, mode, focusRule }: Props) {
+  const { t, i18n } = useTranslation("report");
+  const slabs = slabsOf(view);
+  if (slabs.length === 0) return null;
+  return (
+    <section className="time-slabs" aria-labelledby="time-slabs-title">
+      <h3 id="time-slabs-title">{t("time_slabs.title")}</h3>
+      <p className="scope">{t("time_slabs.note")}</p>
+      <SlabScene
+        data={sceneData(t, slabs)}
+        view={view}
+        language={i18n.language}
+        slabs={slabs}
+        mode={mode}
+        focusRule={focusRule}
+      />
+      <ul className="time-slabs-list">
+        {slabs.map((slab) => {
+          const state =
+            slab.days === null ? "unmeasured" : slab.holdsNothing ? "holds-nothing" : "measured";
+          let far: string;
+          if (slab.days === null) {
+            far = slab.reason ? notRead(t, slab.reason) : t("time_slabs.unmeasured");
+          } else if (slab.holdsNothing) {
+            far = t("trace_ages.holds_nothing");
+          } else {
+            far = t("trace_ages.days_before", { count: slab.days });
+          }
+          return (
+            <li key={slab.id} data-state={state}>
+              <span className="time-slabs-line">
+                <strong>{slabName(t, slab)}</strong>: {far} ·{" "}
+                {t("time_slabs.marks", { count: slab.marks.length })}
+              </span>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  );
+}
+function SlabScene({
+  data,
+  view,
+  language,
+  slabs,
+  mode,
+  focusRule,
+}: {
+  data: SceneData;
+  view: ReportView;
+  language: string;
+  slabs: Slab[];
+  mode?: Mode;
+  focusRule?: string | null;
+}) {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const sceneRef = useRef<Scene | null>(null);
+  const dataRef = useRef(data);
+  dataRef.current = data;
+  const animationsOff = useAnimationsOff();
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return undefined;
+    const scene = createScene(canvas, dataRef.current, {
+      reduced: motionReduced,
+      still: mode === "ss",
+    });
+    sceneRef.current = scene;
+    return () => {
+      scene.destroy();
+      sceneRef.current = null;
+    };
+  }, [mode]);
+  const last = useRef({ view, language });
+  useEffect(() => {
+    if (last.current.view === view && last.current.language === language) return;
+    last.current = { view, language };
+    sceneRef.current?.setData(data);
+  }, [data, view, language]);
+  useEffect(() => {
+    if (animationsOff) sceneRef.current?.settle();
+  }, [animationsOff]);
+  const previousFocus = useRef(focusRule);
+  const seenFocus = useRef(false);
+  useEffect(() => {
+    const first = !seenFocus.current;
+    seenFocus.current = true;
+    if (first && (focusRule === null || focusRule === undefined)) return;
+    if (!first && previousFocus.current === focusRule) return;
+    previousFocus.current = focusRule;
+    if (focusRule === null || focusRule === undefined) {
+      sceneRef.current?.goTo(HORIZON);
+      return;
+    }
+    const mark = slabs
+      .flatMap((slab) => slab.marks)
+      .find((candidate) => candidate.ruleId === focusRule);
+    if (mark) sceneRef.current?.goTo(mark.day);
+  }, [focusRule, slabs]);
+  return <canvas ref={canvasRef} className="time-slabs-canvas" aria-hidden="true" />;
+}
