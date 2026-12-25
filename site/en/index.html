@@ -2,7 +2,7 @@
 <!-- SPDX-FileCopyrightText: 2026 aeterna-rongroi contributors -->
 <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
 <!-- Part of aeterna-rongroi, a cheat-detection tool. Using it to evade detection is out of scope — see AGENTS.md. -->
-<!-- The English landing page. Five local scripts (slabs.js for the time slabs, flow.js for the data-flow diagram, compare.js for the comparison, scan.js for the scan scene, motion.js for the hero's motion); no tracker, nothing loaded from another host. Update the version on each release. -->
+<!-- The English landing page. Four local scripts (slabs.js for the time slabs, flow.js for the data-flow diagram, compare.js for the comparison, motion.js for the cards and the two reports); no tracker, nothing loaded from another host. Update the version on each release. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -90,7 +90,7 @@
     </div>
   </div>
 
-  <figure class="slabs" data-slabs aria-labelledby="slabs-tag" data-msg-found="{n} found" data-msg-none="Not found in the last {n} days" data-msg-end="Not found in the {n} days it holds; earlier is out of reach" data-msg-beyond="earlier than {n} days is out of reach" data-msg-unmeasured="Not measured" data-msg-admin="Not measured: needs administrator rights" data-msg-here="File not found, now" data-msg-gone="File not found, now" data-msg-deleted="Deleted" data-msg-restore="Bring the file back" data-msg-today="Today" data-msg-ago="{n} days ago" data-msg-days="{n} days">
+  <figure class="slabs" data-slabs aria-labelledby="slabs-tag" data-msg-found="{n} found" data-msg-none="Not found in the last {n} days" data-msg-end="Not found in the {n} days it holds; earlier is out of reach" data-msg-beyond="earlier than {n} days is out of reach" data-msg-unmeasured="Not measured" data-msg-admin="Not measured: needs administrator rights" data-msg-here="loader.exe found, now" data-msg-gone="File not found, now" data-msg-deleted="Deleted" data-msg-restore="Bring the file back" data-msg-today="Today" data-msg-ago="{n} days ago" data-msg-days="{n} days">
     <p class="slabs-tag" id="slabs-tag">Example data, not your PC</p>
     <canvas data-slabs-canvas hidden aria-hidden="true"></canvas>
     <div class="slabs-panel">
@@ -105,8 +105,8 @@
         </div>
       </div>
       <ul class="slabs-read">
-        <li data-lane="file" data-days="1" data-file data-traces="[{&quot;day&quot;:0.45,&quot;label&quot;:&quot;loader.exe found, now&quot;}]" class="found"><span class="mark mark-found" aria-hidden="true"></span> <b>File on disk</b> <span>loader.exe found, now</span></li>
-        <li data-lane="usn" data-days="2" data-admin data-traces="[{&quot;day&quot;:1.3,&quot;label&quot;:&quot;Deletion record&quot;}]" class="unmeasured"><span class="mark mark-unmeasured" aria-hidden="true"></span> <b>USN Journal</b> <span>Not measured: needs administrator rights</span></li>
+        <li data-lane="file" data-days="1" data-file data-traces="[{&quot;day&quot;:0.45,&quot;label&quot;:&quot;loader.exe&quot;}]" class="found"><span class="mark mark-found" aria-hidden="true"></span> <b>File on disk</b> <span>loader.exe found, now</span></li>
+        <li data-lane="usn" data-days="2" data-admin data-traces-when="deleted" data-traces="[{&quot;day&quot;:1.3,&quot;label&quot;:&quot;Deletion record&quot;}]" class="unmeasured"><span class="mark mark-unmeasured" aria-hidden="true"></span> <b>USN Journal</b> <span>Not measured: needs administrator rights</span></li>
         <li data-lane="prefetch" data-days="24" data-admin data-traces="[{&quot;day&quot;:3,&quot;label&quot;:&quot;Ran 3 days ago&quot;},{&quot;day&quot;:17,&quot;label&quot;:&quot;Ran 17 days ago&quot;}]" class="unmeasured"><span class="mark mark-unmeasured" aria-hidden="true"></span> <b>Prefetch</b> <span>Not measured: needs administrator rights</span></li>
         <li data-lane="userassist" data-days="30" data-traces="[{&quot;day&quot;:12,&quot;label&quot;:&quot;Opened 12 days ago&quot;}]" class="found"><span class="mark mark-found" aria-hidden="true"></span> <b>UserAssist</b> <span>Opened 12 days ago</span></li>
         <li data-lane="evtx" data-days="14" data-traces="[]" class="not_found"><span class="mark mark-not-found" aria-hidden="true"></span> <b>Event log</b> <span>Not found in the 14 days it holds; earlier is out of reach</span></li>
@@ -177,64 +177,39 @@
     </div>
   </section>
 
-  <!-- An example of one scan, not the reader's own PC (the "Example" tag stands on the picture and in the
-       figure's aria-label). All the words are written on this page, as the shared contract of
-       docs/handoffs/2026-11-03-site-scan-scene.md asks, and scan.js only plays them: with script off,
-       reduced motion, or before its beat arrives, the finished picture stands as written. The play
-       button, the slider and the output start hidden and only script uncovers them where they work. -->
-  <section>
-    <h2>One scan, start to finish</h2>
-    <figure class="scan" data-scan-scene aria-label="Example · One scan, start to finish" data-msg-play="Play" data-msg-pause="Pause" data-msg-replay="Replay" data-msg-in="{n} day(s) ago: not found in this stretch" data-msg-out="{n} day(s) ago: out of reach. This report says nothing about that stretch.">
-      <p class="scan-tag">Example</p>
-      <div class="scan-beats">
-        <div class="scan-beat">
-          <div class="scan-source" data-scan-source>Windows settings</div>
-          <svg class="scan-wire" viewBox="0 0 44 12" aria-hidden="true" focusable="false"><line class="scan-wire-line" x1="1" y1="6" x2="43" y2="6" pathLength="1"/></svg>
-          <div class="scan-row" data-scan-row="found">
-            <span class="mark mark-found" aria-hidden="true"></span>
-            <span class="scan-words">
-              <span class="scan-title">Check: Secure Boot is turned off <span class="pill">Found</span></span>
-              <span class="scan-desc">Windows reports that UEFI Secure Boot is off.</span>
-            </span>
-          </div>
-        </div>
-        <div class="scan-beat">
-          <div class="scan-source" data-scan-source>Windows event log</div>
-          <svg class="scan-wire" viewBox="0 0 44 12" aria-hidden="true" focusable="false"><line class="scan-wire-line" x1="1" y1="6" x2="43" y2="6" pathLength="1"/></svg>
-          <div class="scan-row" data-scan-row="not_found">
-            <span class="mark mark-not-found" aria-hidden="true"></span>
-            <span class="scan-words">
-              <span class="scan-title">Check: The Security log records that it was cleared <span class="pill">Not found</span></span>
-              <span class="scan-desc">Example: this log reaches back 14 days. It differs on every PC.</span>
-            </span>
-          </div>
-        </div>
-        <div class="scan-beat">
-          <div class="scan-source" data-scan-source>Firmware</div>
-          <svg class="scan-wire" viewBox="0 0 44 12" aria-hidden="true" focusable="false"><line class="scan-wire-line" x1="1" y1="6" x2="43" y2="6" pathLength="1"/></svg>
-          <div class="scan-row" data-scan-row="unmeasured">
-            <span class="mark mark-unmeasured" aria-hidden="true"></span>
-            <span class="scan-words">
-              <span class="scan-title">Check: The firmware reports Secure Boot off while Windows reports it on <span class="pill">Not measured</span></span>
-              <span class="scan-desc">Not measured: needs administrator rights</span>
-            </span>
-          </div>
-        </div>
+  <!-- Two example reports on one line of hours. The words and times are all written here; motion.js only
+       lets the events rise once. -->
+  <section class="pair" data-pair>
+    <h2>Use it with your server's reports</h2>
+    <p class="lead">Rongroi sees what is left on a player's PC. Your server sees what happened in the game. Put the times of both side by side and let your staff decide. Never ban anyone on one of them alone.</p>
+    <p class="slabs-tag">Example data</p>
+    <div class="pair-lanes">
+      <div class="pair-lane">
+        <h3>Server report<small>What happened in the game</small></h3>
+        <ol>
+          <li style="--x: 36.7%"><time datetime="21:42">21:42</time> <code>g17a</code> amount: max 10</li>
+          <li style="--x: 75%"><time datetime="22:05">22:05</time> Player left</li>
+        </ol>
       </div>
-      <div class="tally">
-        <button type="button" class="tally-box" data-scan-jump="found" disabled><b><span class="mark mark-found" aria-hidden="true"></span>1</b><span>Found</span></button>
-        <button type="button" class="tally-box" data-scan-jump="not_found" disabled><b><span class="mark mark-not-found" aria-hidden="true"></span>1</b><span>Not found</span></button>
-        <button type="button" class="tally-box" data-scan-jump="unmeasured" disabled><b><span class="mark mark-unmeasured" aria-hidden="true"></span>1</b><span>Not measured</span></button>
+      <div class="pair-lane pair-lane-pc">
+        <h3>Rongroi report<small>Traces on the player's PC</small></h3>
+        <ol>
+          <li style="--x: 18.3%"><time datetime="21:31">21:31</time> loader.exe ran</li>
+          <li style="--x: 63.3%"><time datetime="21:58">21:58</time> File deleted</li>
+        </ol>
       </div>
-      <div class="scan-controls">
-        <button type="button" class="scan-play" data-scan-play hidden></button>
-        <input type="range" min="0" max="29" value="23" data-scan-window data-reach="16" aria-label="Days before the scan" hidden>
-        <span class="scan-window-scale" aria-hidden="true"><span>Out of reach</span><span>The log still holds this</span></span>
-        <output class="scan-window-out" data-scan-window-out hidden></output>
+      <p class="pair-hours" aria-hidden="true"><span>21:20</span><span>21:50</span><span>22:20</span></p>
+    </div>
+    <div class="pair-free">
+      <div>
+        <h3>Does your server record nothing yet?</h3>
+        <p>Try our Nakara Guard, free (MIT). It checks the events you register with it before your code runs, and records each stop with a reason and a code. It is not an anti-cheat, and the two programs do not exchange data.</p>
       </div>
-      <p class="scan-end">It ends here: no score, no pass or fail. A person decides.</p>
-    </figure>
+      <a class="btn secondary" href="https://aeterna.github.io/nakara-oss/en/guard/?ref=rongroi">See Nakara Guard</a>
+    </div>
   </section>
+
+  <p class="decides">It ends here: no score, no pass or fail. A person decides.</p>
 
   <section class="dataflow">
     <h2>Data stays on this PC</h2>
@@ -349,7 +324,6 @@
 </footer>
 <script src="../flow.js" defer></script>
 <script src="../compare.js" defer></script>
-<script src="../scan.js" defer></script>
 <script src="../motion.js" defer></script>
 <script type="module" src="../slabs.js"></script>
 </body>

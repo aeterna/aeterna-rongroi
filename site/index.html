@@ -2,7 +2,7 @@
 <!-- SPDX-FileCopyrightText: 2026 aeterna-rongroi contributors -->
 <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
 <!-- Part of aeterna-rongroi, a cheat-detection tool. Using it to evade detection is out of scope — see AGENTS.md. -->
-<!-- The Thai landing page. Five local scripts (slabs.js for the time slabs, flow.js for the data-flow diagram, compare.js for the comparison, scan.js for the scan scene, motion.js for the hero's motion); no tracker, nothing loaded from another host. Update the version on each release. -->
+<!-- The Thai landing page. Four local scripts (slabs.js for the time slabs, flow.js for the data-flow diagram, compare.js for the comparison, motion.js for the cards and the two reports); no tracker, nothing loaded from another host. Update the version on each release. -->
 <html lang="th">
 <head>
 <meta charset="utf-8">
@@ -91,7 +91,7 @@
     </div>
   </div>
 
-  <figure class="slabs" data-slabs aria-labelledby="slabs-tag" data-msg-found="เจอ {n} รายการ" data-msg-none="ไม่เจอใน {n} วันล่าสุด" data-msg-end="ไม่เจอใน {n} วันที่เก็บไว้ ก่อนหน้านั้นย้อนไม่ถึง" data-msg-beyond="ก่อน {n} วันย้อนไม่ถึง" data-msg-unmeasured="ยังไม่ได้วัด" data-msg-admin="ยังไม่ได้วัด: ต้องใช้สิทธิ์ผู้ดูแลระบบ" data-msg-here="ไม่เจอไฟล์ ตอนนี้" data-msg-gone="ไม่เจอไฟล์ ตอนนี้" data-msg-deleted="ลบแล้ว" data-msg-restore="เอาไฟล์กลับมา" data-msg-today="วันนี้" data-msg-ago="{n} วันก่อน" data-msg-days="{n} วัน">
+  <figure class="slabs" data-slabs aria-labelledby="slabs-tag" data-msg-found="เจอ {n} รายการ" data-msg-none="ไม่เจอใน {n} วันล่าสุด" data-msg-end="ไม่เจอใน {n} วันที่เก็บไว้ ก่อนหน้านั้นย้อนไม่ถึง" data-msg-beyond="ก่อน {n} วันย้อนไม่ถึง" data-msg-unmeasured="ยังไม่ได้วัด" data-msg-admin="ยังไม่ได้วัด: ต้องใช้สิทธิ์ผู้ดูแลระบบ" data-msg-here="เจอ loader.exe ตอนนี้" data-msg-gone="ไม่เจอไฟล์ ตอนนี้" data-msg-deleted="ลบแล้ว" data-msg-restore="เอาไฟล์กลับมา" data-msg-today="วันนี้" data-msg-ago="{n} วันก่อน" data-msg-days="{n} วัน">
     <p class="slabs-tag" id="slabs-tag">ข้อมูลตัวอย่าง ไม่ใช่เครื่องของคุณ</p>
     <canvas data-slabs-canvas hidden aria-hidden="true"></canvas>
     <div class="slabs-panel">
@@ -106,8 +106,8 @@
         </div>
       </div>
       <ul class="slabs-read">
-        <li data-lane="file" data-days="1" data-file data-traces="[{&quot;day&quot;:0.45,&quot;label&quot;:&quot;เจอ loader.exe ตอนนี้&quot;}]" class="found"><span class="mark mark-found" aria-hidden="true"></span> <b>ไฟล์ในเครื่อง</b> <span>เจอ loader.exe ตอนนี้</span></li>
-        <li data-lane="usn" data-days="2" data-admin data-traces="[{&quot;day&quot;:1.3,&quot;label&quot;:&quot;บันทึกการลบ&quot;}]" class="unmeasured"><span class="mark mark-unmeasured" aria-hidden="true"></span> <b>USN Journal</b> <span>ยังไม่ได้วัด: ต้องใช้สิทธิ์ผู้ดูแลระบบ</span></li>
+        <li data-lane="file" data-days="1" data-file data-traces="[{&quot;day&quot;:0.45,&quot;label&quot;:&quot;loader.exe&quot;}]" class="found"><span class="mark mark-found" aria-hidden="true"></span> <b>ไฟล์ในเครื่อง</b> <span>เจอ loader.exe ตอนนี้</span></li>
+        <li data-lane="usn" data-days="2" data-admin data-traces-when="deleted" data-traces="[{&quot;day&quot;:1.3,&quot;label&quot;:&quot;บันทึกการลบ&quot;}]" class="unmeasured"><span class="mark mark-unmeasured" aria-hidden="true"></span> <b>USN Journal</b> <span>ยังไม่ได้วัด: ต้องใช้สิทธิ์ผู้ดูแลระบบ</span></li>
         <li data-lane="prefetch" data-days="24" data-admin data-traces="[{&quot;day&quot;:3,&quot;label&quot;:&quot;รัน 3 วันก่อน&quot;},{&quot;day&quot;:17,&quot;label&quot;:&quot;รัน 17 วันก่อน&quot;}]" class="unmeasured"><span class="mark mark-unmeasured" aria-hidden="true"></span> <b>Prefetch</b> <span>ยังไม่ได้วัด: ต้องใช้สิทธิ์ผู้ดูแลระบบ</span></li>
         <li data-lane="userassist" data-days="30" data-traces="[{&quot;day&quot;:12,&quot;label&quot;:&quot;เปิด 12 วันก่อน&quot;}]" class="found"><span class="mark mark-found" aria-hidden="true"></span> <b>UserAssist</b> <span>เปิด 12 วันก่อน</span></li>
         <li data-lane="evtx" data-days="14" data-traces="[]" class="not_found"><span class="mark mark-not-found" aria-hidden="true"></span> <b>Event log</b> <span>ไม่เจอใน 14 วันที่เก็บไว้ ก่อนหน้านั้นย้อนไม่ถึง</span></li>
@@ -178,64 +178,39 @@
     </div>
   </section>
 
-  <!-- An example of one scan, not the reader's own PC (the ตัวอย่าง tag stands on the picture and in the
-       figure's aria-label). All the words are written on this page, as the shared contract of
-       docs/handoffs/2026-11-03-site-scan-scene.md asks, and scan.js only plays them: with script off,
-       reduced motion, or before its beat arrives, the finished picture stands as written. The play
-       button, the slider and the output start hidden and only script uncovers them where they work. -->
-  <section>
-    <h2>การสแกนหนึ่งรอบ</h2>
-    <figure class="scan" data-scan-scene aria-label="ตัวอย่าง · การสแกนหนึ่งรอบ" data-msg-play="เล่น" data-msg-pause="หยุดชั่วคราว" data-msg-replay="เล่นอีกครั้ง" data-msg-in="{n} วันก่อน: ไม่เจอในช่วงนี้" data-msg-out="{n} วันก่อน: ย้อนไม่ถึง รายงานนี้บอกอะไรเรื่องช่วงนั้นไม่ได้">
-      <p class="scan-tag">ตัวอย่าง</p>
-      <div class="scan-beats">
-        <div class="scan-beat">
-          <div class="scan-source" data-scan-source>การตั้งค่า Windows</div>
-          <svg class="scan-wire" viewBox="0 0 44 12" aria-hidden="true" focusable="false"><line class="scan-wire-line" x1="1" y1="6" x2="43" y2="6" pathLength="1"/></svg>
-          <div class="scan-row" data-scan-row="found">
-            <span class="mark mark-found" aria-hidden="true"></span>
-            <span class="scan-words">
-              <span class="scan-title">ตรวจ: Secure Boot ถูกปิดอยู่ <span class="pill">เจอ</span></span>
-              <span class="scan-desc">Windows รายงานว่า UEFI Secure Boot ถูกปิดอยู่</span>
-            </span>
-          </div>
-        </div>
-        <div class="scan-beat">
-          <div class="scan-source" data-scan-source>Event log ของ Windows</div>
-          <svg class="scan-wire" viewBox="0 0 44 12" aria-hidden="true" focusable="false"><line class="scan-wire-line" x1="1" y1="6" x2="43" y2="6" pathLength="1"/></svg>
-          <div class="scan-row" data-scan-row="not_found">
-            <span class="mark mark-not-found" aria-hidden="true"></span>
-            <span class="scan-words">
-              <span class="scan-title">ตรวจ: Security log มีบันทึกว่าตัวเองถูกล้าง <span class="pill">ไม่เจอ</span></span>
-              <span class="scan-desc">ตัวอย่าง: log นี้ย้อนได้ 14 วัน ของจริงแต่ละเครื่องไม่เท่ากัน</span>
-            </span>
-          </div>
-        </div>
-        <div class="scan-beat">
-          <div class="scan-source" data-scan-source>เฟิร์มแวร์</div>
-          <svg class="scan-wire" viewBox="0 0 44 12" aria-hidden="true" focusable="false"><line class="scan-wire-line" x1="1" y1="6" x2="43" y2="6" pathLength="1"/></svg>
-          <div class="scan-row" data-scan-row="unmeasured">
-            <span class="mark mark-unmeasured" aria-hidden="true"></span>
-            <span class="scan-words">
-              <span class="scan-title">ตรวจ: เฟิร์มแวร์รายงานว่า Secure Boot ปิด แต่ Windows รายงานว่าเปิด <span class="pill">ยังไม่ได้วัด</span></span>
-              <span class="scan-desc">ยังไม่ได้วัด: ต้องใช้สิทธิ์ผู้ดูแลระบบ</span>
-            </span>
-          </div>
-        </div>
+  <!-- Two example reports on one line of hours. The words and times are all written here; motion.js only
+       lets the events rise once. -->
+  <section class="pair" data-pair>
+    <h2>ใช้คู่กับรายงานจากเซิร์ฟเวอร์ของคุณ</h2>
+    <p class="lead">Rongroi เห็นแค่ร่องรอยบนเครื่องผู้เล่น ส่วนเซิร์ฟเวอร์เห็นว่าเกิดอะไรในเกม วางเวลาของสองฝั่งเทียบกัน แล้วให้ทีมงานตัดสิน อย่าใช้ฝั่งเดียวแบนใคร</p>
+    <p class="slabs-tag">ข้อมูลตัวอย่าง</p>
+    <div class="pair-lanes">
+      <div class="pair-lane">
+        <h3>รายงานเซิร์ฟเวอร์<small>สิ่งที่เกิดในเกม</small></h3>
+        <ol>
+          <li style="--x: 36.7%"><time datetime="21:42">21:42</time> <code>g17a</code> amount: max 10</li>
+          <li style="--x: 75%"><time datetime="22:05">22:05</time> ผู้เล่นออก</li>
+        </ol>
       </div>
-      <div class="tally">
-        <button type="button" class="tally-box" data-scan-jump="found" disabled><b><span class="mark mark-found" aria-hidden="true"></span>1</b><span>เจอ</span></button>
-        <button type="button" class="tally-box" data-scan-jump="not_found" disabled><b><span class="mark mark-not-found" aria-hidden="true"></span>1</b><span>ไม่เจอ</span></button>
-        <button type="button" class="tally-box" data-scan-jump="unmeasured" disabled><b><span class="mark mark-unmeasured" aria-hidden="true"></span>1</b><span>ยังไม่ได้วัด</span></button>
+      <div class="pair-lane pair-lane-pc">
+        <h3>รายงาน Rongroi<small>ร่องรอยบนเครื่องผู้เล่น</small></h3>
+        <ol>
+          <li style="--x: 18.3%"><time datetime="21:31">21:31</time> loader.exe รัน</li>
+          <li style="--x: 63.3%"><time datetime="21:58">21:58</time> ไฟล์ถูกลบ</li>
+        </ol>
       </div>
-      <div class="scan-controls">
-        <button type="button" class="scan-play" data-scan-play hidden></button>
-        <input type="range" min="0" max="29" value="23" data-scan-window data-reach="16" aria-label="วันก่อนการสแกน" hidden>
-        <span class="scan-window-scale" aria-hidden="true"><span>ย้อนไม่ถึง</span><span>log ยังเก็บอยู่</span></span>
-        <output class="scan-window-out" data-scan-window-out hidden></output>
+      <p class="pair-hours" aria-hidden="true"><span>21:20</span><span>21:50</span><span>22:20</span></p>
+    </div>
+    <div class="pair-free">
+      <div>
+        <h3>เซิร์ฟเวอร์ยังไม่มีรายงานใช่ไหม</h3>
+        <p>ลอง Nakara Guard ของเรา ฟรี (MIT) มันเช็ค event ที่คุณลงทะเบียนไว้ก่อนโค้ดของคุณทำงาน และจดเหตุผลพร้อมรหัสทุกครั้งที่หยุด Guard ไม่ใช่ anticheat และสองโปรแกรมนี้ไม่ได้ส่งข้อมูลหากัน</p>
       </div>
-      <p class="scan-end">จบตรงนี้ ไม่มีคะแนน ไม่มีคำว่าผ่านหรือไม่ผ่าน คนเป็นผู้ตัดสิน</p>
-    </figure>
+      <a class="btn secondary" href="https://aeterna.github.io/nakara-oss/guard/?ref=rongroi">ดู Nakara Guard</a>
+    </div>
   </section>
+
+  <p class="decides">จบตรงนี้ ไม่มีคะแนน ไม่มีคำว่าผ่านหรือไม่ผ่าน คนเป็นผู้ตัดสิน</p>
 
   <section class="dataflow">
     <h2>ข้อมูลไหลอยู่ในเครื่องนี้เท่านั้น</h2>
@@ -350,7 +325,6 @@
 </footer>
 <script src="flow.js" defer></script>
 <script src="compare.js" defer></script>
-<script src="scan.js" defer></script>
 <script src="motion.js" defer></script>
 <script type="module" src="slabs.js"></script>
 </body>

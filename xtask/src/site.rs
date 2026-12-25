@@ -835,35 +835,11 @@ mod tests {
         Ok(tag)
     }
 
-    fn scene_root_tag(page: &str) -> Result<&str, String> {
-        let mut marks = page.match_indices("data-scan-scene");
-        let Some((at, _)) = marks.next() else {
-            return Err("no `data-scan-scene` root".to_owned());
-        };
-        if marks.next().is_some() {
-            return Err("more than one `data-scan-scene` root".to_owned());
-        }
-        let start = page[..at]
-            .rfind('<')
-            .ok_or_else(|| "the scene root is not a tag".to_owned())?;
-        let end = page[at..]
-            .find('>')
-            .ok_or_else(|| "the scene root never closes".to_owned())?
-            + at;
-        Ok(&page[start..=end])
-    }
+    const PAGES: [&str; 2] = ["site/index.html", "site/en/index.html"];
+    const LANES: [&str; 5] = ["file", "usn", "prefetch", "userassist", "evtx"];
 
-    fn scene_markup(page: &str) -> Result<&str, String> {
-        let root = scene_root_tag(page)?;
-        let start = page
-            .find(root)
-            .ok_or_else(|| "the scene root is missing".to_owned())?;
-        let end = page[start..]
-            .find("</figure>")
-            .ok_or_else(|| "the scene never closes its `<figure>`".to_owned())?
-            + start
-            + "</figure>".len();
-        Ok(&page[start..end])
+    fn read(path: &str) -> String {
+        std::fs::read_to_string(site_root().join(path)).unwrap_or_else(|e| panic!("{path}: {e}"))
     }
 
     fn attr_values(text: &str, name: &str) -> Vec<String> {
@@ -877,211 +853,123 @@ mod tests {
         text.split_whitespace().collect::<Vec<_>>().join(" ")
     }
 
-    /// p1: one scene, after the three-states section, with the three rows and jumps, the tag, the closing
-    /// line, and a script tag for `scan.js`.
-    fn check_scene(page: &str, states_heading: &str) -> Result<(), String> {
-        let scene = scene_markup(page)?;
-        let heading = page
-            .find(states_heading)
-            .ok_or_else(|| format!("no `{states_heading}` section"))?;
-        let states_end = page[heading..]
-            .find("</section>")
-            .ok_or_else(|| format!("the `{states_heading}` section never closes"))?
-            + heading
-            + "</section>".len();
-        let scene_start = page
-            .find(scene)
-            .ok_or_else(|| "the scene is not in the page".to_owned())?;
-        if scene_start < states_end {
-            return Err("the scene comes before the three-states section".to_owned());
-        }
-        if page[states_end..scene_start].contains("</section>") {
-            return Err(
-                "another section sits between the three-states section and the scene".to_owned(),
-            );
-        }
-        let mut rows = attr_values(scene, "data-scan-row");
-        rows.sort();
-        if rows
-            .iter()
-            .map(String::as_str)
-            .ne(["found", "not_found", "unmeasured"])
-        {
-            return Err("the scene does not have the three result rows".to_owned());
-        }
-        let jump_tags: Vec<&str> = opening_tags(scene)
-            .into_iter()
-            .filter(|tag| has_attribute(tag, "data-scan-jump"))
-            .collect();
-        let mut jumps: Vec<String> = jump_tags
-            .iter()
-            .filter_map(|tag| attribute_value(tag, "data-scan-jump"))
-            .collect();
-        jumps.sort();
-        if jumps
-            .iter()
-            .map(String::as_str)
-            .ne(["found", "not_found", "unmeasured"])
-            || !jump_tags.iter().all(|tag| tag.starts_with("<button"))
-        {
-            return Err("the scene does not have the three jump buttons".to_owned());
-        }
-        let (tag, last_line) = if states_heading.contains("ผลมี") {
-            ("ตัวอย่าง", SCENE_LAST_TH)
-        } else {
-            ("Example", SCENE_LAST_EN)
-        };
-        if !scene.contains(tag) {
-            return Err(format!("the scene has no `{tag}` tag"));
-        }
-        let aria = attribute_value(scene_root_tag(page)?, "aria-label")
-            .ok_or_else(|| "the scene root has no `aria-label`".to_owned())?;
-        if !aria.contains(tag) {
-            return Err(format!(
-                "the scene's `aria-label` does not carry the `{tag}` tag"
-            ));
-        }
-        if !squash(scene).contains(last_line) {
-            return Err("the scene has no closing line".to_owned());
-        }
-        let script = opening_tags(page).into_iter().any(|tag| {
-            tag.starts_with("<script")
-                && attribute_value(tag, "src").is_some_and(|src| src.ends_with("scan.js"))
-        });
-        if !script {
-            return Err("the page has no script tag for `scan.js`".to_owned());
-        }
-        Ok(())
+    /// The one element that carries `hook`, from its opening tag to the first `close` after it.
+    fn element<'a>(page: &'a str, hook: &str, close: &str) -> Result<&'a str, String> {
+        let tag = tag_with(page, hook)?;
+        let start = page
+            .find(tag)
+            .ok_or_else(|| format!("`{hook}` is not in the page"))?;
+        let end = page[start..]
+            .find(close)
+            .ok_or_else(|| format!("the `{hook}` element never closes"))?;
+        Ok(&page[start..start + end + close.len()])
     }
 
-    /// p2: play, slider and output are `hidden` in the HTML, the three jump buttons are `disabled`,
-    /// and the slider carries the contract's `type`, `min`, `max`, `value` and `data-reach`.
-    fn check_scene_controls(page: &str) -> Result<(), String> {
-        let play = tag_with(page, "data-scan-play")?;
-        let slider = tag_with(page, "data-scan-window")?;
-        let out = tag_with(page, "data-scan-window-out")?;
-        if !play.starts_with("<button")
-            || !slider.starts_with("<input")
-            || !out.starts_with("<output")
-        {
-            return Err("the scene controls are not a button, an input and an output".to_owned());
+    fn slabs_figure(page: &str) -> Result<&str, String> {
+        element(page, "data-slabs", "</figure>")
+    }
+
+    /// The days of the marks in one `data-traces` value, a JSON array with its quotes as entities.
+    fn trace_days(value: &str) -> Result<Vec<f64>, String> {
+        let marks: Vec<serde_json::Value> = serde_json::from_str(&value.replace("&quot;", "\""))
+            .map_err(|e| format!("`data-traces` is not JSON: {e}"))?;
+        marks
+            .iter()
+            .map(|mark| {
+                let label = mark["label"].as_str().unwrap_or_default();
+                if label.is_empty() {
+                    return Err("a trace has no label".to_owned());
+                }
+                mark["day"]
+                    .as_f64()
+                    .ok_or_else(|| "a trace has no day".to_owned())
+            })
+            .collect()
+    }
+
+    /// s1: one figure with the five sources, the example tag, and every control and the canvas `hidden`, so
+    /// that without script the list alone says it.
+    fn check_slabs(page: &str, example: &str) -> Result<(), String> {
+        let figure = slabs_figure(page)?;
+        if attr_values(figure, "data-lane") != LANES {
+            return Err("the figure does not have the five sources in order".to_owned());
         }
-        for (tag, hook) in [
-            (play, "data-scan-play"),
-            (slider, "data-scan-window"),
-            (out, "data-scan-window-out"),
+        if !figure.contains(example) {
+            return Err(format!("the figure does not say `{example}`"));
+        }
+        for hook in [
+            "data-slabs-canvas",
+            "data-slabs-play",
+            "data-slabs-delete",
+            "data-slabs-admin",
+            "data-slabs-day",
+            "data-slabs-day-label",
+            "data-slabs-day-out",
         ] {
-            if !has_attribute(tag, "hidden") {
+            if !has_attribute(tag_with(figure, hook)?, "hidden") {
                 return Err(format!("`{hook}` is not `hidden` in the HTML"));
             }
         }
-        for (name, expected) in [
-            ("type", "range"),
-            ("min", "0"),
-            ("max", "29"),
-            ("value", "23"),
-            ("data-reach", "16"),
-        ] {
+        let slider = tag_with(figure, "data-slabs-day")?;
+        for (name, expected) in [("type", "range"), ("min", "0"), ("max", "30")] {
             if attribute_value(slider, name).as_deref() != Some(expected) {
-                return Err(format!("the scan slider's `{name}` is not `{expected}`"));
+                return Err(format!("the slider's `{name}` is not `{expected}`"));
             }
         }
-        let jump_tags: Vec<&str> = opening_tags(page)
+        for lane in opening_tags(figure)
             .into_iter()
-            .filter(|tag| has_attribute(tag, "data-scan-jump"))
-            .collect();
-        let mut jumps: Vec<String> = jump_tags
-            .iter()
-            .filter_map(|tag| attribute_value(tag, "data-scan-jump"))
-            .collect();
-        jumps.sort();
-        if jumps
-            .iter()
-            .map(String::as_str)
-            .ne(["found", "not_found", "unmeasured"])
+            .filter(|tag| has_attribute(tag, "data-lane"))
         {
-            return Err("the scene does not have the three jump buttons".to_owned());
-        }
-        if let Some(tag) = jump_tags.iter().find(|tag| !has_attribute(tag, "disabled")) {
-            let jump = attribute_value(tag, "data-scan-jump").unwrap_or_default();
-            return Err(format!(
-                "the `{jump}` jump button is not `disabled` in the HTML"
-            ));
+            let days: f64 = attribute_value(lane, "data-days")
+                .and_then(|days| days.parse().ok())
+                .ok_or_else(|| "a source has no `data-days`".to_owned())?;
+            let traces = attribute_value(lane, "data-traces")
+                .ok_or_else(|| "a source has no `data-traces`".to_owned())?;
+            if trace_days(&traces)?.iter().any(|day| *day > days) {
+                return Err("a trace is older than its source reaches".to_owned());
+            }
         }
         Ok(())
     }
 
-    /// p3: the `data-msg-*` names on the scene root, all of the contract's five included.
-    fn scene_messages(page: &str) -> Result<Vec<String>, String> {
-        let names = data_msg_names(scene_root_tag(page)?);
-        for required in [
-            "data-msg-in",
-            "data-msg-out",
-            "data-msg-play",
-            "data-msg-pause",
-            "data-msg-replay",
+    /// s2: no "clean", "safe" or "trusted", and no pass or fail, in the figure or the section beside it.
+    fn check_words(text: &str) -> Result<(), String> {
+        let lower = squash(text).to_lowercase();
+        for word in [
+            "clean",
+            "safe",
+            "trusted",
+            "pass",
+            "สะอาด",
+            "ปลอดภัย",
+            "ผ่าน",
+            "✓",
+            "✔",
         ] {
-            if !names.iter().any(|name| name == required) {
-                return Err(format!("the scene root has no `{required}`"));
-            }
-        }
-        Ok(names)
-    }
-
-    /// p4: no "clean", "safe" or "trusted" in any script, and "ผ่าน" / "pass" only in the closing line.
-    fn check_scene_words(scene: &str) -> Result<(), String> {
-        let text = squash(scene);
-        let lower = text.to_lowercase();
-        for word in ["clean", "safe", "trusted", "สะอาด", "ปลอดภัย", "✓", "✔"]
-        {
             if lower.contains(word) {
-                return Err(format!("the scene says `{word}`"));
-            }
-        }
-        let last_line = if text.contains(SCENE_LAST_TH) {
-            SCENE_LAST_TH
-        } else if text.contains(SCENE_LAST_EN) {
-            SCENE_LAST_EN
-        } else {
-            return Err("the scene has no closing line".to_owned());
-        };
-        let rest = text.replacen(last_line, "", 1).to_lowercase();
-        for word in ["ผ่าน", "pass"] {
-            if rest.contains(word) {
-                return Err(format!("the scene says `{word}` outside its closing line"));
+                return Err(format!("the text says `{word}`"));
             }
         }
         Ok(())
     }
 
-    /// j1: the script starts with the neighbours' three header lines, has no Thai, and uses each of the
-    /// motion hooks the contract names.
-    fn check_scan_script(js: &str) -> Result<(), String> {
+    /// j1: a script starts with the neighbours' three header lines and holds no words of its own.
+    fn check_script_header(js: &str) -> Result<(), String> {
         if !js.starts_with(SCENE_SCRIPT_HEADER) {
-            return Err("site/scan.js does not start with the three SPDX lines".to_owned());
+            return Err("the script does not start with the three SPDX lines".to_owned());
         }
         if let Some((at, _)) = js
             .char_indices()
             .find(|(_, c)| ('\u{0E00}'..='\u{0E7F}').contains(c))
         {
             let line = js[..at].matches('\n').count() + 1;
-            return Err(format!("site/scan.js has Thai text on line {line}"));
-        }
-        for name in [
-            "prefers-reduced-motion",
-            "IntersectionObserver",
-            "visibilitychange",
-            "requestAnimationFrame",
-        ] {
-            if !js.contains(name) {
-                return Err(format!("site/scan.js never uses `{name}`"));
-            }
+            return Err(format!("the script has Thai text on line {line}"));
         }
         Ok(())
     }
 
     /// j2: no network, no randomness, and no markup or code built from strings.
-    fn check_scan_script_safety(js: &str) -> Result<(), String> {
+    fn check_script_safety(js: &str) -> Result<(), String> {
         for name in [
             "fetch",
             "XMLHttpRequest",
@@ -1096,113 +984,192 @@ mod tests {
         ] {
             if let Some(at) = js.find(name) {
                 let line = js[..at].matches('\n').count() + 1;
-                return Err(format!("site/scan.js uses `{name}` on line {line}"));
+                return Err(format!("the script uses `{name}` on line {line}"));
             }
         }
         Ok(())
     }
 
+    /// g1: the section about the server's own reports names the free option, says what it is not, and marks
+    /// its two rows of times as an example.
+    fn check_pair(page: &str, not_an_anticheat: &str, example: &str) -> Result<(), String> {
+        let section = element(page, "data-pair", "</section>")?;
+        for words in ["Nakara Guard", not_an_anticheat, example] {
+            if !squash(section).contains(words) {
+                return Err(format!("the section does not say `{words}`"));
+            }
+        }
+        if attr_values(section, "datetime").len() != 4 {
+            return Err("the section does not have four events".to_owned());
+        }
+        check_words(section)
+    }
+
     #[test]
-    fn each_page_has_one_scene_after_the_three_states() {
-        for (page, heading) in [
-            ("site/index.html", "ผลมี 3 แบบ"),
-            ("site/en/index.html", "Every result is one of three"),
+    fn each_page_has_the_time_slabs_figure_and_its_words_stand_without_script() {
+        for (page, example) in [(PAGES[0], "ข้อมูลตัวอย่าง"), (PAGES[1], "Example data")]
+        {
+            let text = read(page);
+            check_slabs(&text, example).unwrap_or_else(|reason| panic!("{page}: {reason}"));
+            let figure = slabs_figure(&text).unwrap();
+            check_words(figure).unwrap_or_else(|reason| panic!("{page}: {reason}"));
+            let script = opening_tags(&text).into_iter().any(|tag| {
+                tag.starts_with("<script")
+                    && attribute_value(tag, "type").as_deref() == Some("module")
+                    && attribute_value(tag, "src").is_some_and(|src| src.ends_with("slabs.js"))
+            });
+            assert!(script, "{page}: no module script tag for slabs.js");
+        }
+    }
+
+    #[test]
+    fn both_pages_show_the_same_example_scan() {
+        let facts = |page: &str| {
+            let text = read(page);
+            let figure = slabs_figure(&text).unwrap().to_owned();
+            let days: Vec<Vec<f64>> = attr_values(&figure, "data-traces")
+                .iter()
+                .map(|value| trace_days(value).unwrap())
+                .collect();
+            let root = tag_with(&text, "data-slabs").unwrap().to_owned();
+            (
+                data_msg_names(&root),
+                attr_values(&figure, "data-days"),
+                days,
+                attr_values(&figure, "data-traces-when"),
+            )
+        };
+        let thai = facts(PAGES[0]);
+        assert_eq!(thai, facts(PAGES[1]));
+        for name in [
+            "admin",
+            "ago",
+            "beyond",
+            "days",
+            "deleted",
+            "end",
+            "found",
+            "gone",
+            "here",
+            "none",
+            "restore",
+            "today",
+            "unmeasured",
         ] {
-            let text = std::fs::read_to_string(site_root().join(page)).unwrap();
-            check_scene(&text, heading).unwrap_or_else(|reason| panic!("{page}: {reason}"));
+            assert!(thai.0.contains(&format!("data-msg-{name}")), "no {name}");
+        }
+        assert_eq!(thai.3, ["deleted"], "one source notes the deletion");
+    }
+
+    #[test]
+    fn the_scene_scripts_have_their_header_and_nothing_from_outside() {
+        for path in ["site/slabs.js", "site/trace-scene.js"] {
+            let js = read(path);
+            check_script_header(&js).unwrap_or_else(|reason| panic!("{path}: {reason}"));
+            check_script_safety(&js).unwrap_or_else(|reason| panic!("{path}: {reason}"));
+        }
+        assert!(read("site/slabs.js").contains("prefers-reduced-motion"));
+        let scene = read("site/trace-scene.js");
+        for name in [
+            "IntersectionObserver",
+            "visibilitychange",
+            "requestAnimationFrame",
+        ] {
+            assert!(scene.contains(name), "trace-scene.js never uses `{name}`");
         }
     }
 
     #[test]
-    fn the_scene_controls_start_hidden_and_the_slider_matches_the_contract() {
-        for page in ["site/index.html", "site/en/index.html"] {
-            let text = std::fs::read_to_string(site_root().join(page)).unwrap();
-            check_scene_controls(&text).unwrap_or_else(|reason| panic!("{page}: {reason}"));
+    fn each_page_says_to_read_the_report_beside_the_servers_own() {
+        for (page, not_an_anticheat, example) in [
+            (PAGES[0], "Guard ไม่ใช่ anticheat", "ข้อมูลตัวอย่าง"),
+            (PAGES[1], "It is not an anti-cheat", "Example data"),
+        ] {
+            check_pair(&read(page), not_an_anticheat, example)
+                .unwrap_or_else(|reason| panic!("{page}: {reason}"));
+        }
+        let places = |page: &str| {
+            let text = read(page);
+            let section = element(&text, "data-pair", "</section>")
+                .unwrap()
+                .to_owned();
+            (
+                attr_values(&section, "datetime"),
+                attr_values(&section, "style"),
+            )
+        };
+        assert_eq!(places(PAGES[0]), places(PAGES[1]));
+    }
+
+    #[test]
+    fn each_page_ends_the_report_with_a_person_deciding() {
+        for (page, line) in [(PAGES[0], SCENE_LAST_TH), (PAGES[1], SCENE_LAST_EN)] {
+            assert!(squash(&read(page)).contains(line), "{page}: no `{line}`");
         }
     }
 
     #[test]
-    fn both_pages_declare_the_same_scan_messages() {
-        let thai = std::fs::read_to_string(site_root().join("site/index.html")).unwrap();
-        let english = std::fs::read_to_string(site_root().join("site/en/index.html")).unwrap();
-        let thai =
-            scene_messages(&thai).unwrap_or_else(|reason| panic!("site/index.html: {reason}"));
-        let english = scene_messages(&english)
-            .unwrap_or_else(|reason| panic!("site/en/index.html: {reason}"));
-        assert_eq!(
-            thai, english,
-            "the two pages declare different data-msg-* names"
-        );
-    }
-
-    #[test]
-    fn the_scene_does_not_call_a_pc_clean_or_safe() {
-        for page in ["site/index.html", "site/en/index.html"] {
-            let text = std::fs::read_to_string(site_root().join(page)).unwrap();
-            let scene = scene_markup(&text).unwrap_or_else(|reason| panic!("{page}: {reason}"));
-            check_scene_words(scene).unwrap_or_else(|reason| panic!("{page}: {reason}"));
+    fn nothing_is_left_of_the_old_sample_and_scan_scene() {
+        for path in ["site/scan.js", "site/specimen.js"] {
+            assert!(!site_root().join(path).exists(), "{path} is still there");
+        }
+        for path in [
+            PAGES[0],
+            PAGES[1],
+            "site/styles.css",
+            "site/motion.js",
+            "site/slabs.js",
+        ] {
+            let text = read(path);
+            for word in ["specimen", "scan.js", "data-scan", ".scan-"] {
+                assert!(!text.contains(word), "{path} still says `{word}`");
+            }
         }
     }
 
     #[test]
-    fn the_scan_script_has_its_header_and_motion_hooks() {
-        let js = std::fs::read_to_string(site_root().join("site/scan.js"))
-            .expect("site/scan.js is missing");
-        check_scan_script(&js).unwrap_or_else(|reason| panic!("{reason}"));
-    }
-
-    #[test]
-    fn the_scan_script_has_no_network_or_injected_markup() {
-        let js = std::fs::read_to_string(site_root().join("site/scan.js"))
-            .expect("site/scan.js is missing");
-        check_scan_script_safety(&js).unwrap_or_else(|reason| panic!("{reason}"));
-    }
-
-    #[test]
-    fn a_scan_script_that_fetches_fails_the_safety_check() {
+    fn a_broken_figure_script_or_section_fails_its_check() {
+        let page = read(PAGES[1]);
+        let shown = page.replacen("data-slabs-play hidden", "data-slabs-play", 1);
         assert!(
-            check_scan_script_safety("fetch('/x')")
+            check_slabs(&shown, "Example data")
                 .unwrap_err()
-                .contains("fetch")
+                .contains("data-slabs-play")
         );
-    }
-
-    #[test]
-    fn a_scene_that_says_a_pc_is_clean_fails_the_word_check() {
-        assert!(check_scene_words("สะอาด").unwrap_err().contains("สะอาด"));
-    }
-
-    #[test]
-    fn a_jump_button_that_is_not_disabled_fails_the_control_check() {
-        let page = concat!(
-            "<button data-scan-play hidden></button>",
-            "<input type=\"range\" min=\"0\" max=\"29\" value=\"23\"",
-            " data-scan-window data-reach=\"16\" hidden>",
-            "<output data-scan-window-out hidden></output>",
-            "<button data-scan-jump=\"found\" disabled></button>",
-            "<button data-scan-jump=\"not_found\" disabled></button>",
-            "<button data-scan-jump=\"unmeasured\"></button>",
-        );
-        let error = check_scene_controls(page).unwrap_err();
+        let short = page.replacen("data-lane=\"evtx\"", "data-lane=\"other\"", 1);
         assert!(
-            error.contains("`unmeasured` jump button is not `disabled`"),
-            "{error}"
+            check_slabs(&short, "Example data")
+                .unwrap_err()
+                .contains("five sources")
         );
+        let late = page.replacen("data-days=\"24\"", "data-days=\"2\"", 1);
+        assert!(
+            check_slabs(&late, "Example data")
+                .unwrap_err()
+                .contains("older")
+        );
+        assert!(check_words("สะอาด").unwrap_err().contains("สะอาด"));
+        assert!(
+            check_script_safety("a;\nfetch('/x')")
+                .unwrap_err()
+                .contains("line 2")
+        );
+        assert!(check_script_header("// x").is_err());
+        let silent = page.replacen("It is not an anti-cheat", "It is", 1);
+        assert!(check_pair(&silent, "It is not an anti-cheat", "Example data").is_err());
     }
 
     #[test]
     fn both_pages_load_motion_and_the_styles_hold_no_looping_animation() {
-        for page in ["site/index.html", "site/en/index.html"] {
-            let text = std::fs::read_to_string(site_root().join(page)).unwrap();
-            let loads = opening_tags(&text).into_iter().any(|tag| {
+        for page in PAGES {
+            let loads = opening_tags(&read(page)).into_iter().any(|tag| {
                 tag.starts_with("<script")
                     && attribute_value(tag, "src").is_some_and(|src| src.ends_with("motion.js"))
             });
             assert!(loads, "{page}: no script tag for motion.js");
         }
-        let css = std::fs::read_to_string(site_root().join("site/styles.css")).unwrap();
         assert!(
-            !css.contains("infinite"),
+            !read("site/styles.css").contains("infinite"),
             "site/styles.css keeps a looping animation"
         );
     }
@@ -1212,20 +1179,9 @@ mod tests {
         // The second label also has a space after the word: a scan that ignores quotes takes that
         // whitespace for an attribute boundary.
         for label in ["x hidden", "x hidden "] {
-            let page = format!(
-                "<button data-scan-play hidden></button>\
-                 <input type=\"range\" min=\"0\" max=\"29\" value=\"23\" data-scan-window \
-                 data-reach=\"16\" aria-label=\"{label}\">\
-                 <output data-scan-window-out hidden></output>\
-                 <button data-scan-jump=\"found\" disabled></button>\
-                 <button data-scan-jump=\"not_found\" disabled></button>\
-                 <button data-scan-jump=\"unmeasured\" disabled></button>"
-            );
-            let error = check_scene_controls(&page).unwrap_err();
-            assert!(
-                error.contains("`data-scan-window` is not `hidden`"),
-                "{label}: {error}"
-            );
+            let tag = format!("<input type=\"range\" aria-label=\"{label}\">");
+            assert!(!has_attribute(&tag, "hidden"), "{label}");
         }
+        assert!(has_attribute("<input hidden>", "hidden"));
     }
 }
