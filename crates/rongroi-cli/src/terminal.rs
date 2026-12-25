@@ -155,7 +155,10 @@ fn row_line(words: &Words, row: &TraceAge) -> String {
 
 fn source_name(row: &TraceAge) -> String {
     let mut name = row.collector.clone();
-    for part in [row.place.as_deref(), row.subject.as_deref()].into_iter().flatten() {
+    for part in [row.place.as_deref(), row.subject.as_deref()]
+        .into_iter()
+        .flatten()
+    {
         name.push(' ');
         name.push_str(part);
     }
@@ -227,13 +230,16 @@ mod tests {
     }
 
     fn same_line(candidate: &str, line: &str) -> bool {
-        candidate == line
-            || matches!(candidate.strip_suffix(line), Some("■ " | "○ " | "◌ "))
+        candidate == line || matches!(candidate.strip_suffix(line), Some("■ " | "○ " | "◌ "))
     }
 
     #[test]
     fn every_plain_line_survives_in_order_for_found_not_found_and_unmeasured() {
-        for host in ["secure-boot-off", "secure-boot-on", "secure-boot-unreported"] {
+        for host in [
+            "secure-boot-off",
+            "secure-boot-on",
+            "secure-boot-unreported",
+        ] {
             for lang in [Lang::En, Lang::Th] {
                 let (plain, ages) = render_fixture(host, Mode::SelfCheck, lang);
                 let styled = strip_ansi(&style(&plain, &ages, lang));
@@ -337,7 +343,10 @@ mod tests {
                 .iter()
                 .find(|line| line.contains("!! UNOFFICIAL BUILD"))
                 .expect("unofficial build banner");
-            assert!(banner.starts_with(ORANGE) && banner.ends_with(RESET), "{banner:?}");
+            assert!(
+                banner.starts_with(ORANGE) && banner.ends_with(RESET),
+                "{banner:?}"
+            );
             assert!(styled.ends_with(&format!("{DIM}{}{RESET}\n", closing(lang))));
             let found = lines
                 .iter()
@@ -384,7 +393,10 @@ mod tests {
             assert_eq!(listed.len(), 12, "{lang:?}");
             let bar = format!("{}{}", "━".repeat(5), "·".repeat(25));
             assert!(strip_ansi(listed[0]).contains(&bar), "{listed:?}");
-            assert!(strip_ansi(&styled).lines().any(|line| line == more), "{lang:?}: {styled}");
+            assert!(
+                strip_ansi(&styled).lines().any(|line| line == more),
+                "{lang:?}: {styled}"
+            );
         }
     }
 }

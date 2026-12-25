@@ -120,7 +120,11 @@ fn basis(yaw: f64) -> Basis {
 fn raw_project(basis: &Basis, point: [f64; 3]) -> [f64; 3] {
     let offset = sub(point, basis.centre);
     let depth = dot(offset, basis.forward);
-    [dot(offset, basis.right) / depth, -dot(offset, basis.up) / depth, depth]
+    [
+        dot(offset, basis.right) / depth,
+        -dot(offset, basis.up) / depth,
+        depth,
+    ]
 }
 #[rustfmt::skip]
 struct Camera { basis: Basis, mid_horizontal: f64, mid_vertical: f64, scale_horizontal: f64, scale_vertical: f64 }
@@ -336,7 +340,10 @@ fn render(lang: Lang, theme: Theme) -> String {
     svg
 }
 fn rendered_files() -> Vec<(&'static str, String)> {
-    FILES.iter().map(|&(path, lang, theme)| (path, render(lang, theme))).collect()
+    FILES
+        .iter()
+        .map(|&(path, lang, theme)| (path, render(lang, theme)))
+        .collect()
 }
 /// A message for every file that is missing or differs from `files`.
 fn stale_files(root: &Path, files: &[(&'static str, String)]) -> anyhow::Result<Vec<String>> {
@@ -393,8 +400,8 @@ pub fn run(root: &Path, args: &Args) -> anyhow::Result<()> {
 }
 #[cfg(test)]
 mod tests {
-    use std::fs;
     use super::*;
+    use std::fs;
     #[test]
     fn rendering_twice_gives_equal_bytes() {
         for &(path, lang, theme) in &FILES {
@@ -449,7 +456,10 @@ mod tests {
         assert_eq!(stale.len(), 1, "{stale:?}");
         assert!(stale[0].contains(EN_LIGHT_FILE), "{stale:?}");
         let error = run(&dir, &Args { check: true }).unwrap_err().to_string();
-        assert!(error.contains(EN_LIGHT_FILE) && error.contains("does not match"), "{error}");
+        assert!(
+            error.contains(EN_LIGHT_FILE) && error.contains("does not match"),
+            "{error}"
+        );
         let _ = fs::remove_dir_all(&dir);
     }
 }
