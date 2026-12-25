@@ -269,15 +269,21 @@ fn expect_restart_true_parses() {
 fn ledger_rows_for_an_elevated_scan_name_each_expected_rule() {
     let expect = expect_both();
     let scan = read_scan(&[(FOUND, "found"), (NEIGH, "not_found")], true);
-    let rows = ledger_rows(&expect, &scan, "lab/scenarios/x (run r)", "2026-10-18");
+    let rows = ledger_rows(
+        &expect,
+        &scan,
+        "lab/scenarios/x (run r)",
+        "2026-10-18",
+        "2d0c11d",
+    );
     assert_eq!(
         rows,
         vec![
             format!(
-                "{FOUND},lab-vm-arm64,26300,client,arm64,elevated,found,lab/scenarios/x (run r),2026-10-18"
+                "{FOUND},lab-vm-arm64,26300,client,arm64,elevated,found,lab/scenarios/x (run r),2026-10-18,2d0c11d"
             ),
             format!(
-                "{NEIGH},lab-vm-arm64,26300,client,arm64,elevated,not_found,lab/scenarios/x (run r),2026-10-18"
+                "{NEIGH},lab-vm-arm64,26300,client,arm64,elevated,not_found,lab/scenarios/x (run r),2026-10-18,2d0c11d"
             ),
         ]
     );
@@ -287,11 +293,17 @@ fn ledger_rows_for_an_elevated_scan_name_each_expected_rule() {
 fn ledger_rows_for_a_limited_scan_say_limited() {
     let expect = expect_both();
     let scan = read_scan(&[(FOUND, "found"), (NEIGH, "not_found")], false);
-    let rows = ledger_rows(&expect, &scan, "lab/scenarios/x (run r)", "2026-10-18");
+    let rows = ledger_rows(
+        &expect,
+        &scan,
+        "lab/scenarios/x (run r)",
+        "2026-10-18",
+        "2d0c11d",
+    );
     assert_eq!(
         rows[0],
         format!(
-            "{FOUND},lab-vm-arm64,26300,client,arm64,limited,found,lab/scenarios/x (run r),2026-10-18"
+            "{FOUND},lab-vm-arm64,26300,client,arm64,limited,found,lab/scenarios/x (run r),2026-10-18,2d0c11d"
         )
     );
     assert!(
@@ -304,10 +316,12 @@ fn ledger_rows_for_a_limited_scan_say_limited() {
 fn ledger_evidence_with_a_comma_is_double_quoted() {
     let expect = expect_both();
     let scan = read_scan(&[(FOUND, "found"), (NEIGH, "not_found")], true);
-    let rows = ledger_rows(&expect, &scan, "run 1, lab", "2026-10-18");
+    let rows = ledger_rows(&expect, &scan, "run 1, lab", "2026-10-18", "2d0c11d");
     assert_eq!(
         rows[0],
-        format!("{FOUND},lab-vm-arm64,26300,client,arm64,elevated,found,\"run 1, lab\",2026-10-18")
+        format!(
+            "{FOUND},lab-vm-arm64,26300,client,arm64,elevated,found,\"run 1, lab\",2026-10-18,2d0c11d"
+        )
     );
 }
 
@@ -315,13 +329,56 @@ fn ledger_evidence_with_a_comma_is_double_quoted() {
 fn ledger_evidence_with_a_double_quote_doubles_it_inside_the_quotes() {
     let expect = expect_both();
     let scan = read_scan(&[(FOUND, "found"), (NEIGH, "not_found")], true);
-    let rows = ledger_rows(&expect, &scan, "probe \"x\"", "2026-10-18");
+    let rows = ledger_rows(&expect, &scan, "probe \"x\"", "2026-10-18", "2d0c11d");
     assert_eq!(
         rows[0],
         format!(
-            "{FOUND},lab-vm-arm64,26300,client,arm64,elevated,found,\"probe \"\"x\"\"\",2026-10-18"
+            "{FOUND},lab-vm-arm64,26300,client,arm64,elevated,found,\"probe \"\"x\"\"\",2026-10-18,2d0c11d"
         )
     );
+}
+
+#[test]
+fn ledger_rows_prints_the_commit_last() {
+    let expect = expect_both();
+    let scan = read_scan(&[(FOUND, "found"), (NEIGH, "not_found")], true);
+    let commit = "0123456789abcdef0123456789abcdef01234567";
+    let rows = ledger_rows(
+        &expect,
+        &scan,
+        "lab/scenarios/x (run r)",
+        "2026-10-18",
+        commit,
+    );
+    for row in &rows {
+        assert!(row.ends_with(&format!(",2026-10-18,{commit}")), "{row}");
+    }
+}
+
+#[test]
+fn run_refuses_a_commit_that_is_not_lowercase_hex_of_7_to_40() {
+    let long = "0".repeat(41);
+    for value in [
+        "",
+        "2d0c11",
+        long.as_str(),
+        "2D0C11D",
+        "2d0c11g",
+        "unrecorded",
+    ] {
+        let args = Args {
+            expect: std::path::PathBuf::from("unused-expect.yaml"),
+            scan: std::path::PathBuf::from("unused-scan.json"),
+            control: None,
+            evidence: Some("lab/scenarios/x (run r)".to_owned()),
+            date: Some("2026-10-18".to_owned()),
+            commit: Some(value.to_owned()),
+        };
+        let err = run(&std::env::temp_dir(), &args).expect_err("a bad --commit is refused");
+        let message = err.to_string();
+        assert!(message.contains("--commit"), "{value:?}: {message}");
+        assert!(message.contains(value), "{value:?}: {message}");
+    }
 }
 
 #[test]
@@ -711,11 +768,17 @@ fn game_window_expectations_add_no_ledger_row() {
     let scan = parse_scan(&text).expect("the scan parses");
     let report = check(&expect, &scan, None);
     assert_eq!(report.failed, 0, "{:?}", report.lines);
-    let rows = ledger_rows(&expect, &scan, "lab/scenarios/x (run r)", "2026-10-18");
+    let rows = ledger_rows(
+        &expect,
+        &scan,
+        "lab/scenarios/x (run r)",
+        "2026-10-18",
+        "2d0c11d",
+    );
     assert_eq!(
         rows,
         vec![format!(
-            "{FOUND},lab-vm-arm64,26300,client,arm64,elevated,found,lab/scenarios/x (run r),2026-10-18"
+            "{FOUND},lab-vm-arm64,26300,client,arm64,elevated,found,lab/scenarios/x (run r),2026-10-18,2d0c11d"
         )]
     );
 }

@@ -27,6 +27,7 @@
 
 1. **GitHub Ruleset Invariants:**
    - ห้ามเปลี่ยนชื่อ Job `rust (ubuntu)`, `desktop UI (ubuntu)`, `licensing headers (REUSE)`, `rust (windows)`, และ `fuzz smoke (ubuntu)` เพราะ Ruleset ID `22937501` และ `22883889` ผูกกับชื่อเหล่านี้โดยตรง
+   - ตั้งแต่ 2026-12-18 ชื่อ job `workflows` เป็น required บน `dev` ด้วย (§6) ห้ามเปลี่ยนชื่อเช่นกัน
    - ห้ามใส่ `paths:` กรองที่ระดับ root workflow เพราะจะทำให้ Required Checks ไม่ถูก trigger และล็อกปุ่ม Merge
 2. **การทำงานของ Fast-Pass Guards:**
    - ในทุก Job จะมีสเต็ปแรกชื่อ `Which checks this run needs` ตรวจสอบ diff อัตโนมัติ หากเป็น PR เอกสารหรือ Promotion จาก `dev` เข้า `main` ระบบจะ exit 0 ทันที
@@ -48,7 +49,8 @@
 
 ## 3. งานค้าง — ของเจ้าของ (Pik)
 
-- ไม่มีงานค้าง — CI/CD Pipeline ผ่านการทดสอบ รันจริงบน Production และรวมเข้าสู่ `dev` ([PR #190](https://github.com/aeterna/aeterna-rongroi/pull/190)) และ `main` ([PR #191](https://github.com/aeterna/aeterna-rongroi/pull/191)) ครบถ้วน 100%
+- ตั้ง `workflows` เป็น required บน `main` หลัง release ที่พา job นี้ขึ้น `main` (§6)
+- งานปี 2026-10: ไม่มีงานค้าง — CI/CD Pipeline ผ่านการทดสอบ รันจริงบน Production และรวมเข้าสู่ `dev` ([PR #190](https://github.com/aeterna/aeterna-rongroi/pull/190)) และ `main` ([PR #191](https://github.com/aeterna/aeterna-rongroi/pull/191)) ครบถ้วน 100%
 
 ---
 
@@ -78,3 +80,23 @@
    - สังเกตการณ์ `push: dev`: `windows-live` fast-pass 17 วินาที, `ci.yml` 3m21s
    - เปิด [PR #191](https://github.com/aeterna/aeterna-rongroi/pull/191) จาก `dev` เข้า `main`: Fast Promotion Gate ทำงานสมบูรณ์ ผ่านใน **14 วินาที**, ผสานเข้า `main` (`a44b9ca`)
    - สังเกตการณ์ `push: main`: `windows.yml` จบใน **2m54s**, `ci.yml` จบใน **3m23s**
+
+---
+
+## 6. ด่านตรวจ workflow (2026-12-18 · Claude Code - Claude Opus 5.5)
+
+**สถานะ:** job `workflows` ใน `ci.yml` อยู่บน `dev` ([PR #339](https://github.com/aeterna/aeterna-rongroi/pull/339) · `973c8ce`) และเป็น required check ใน ruleset `22937501` (`protect-dev`) · ruleset `22883889` (`protect-main`) ยังไม่มี check นี้
+
+**กฎสั้น**
+- job รันทุก PR ไม่มี fast-pass · actionlint ทุก finding และ zizmor ระดับ medium ขึ้นไปทำให้แดง · วิธีรันในเครื่องอยู่ใน `CONTRIBUTING.md` § Changing a workflow
+- อัปเวอร์ชันเครื่องมือ = แก้ `*_VERSION` คู่กับ `*_SHA256` ใน job แล้วแก้เลขเวอร์ชัน zizmor ใน `CONTRIBUTING.md` · ไม่มี bot อัปให้
+- ห้ามตัด step ที่ตรวจ shellcheck: ถ้าไม่มี shellcheck ตัว actionlint จะข้ามสคริปต์ทั้งหมดและผ่านแบบเงียบ
+- label ของ runner ที่ actionlint ไม่รู้จัก ใส่ใน `.github/actionlint.yaml`
+
+**ข้อจำกัด:** zizmor รันแบบ offline จึงไม่รัน audit ที่ต้องต่อ GitHub API · `persist-credentials: true` ที่เขียนไว้ชัดเจนไม่ถูกจับ
+
+**หลักฐาน:** [PR #340](https://github.com/aeterna/aeterna-rongroi/pull/340) ใส่บรรทัดที่ผิดโดยตั้งใจ ⇒ `workflows` แดงตัวเดียว required check อื่นเขียว และ GitHub แสดงสถานะ `BLOCKED` (run `50274288296`) · PR นี้ปิดโดยไม่ merge
+
+**งานค้าง:** หลัง release ที่พา job ขึ้น `main` ให้เพิ่ม `workflows` ใน ruleset `22883889` · ห้ามเพิ่มก่อนหน้านั้น เพราะ PR เข้า `main` จาก branch ที่ไม่มี job จะค้างรอ check · การแก้ ruleset ต้องให้เจ้าของอนุมัติ
+
+**ทางถอย:** เอา `workflows` ออกจาก required checks ของ ruleset ก่อน แล้วค่อย revert `973c8ce` · ถ้า revert ก่อน ทุก PR เข้า `dev` จะค้าง

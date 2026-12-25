@@ -4,16 +4,15 @@
 
 import { type ReactNode, useState } from "react";
 import { useTranslation } from "react-i18next";
-import type { Evidence, Mode, ReportHeader, ReportView, RuleText } from "../types";
-import { HorizonTimeline } from "./HorizonTimeline";
+import type { Evidence, Mode, ReportView, RuleText } from "../types";
 import { useGlanceFx } from "./HumanSummary.glance";
 import { Odometer } from "./HumanSummary.odometer";
+import { TimeSlabs } from "./TimeSlabs";
 import "./HumanSummary.glance.css";
 import "./HumanSummary.motion.css";
 
 interface Props {
   view: ReportView;
-  header: ReportHeader;
   texts: Record<string, RuleText>;
   onSwitchToTechnical: () => void;
   mode?: Mode;
@@ -29,20 +28,24 @@ function GlanceCard({ children, enabled }: { children: ReactNode; enabled: boole
   );
 }
 
-export function HumanSummary({ view, header, texts, onSwitchToTechnical, mode }: Props) {
+export function HumanSummary({ view, texts, onSwitchToTechnical, mode }: Props) {
   const { t } = useTranslation("report");
   // Pointer decoration follows the pointer in Self mode only; SS mode keeps the cards still.
   const glanceEnabled = mode !== "ss";
   const [currentCategory, setCurrentCategory] = useState<string>("all");
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [openRows, setOpenRows] = useState<Record<string, boolean>>({});
+  // The rule of the row opened last: the time slabs move to its newest time.
+  const [focusRule, setFocusRule] = useState<string | null>(null);
 
   const foundItems = view.evidence.filter((e) => e.state === "found");
   const unmeasuredItems = view.evidence.filter((e) => e.state === "unmeasured");
 
   const tamperCount = foundItems.filter((e) => e.strength === "tamper").length;
   const hasTamper = tamperCount > 0;
-  const unmeasuredCount = view.listed.unmeasured;
+  // Only what missing administrator rights left unanswered: a scan that had them says nothing here, however
+  // many checks it could not measure for other reasons.
+  const notAdminCount = view.scope.not_admin;
 
   // Hero note banner text: counts, not a verdict (ADR 0084 decision 1).
   let heroDesc = t("common:footer.evidence_only");
@@ -50,8 +53,8 @@ export function HumanSummary({ view, header, texts, onSwitchToTechnical, mode }:
   if (hasTamper) {
     heroDesc = t("hero_note.reassurance_tamper", { count: tamperCount });
     heroAlertClass = "warning";
-  } else if (unmeasuredCount > 5) {
-    heroDesc = t("hero_note.reassurance_unmeasured", { count: unmeasuredCount });
+  } else if (notAdminCount > 5) {
+    heroDesc = t("hero_note.reassurance_unmeasured", { count: notAdminCount });
     heroAlertClass = "alert";
   }
 
@@ -78,7 +81,10 @@ export function HumanSummary({ view, header, texts, onSwitchToTechnical, mode }:
   };
 
   const toggleRow = (ruleId: string) => {
-    setOpenRows((prev) => ({ ...prev, [ruleId]: !prev[ruleId] }));
+    const opens = !openRows[ruleId];
+    setOpenRows((prev) => ({ ...prev, [ruleId]: opens }));
+    if (opens) setFocusRule(ruleId);
+    else if (focusRule === ruleId) setFocusRule(null);
   };
 
   // Filter items
@@ -117,24 +123,10 @@ export function HumanSummary({ view, header, texts, onSwitchToTechnical, mode }:
           <span>{t("hero_note.title")}</span>
         </div>
         <p className="hero-desc">{heroDesc}</p>
+        <p className="hero-desc">{t("overview.server_reports")}</p>
       </div>
 
-      {/* Interactive Visual Horizon Timeline */}
-      <HorizonTimeline
-        view={view}
-        header={header}
-        onStepClick={(stepIndex) => {
-          if (stepIndex === 0 && hasTamper) {
-            setCurrentCategory("script");
-          } else if (stepIndex === 1) {
-            setCurrentCategory("hardware");
-          } else if (stepIndex === 2) {
-            setCurrentCategory("fivem");
-          } else {
-            setCurrentCategory("all");
-          }
-        }}
-      />
+      <TimeSlabs view={view} mode={mode} focusRule={focusRule} />
 
       {/* Tally Stats Cards */}
       <div className="tally">
@@ -289,7 +281,7 @@ export function HumanSummary({ view, header, texts, onSwitchToTechnical, mode }:
           <div className="glance-text">
             {hasTamper
               ? t("glance.obs_tamper_desc")
-              : unmeasuredCount > 5
+              : notAdminCount > 5
                 ? t("glance.obs_unmeasured_desc")
                 : t("glance.obs_found_desc")}
           </div>

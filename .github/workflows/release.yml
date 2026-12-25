@@ -184,9 +184,10 @@ jobs:
           PRERELEASE: ${{ needs.build.outputs.prerelease }}
         run: |
           set -euo pipefail
+          listed=$(awk '{print $2}' SHA256SUMS)
           for exe in ./*.exe; do
             name="${exe#./}"
-            if ! awk '{print $2}' SHA256SUMS | grep -qxF "$name"; then
+            if ! grep -qxF "$name" <<<"$listed"; then
               echo "::error::$name is not listed in SHA256SUMS"
               exit 1
             fi

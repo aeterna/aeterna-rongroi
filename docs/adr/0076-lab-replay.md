@@ -250,3 +250,31 @@ scenario of a DLL appended to an image and loaded by `rundll32.exe` is not writt
 decisions", item 2; it is not a rule, so `rules/not-replayable.csv` has no row for it); and identity facts
 for a program known only from BAM or Prefetch, whose paths are not drive-rooted (ADR 0078, "P7 decisions",
 item 3).
+
+## Replay of all scenarios on 0.19.0 (2026-12-22)
+
+All eleven scenarios, one after another, against one control replay (`20261222T023723Z-control`), on Windows 11 build
+26300, Arm64. The build is `x86_64-pc-windows-gnu`, made from the tag `v2026.12.18-0.19.0` (`37181bd`), rules bundle
+`6a22506c…`, 85 rules. It is not the released executable.
+
+| Run | Scenario | `lab-check` |
+|---|---|---|
+| `20261222T023955Z` | `autostart/unsigned-program-in-profile-run-key` | 2 ok, 0 failed |
+| `20261222T024240Z` | `defender_exclusion/fivem-folder-excluded` | 2 ok, 0 failed |
+| `20261222T024530Z` | `evtx/application-log-cleared` | 3 ok, 0 failed |
+| `20261222T025031Z` | `evtx/application-log-read-only` | 3 ok, 0 failed |
+| `20261222T025326Z` | `game_windows/clock-changed-before-the-session` | 1 ok, 0 failed |
+| `20261222T025621Z` | `game_windows/downloaded-program-with-its-zone` | 3 ok, 0 failed |
+| `20261222T030154Z` | `game_windows/program-renamed-while-running` | 2 ok, 0 failed |
+| `20261222T030519Z` | `game_windows/renamed-program-run-then-deleted` | 3 ok, 0 failed |
+| `20261222T030953Z` | `net_config/fivem-name-in-hosts` | 2 ok, 0 failed |
+| `20261222T031349Z` | `posture/pwsh-script-block-logging-off-by-machine-policy` | 5 ok, 0 failed |
+| `20261222T031638Z` | `posture/script-block-logging-off-by-machine-policy` | 5 ok, 0 failed |
+
+- **The clock scenario still lists one change of two** (ADR 0078, "As built: P7, lab part"). The change listed is the
+  scenario's own, and the other three game-window scans list none, so the machine's own clock did not pass the check.
+- **The lab account's password had expired.** The first control replay stopped at the Windows logon screen and timed out.
+  The installed disk now has no maximum password age. That was set in one boot with the virtual clock put back to
+  2026-11-05; every replay above ran at the real date.
+- **The ledger has fifteen rows from these runs**, with the commit of the tested build (ADR 0074, "Amendment
+  (2026-12-22)"). The four game-window scenarios name no rule, so they have none.

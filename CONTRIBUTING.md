@@ -47,6 +47,20 @@ root `Cargo.toml` does **not** reach `fuzz/`. `fuzz/Cargo.toml` repeats the `evt
 A patch added in one place and not the other would leave the fuzz targets exercising a different
 dependency from the one the product ships — a green gate over code nobody runs.
 
+### Changing a workflow
+
+The `workflows` job in `ci.yml` checks everything under `.github/` on every pull request. Run the same from
+the repository root, with the versions that job pins:
+
+```bash
+actionlint                                    # needs shellcheck on PATH: without it, scripts are skipped silently
+uvx zizmor@1.33.1 --offline --strict-collection --min-severity medium .
+```
+
+Fix a finding rather than silencing it. When one does not apply, ignore that line only
+(`# zizmor: ignore[<audit>]`) and say why in a comment above it. A GitHub runner label that actionlint does not
+know yet goes in `.github/actionlint.yaml`.
+
 ### Re-syncing the vendored `evtx`
 
 `third_party/evtx/` is the `evtx` crate's source with four patches applied: an allocation sized from a
@@ -82,6 +96,7 @@ cargo clippy --locked --all-targets -- -D warnings
 cargo nextest run
 cargo xtask check-rules && cargo xtask check-baseline
 cargo xtask rules-reference --check
+cargo xtask trace-picture --check
 cargo xtask check-locales && cargo xtask check-unicode && cargo xtask check-versions
 uvx --with chardet reuse lint
 pnpm -C apps/desktop typecheck && pnpm -C apps/desktop lint && pnpm -C apps/desktop test
@@ -89,6 +104,20 @@ pnpm -C apps/desktop typecheck && pnpm -C apps/desktop lint && pnpm -C apps/desk
 
 The PR title must be a Conventional Commit (`rules(posture): add …`). The template asks whether the change
 adds network access (it must not) and whether it weakens a detection (explain why).
+
+## Help test
+
+You do not need to write code. What has been tested so far is in [docs/test-results.md](docs/test-results.md).
+
+- **You tried the tool:** fill in the
+  [I tested it](https://github.com/aeterna/aeterna-rongroi/issues/new?template=test-report.yml) form. It is public, so
+  leave out personal data and do not attach a scan report. A maintainer checks it before it is added to the page.
+- **You can write a lab scenario:** follow [lab/scenarios/README.md](lab/scenarios/README.md) and try it only in a
+  virtual machine you can throw away. If the tool does not see the trace your scenario expects, do not open a pull
+  request: report it privately first (see [SECURITY.md](SECURITY.md)). A maintainer reads the whole script and replays
+  it in the lab before it is merged.
+
+Never get or run a cheat to test this tool.
 
 ## False positives
 

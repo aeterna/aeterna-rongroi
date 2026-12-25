@@ -20,7 +20,8 @@ use crate::check_baseline::parse_csv_line;
 /// Where the ledger lives, relative to the repository root.
 pub(crate) const MEASURED: &str = "rules/measured.csv";
 /// The header line, which must be the first line that is neither blank nor a comment.
-pub(crate) const HEADER: &str = "subject,machine,os_build,edition,arch,token,seen,evidence,date";
+pub(crate) const HEADER: &str =
+    "subject,machine,os_build,edition,arch,token,seen,evidence,date,commit";
 
 /// The edition of Windows a row was measured on.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -105,7 +106,7 @@ enum Kind {
 /// Reads `rules/measured.csv` under `root`.
 ///
 /// Returns the rows that pass every check, and a problem for every field that fails one. A row with a
-/// problem is not returned. A row that repeats an earlier row in all nine fields is a problem naming
+/// problem is not returned. A row that repeats an earlier row in all ten fields is a problem naming
 /// the earlier line.
 pub(crate) fn read(
     root: &Path,
@@ -176,12 +177,13 @@ fn check_row(
         seen,
         evidence,
         date,
+        commit,
     ] = fields
     else {
         return Err(vec![problem(
             line,
             format!(
-                "expected the 9 fields of `{HEADER}`, found {}",
+                "expected the 10 fields of `{HEADER}`, found {}",
                 fields.len()
             ),
         )]);
@@ -217,6 +219,9 @@ fn check_row(
     let seen = keep(line, parse_seen(seen, kind), &mut problems);
     let evidence = keep(line, parse_evidence(evidence), &mut problems);
     let date = keep(line, parse_date(date), &mut problems);
+    if let Err(message) = parse_commit(commit) {
+        problems.push(problem(line, message));
+    }
     if !problems.is_empty() {
         return Err(problems);
     }
@@ -359,6 +364,25 @@ fn parse_evidence(text: &str) -> Result<String, String> {
         Err("`evidence` must not be empty: give a CI run id, a path under `docs/`, or the name of a probe result".to_owned())
     } else {
         Ok(text.trim().to_owned())
+    }
+}
+
+/// Whether `text` is a commit hash: 7 to 40 lowercase hexadecimal digits.
+pub(crate) fn is_commit_hash(text: &str) -> bool {
+    (7..=40).contains(&text.len())
+        && text
+            .bytes()
+            .all(|byte| byte.is_ascii_digit() || matches!(byte, b'a'..=b'f'))
+}
+
+/// `unrecorded`, or a commit hash of 7 to 40 lowercase hexadecimal digits.
+fn parse_commit(text: &str) -> Result<(), String> {
+    if text == "unrecorded" || is_commit_hash(text) {
+        Ok(())
+    } else {
+        Err(format!(
+            "`commit` `{text}` must be `unrecorded` or 7 to 40 lowercase hexadecimal digits"
+        ))
     }
 }
 

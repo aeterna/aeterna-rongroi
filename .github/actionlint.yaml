@@ -1,0 +1,8 @@
+# SPDX-FileCopyrightText: 2026 aeterna-rongroi contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+# actionlint reads this file on its own. The labels below are real runner labels its built-in list does not
+# know yet; drop one when an actionlint release adds it.
+
+self-hosted-runner:
+  labels:
+    - windows-11-vs2026-arm   # GitHub-hosted; used by windows-watch.yml

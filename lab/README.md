@@ -38,8 +38,10 @@ When every line is `ok`, the ledger rows come from the same command with `--evid
 ```bash
 cargo xtask lab-check --expect lab/scenarios/<collector>/<name>/expect.yaml \
   --scan "$RONGROI_LAB/replay/<run>/results/scan.json" --control "$RONGROI_LAB_CONTROL" \
-  --evidence "lab/scenarios/<collector>/<name> (run <run>)" --date 2026-10-18
+  --evidence "lab/scenarios/<collector>/<name> (run <run>)" --date 2026-10-18 --commit <commit>
 ```
+
+`<commit>` is the commit `cli.exe` was built from (ADR 0074, "Amendment (2026-12-22)").
 
 Append them to `rules/measured.csv`, run `cargo xtask coverage`, and open a pull request.
 

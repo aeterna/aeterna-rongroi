@@ -136,3 +136,23 @@ affected. `docs/rules-authoring.md` gains these three lines when the xtask comma
 3. The ledger is back-filled from the existing ADRs in its own pull request, after the pull request that
    builds `cargo xtask coverage`, so code and data are reviewed apart. Until then the table is nearly
    empty, and says so.
+
+## Amendment (2026-12-22): the commit of the tested build
+
+A row said which Windows build was measured and not which build of this tool measured it. A reader who wanted to know
+had to find the run in an ADR. The owner asked for the ledger to say it.
+
+`rules/measured.csv` gets a tenth and last column, `commit`:
+
+- the commit the tested executable was built from, 7 to 40 lowercase hexadecimal digits; or
+- `unrecorded`, when the repository does not say. It is written out, so an old row is not mistaken for a mistake.
+
+The October lab rows get `2d0c11d`, which ADR 0076 records for that batch. The other rows that existed before this
+amendment get `unrecorded`: nobody goes back to work out a commit from a date.
+
+`cargo xtask lab-check --evidence` needs `--commit` and prints it in each row. The lab's `cli.exe` carries no commit of its
+own (an unofficial build reports none), so the maintainer gives it. The column is checked and is not shown on
+`docs/coverage.md`; it decides nothing there or in section 5.
+
+Because a row that repeats an earlier one in every field is an error, the same scenario replayed on a later build is a
+new row. The 0.19.0 replay (ADR 0076, "Replay of all scenarios on 0.19.0") adds fifteen.

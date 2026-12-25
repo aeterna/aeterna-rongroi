@@ -17,7 +17,7 @@ default-members = ["crates/*", "xtask"]
 exclude = ["fuzz", "third_party/evtx"]
 
 [workspace.package]
-version = "0.19.0"
+version = "0.20.0"
 edition = "2024"
 rust-version = "1.98"
 license = "GPL-3.0-or-later"
@@ -25,6 +25,8 @@ repository = "https://github.com/aeterna/aeterna-rongroi"
 publish = false
 
 [workspace.dependencies]
+# Terminal styling: turns on Windows' escape sequences, strips them where a console has none (ADR 0100).
+anstream = "1.0.0"
 rongroi-core = { path = "crates/rongroi-core" }
 rongroi-host = { path = "crates/rongroi-host" }
 rongroi-host-windows = { path = "crates/rongroi-host-windows" }

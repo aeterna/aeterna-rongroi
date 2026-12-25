@@ -5,6 +5,27 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.20.0] - 2026-12-25
+
+### Added
+- A page of test results in Thai and English (`docs/test-results.md`): the lab scenarios that pass, the problems that were found, fixed and released, the commit for each, and what the lab does not show. Community reports have a table of their own.
+- An "I tested it" issue form in both languages, and a "Help test" section in `CONTRIBUTING.md`.
+- `rules/measured.csv` names the commit of the tested build, and `cargo xtask lab-check --evidence` asks for it with `--commit` (ADR 0074 amendment of 2026-12-22).
+- "Time slabs", one picture on the site, in the window and in the README: each Windows source is a slab as long as the days it still reaches back, with what was found standing at its date (ADR 0045 amendment of 2026-12-25). The same facts are always written beside it.
+- In a terminal the CLI marks found, not found and not measured by shape and colour, shows how far back each source reaches, and counts the sources while it scans. A pipe, a file, `--json` and `NO_COLOR` get the plain text as before (ADR 0100).
+- The site and the README say to read a report beside the server's own reports.
+
+### Changed
+- The overview's four-step timeline is replaced by the time slabs. Install date, last start and the last FiveM session stay in the detailed report.
+- The site's sample card and scan scene are replaced by the time slabs.
+
+### Fixed
+- The overview said "This scan ran with standard user rights" for a scan that had administrator rights, when more than five checks were unmeasured for other reasons. It now counts only the checks that missing rights left unanswered.
+- In the overview, keyboard focus on a row follows the row's shape, and the list's heading and search field are laid out.
+
+### Security
+- Dependencies: `serde` 1.0.230 in place of a yanked release. The lockfile changes only.
+
 ## [0.19.0] - 2026-12-18
 
 ### Added

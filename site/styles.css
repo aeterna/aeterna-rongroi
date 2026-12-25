@@ -97,8 +97,8 @@ summary:focus-visible {
   border-radius: 6px;
 }
 
-/* Text for assistive technology only, kept in the layout as a 1px clipped box: the specimen's live region
-   announces row counts and copy results without adding a line the page does not already show. */
+/* Text for assistive technology only, kept in the layout as a 1px clipped box: a figure's live region
+   announces changes without adding a line the page does not already show. */
 .visually-hidden {
   position: absolute;
   width: 1px;
@@ -289,47 +289,18 @@ nav.lang a[aria-current="page"] {
   pointer-events: none;
 }
 
-.eyebrow {
-  display: inline-block;
-  font-family: var(--display);
-  font-weight: 600;
-  font-size: 0.85rem;
-  letter-spacing: 0.06em;
-  color: var(--blue);
-  background: #ffffffcc;
-  border: 1px solid #ffffff;
-  border-radius: 999px;
-  padding: 4px 14px;
-  margin: 0 0 18px;
-}
-
-/* The headline: rounded, with a white outline, and the key phrase in a gradient — as the reference site
-   sets its titles. */
+/* The headline: plain text on the sky. Each phrase stays on one line, so Thai never breaks mid-phrase. */
 .hero h1 {
   font-family: var(--display);
   font-size: clamp(2rem, 4.6vw, 3.1rem);
   line-height: 1.22;
-  margin: 0 0 18px;
+  margin: 0;
   font-weight: 700;
   color: var(--navy);
-  text-shadow:
-    0 2px 0 #ffffff,
-    0 -2px 0 #ffffff,
-    2px 0 0 #ffffff,
-    -2px 0 0 #ffffff,
-    0 10px 24px #2a5d9a40;
 }
 
-.hero h1 em {
-  font-style: normal;
-  white-space: nowrap;
-  background: linear-gradient(90deg, #0869b0, #6a4fe0 70%, #a33d8f);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  text-shadow: none;
-  filter: drop-shadow(0 2px 0 #ffffff) drop-shadow(0 -2px 0 #ffffff) drop-shadow(2px 0 0 #ffffff)
-    drop-shadow(-2px 0 0 #ffffff);
+.phrase {
+  display: inline-block;
 }
 
 .lead {
@@ -388,286 +359,6 @@ nav.lang a[aria-current="page"] {
 
 .btn.secondary:hover {
   background: #ffffff;
-}
-
-/* The report summary as the program draws it. Illustrative numbers, labelled as an example. */
-.specimen {
-  margin: 0;
-  background: var(--surface);
-  border: 2px solid #ffffff;
-  border-radius: 28px;
-  padding: 22px;
-  display: grid;
-  gap: 14px;
-  box-shadow: 0 30px 60px -28px #2a5d9a80;
-  transform: rotate(1.2deg);
-}
-
-/* The 3D layer only exists while the script tilts the sample: a card at rest stays on the flat plane. */
-.specimen.is-tilting {
-  transform: perspective(1400px) rotateX(var(--sp-rx, 0deg)) rotateY(var(--sp-ry, 0deg)) rotate(1.2deg);
-}
-
-.specimen-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 12px;
-}
-
-.specimen-head strong {
-  font-family: var(--display);
-  font-size: 1.08rem;
-}
-
-.specimen-head span {
-  font-family: var(--display);
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: var(--blue);
-  background: var(--blue-soft);
-  border-radius: 999px;
-  padding: 2px 10px;
-}
-
-.tally {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-}
-
-/* The tally cells: plain divs before the script, buttons now that one box can be pressed. Both keep the
-   same box, so the rule covers each. */
-.tally div,
-.tally-box {
-  background: var(--surface-solid);
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  padding: 10px 12px;
-}
-
-.tally b {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-family: var(--display);
-  font-size: 1.8rem;
-  line-height: 1.2;
-  font-variant-numeric: tabular-nums;
-}
-
-.tally span:not(.mark) {
-  display: block;
-  color: var(--muted);
-  font-size: 0.82rem;
-  line-height: 1.4;
-}
-
-.tally .t-found b {
-  color: var(--found);
-}
-
-.tally .t-not-found b {
-  color: var(--not-found);
-}
-
-.tally .t-unmeasured b {
-  color: var(--unmeasured);
-}
-
-/* A tally box is a filter button, so it drops the button's own centred, system-styled look and keeps the
-   box the divs had. It fills its grid column, as the divs did. */
-.tally-box {
-  width: 100%;
-  margin: 0;
-  appearance: none;
-  -webkit-appearance: none;
-  font: inherit;
-  text-align: left;
-  color: var(--text);
-  cursor: pointer;
-  transition: border-color 120ms ease, box-shadow 120ms ease;
-}
-
-.tally-box:hover {
-  border-color: var(--line-strong);
-}
-
-/* The pressed box reads as a double line and a lifted edge: a change of shape, never colour alone. */
-.tally-box[aria-pressed="true"] {
-  border-color: var(--line-strong);
-  box-shadow:
-    inset 0 0 0 1px var(--line-strong),
-    0 4px 10px -6px #2a5d9a99;
-}
-
-.specimen .note {
-  margin: 0;
-}
-
-.specimen-search {
-  position: relative;
-  display: flex;
-  align-items: center;
-}
-
-/* The field is a search field now, so it sheds WebKit's own bezel and keeps the border every other control
-   on the card has. */
-.specimen-search input {
-  width: 100%;
-  padding: 7px 12px 7px 32px;
-  font-family: inherit;
-  font-size: 0.85rem;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  background: var(--surface-solid);
-  color: var(--text);
-  box-sizing: border-box;
-  -webkit-appearance: textfield;
-}
-
-.specimen-search .search-icon {
-  position: absolute;
-  left: 10px;
-  color: var(--muted);
-  width: 14px;
-  height: 14px;
-  pointer-events: none;
-}
-
-/* The rows sit in one wrapper now, so the gap the figure's own grid used to give them lives here.
-   A row the script hides is removed from the layout, not just from sight: the grid would otherwise
-   ignore the hidden attribute, which a display rule outranks. */
-#specimen-rows {
-  display: grid;
-  gap: 14px;
-}
-
-.specimen-row[hidden],
-#specimen-empty[hidden] {
-  display: none;
-}
-
-.specimen-row {
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  gap: 6px 10px;
-  align-items: start;
-  border: 1px solid var(--found-line);
-  background: var(--found-ground);
-  box-shadow: inset 4px 0 0 var(--found-mark);
-  border-radius: 16px;
-  padding: 12px 14px;
-  font-size: 0.92rem;
-}
-
-.specimen-row .mark {
-  margin-top: 6px;
-}
-
-.specimen-title-wrap {
-  display: inline-flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-}
-
-.specimen-title {
-  font-weight: 600;
-  color: var(--navy);
-}
-
-.specimen-row[data-state="found"] .pill {
-  color: var(--found);
-  border-color: var(--found-line);
-  background: var(--surface-solid);
-}
-
-/* A row that is not a finding is a plain box, and a not measured row a dashed one, as the three results
-   further down the page are: the warm tint and the inset bar belong to a found row alone. */
-.specimen-row[data-state="not_found"] {
-  border-color: var(--line);
-  background: #ffffffb3;
-  box-shadow: none;
-}
-
-.specimen-row[data-state="unmeasured"] {
-  border: 1px dashed var(--unmeasured-line);
-  background: var(--unmeasured-ground);
-  box-shadow: none;
-}
-
-.specimen-desc {
-  grid-column: 2 / -1;
-  color: var(--muted);
-  font-size: 0.88rem;
-  line-height: 1.45;
-}
-
-.specimen-falsepositives {
-  grid-column: 2 / -1;
-  background: #eff6ff;
-  border: 1px solid #bfdbfe;
-  border-radius: 10px;
-  padding: 8px 12px;
-  display: grid;
-  gap: 4px;
-  margin-top: 2px;
-}
-
-.specimen-falsepositives-title {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  color: #1e40af;
-  font-weight: 600;
-  font-size: 0.82rem;
-  margin: 0;
-}
-
-.specimen-falsepositives ul {
-  margin: 0;
-  padding-left: 1.2em;
-  color: #1e3a8a;
-  font-size: 0.82rem;
-  line-height: 1.45;
-}
-
-/* The copy control is a button too: it keeps the small framed look the div had, and gains a pointer and a
-   left-aligned label, as the div's text had. */
-.specimen-tech-btn {
-  grid-column: 2 / -1;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  justify-self: start;
-  margin: 0;
-  appearance: none;
-  -webkit-appearance: none;
-  font-family: inherit;
-  font-size: 0.78rem;
-  font-weight: 500;
-  text-align: left;
-  padding: 3px 10px;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  background: var(--surface-solid);
-  color: var(--text);
-  cursor: pointer;
-  transition: border-color 120ms ease, background-color 120ms ease;
-}
-
-.specimen-tech-btn:hover {
-  border-color: var(--line-strong);
-}
-
-/* Keyboard focus on the three controls the script drives: a solid ring in the links' blue, since the boxes
-   and the field sit on a panel rather than on the sky. */
-.tally-box:focus-visible,
-.specimen-tech-btn:focus-visible,
-#specimen-q:focus-visible {
-  outline: 3px solid var(--blue);
-  outline-offset: 2px;
 }
 
 /* State marks, as in the window. */
@@ -751,7 +442,7 @@ section > p {
   max-width: 46em;
 }
 
-/* Three promises as glass cards, numbered. */
+/* Three promises as glass cards. */
 .ledger {
   list-style: none;
   margin: 0;
@@ -759,11 +450,9 @@ section > p {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 16px;
-  counter-reset: promise;
 }
 
 .ledger li {
-  counter-increment: promise;
   background: var(--surface);
   border: 2px solid #ffffff;
   border-radius: var(--radius);
@@ -792,20 +481,6 @@ section > p {
   .ledger li:hover::after {
     opacity: 1;
   }
-}
-
-.ledger li::before {
-  content: "0" counter(promise);
-  display: inline-grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 14px;
-  font-family: var(--display);
-  font-weight: 700;
-  color: #ffffff;
-  background: linear-gradient(135deg, var(--blue), var(--violet));
-  margin-bottom: 12px;
 }
 
 .ledger h3 {
@@ -1105,21 +780,10 @@ footer p {
     animation: rise 520ms ease-out both;
   }
 
-  .hero > .specimen {
-    animation: rise-tilted 520ms ease-out 120ms both;
-  }
-
   @keyframes rise {
     from {
       opacity: 0;
       transform: translateY(12px);
-    }
-  }
-
-  @keyframes rise-tilted {
-    from {
-      opacity: 0;
-      translate: 0 12px;
     }
   }
 }
@@ -1128,21 +792,12 @@ footer p {
    border, shadow and place at once instead. */
 @media (prefers-reduced-motion: reduce) {
   .btn,
-  .tally-box,
-  .specimen-tech-btn,
-  .scan-source,
-  .scan-play {
+  .slabs-controls button {
     transition: none;
   }
 }
 
 @media (max-width: 960px) {
-  .hero {
-    grid-template-columns: 1fr;
-    gap: 32px;
-    padding-top: 48px;
-  }
-
   .ledger {
     grid-template-columns: 1fr;
   }
@@ -1173,10 +828,6 @@ footer p {
     padding: 0 6px 0 16px;
   }
 
-  .tally b {
-    font-size: 1.35rem;
-  }
-
   th,
   td {
     padding: 10px 12px;
@@ -1184,6 +835,185 @@ footer p {
 
   ol.steps li {
     padding-left: 56px;
+  }
+}
+
+/* ==== Time slabs: one example scan as a floor of days ==== */
+/* The canvas lies on the page's sky, without a card behind it; the controls and the text list share a row
+   below it. Colours are the page's existing vars: found an orange square, not found a grey circle (never
+   green), not measured a dashed indigo circle. The tag stays visible so no one takes the example for a
+   scan of their own PC. With script off the list already shows the end state. */
+.slabs {
+  margin: 0 0 8px;
+  padding: 0;
+}
+
+.slabs-tag {
+  width: fit-content;
+  margin: 0 0 8px auto;
+  font: 600 0.78rem var(--display);
+  color: var(--blue);
+  background: var(--blue-soft);
+  border-radius: 999px;
+  padding: 2px 10px;
+}
+
+.slabs canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1160 / 600;
+}
+
+.slabs canvas[hidden] {
+  display: none;
+}
+
+.slabs-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: 16px 24px;
+  align-items: start;
+}
+
+.slabs-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.slabs-controls [hidden] {
+  display: none;
+}
+
+.slabs-controls button {
+  min-height: 44px;
+  appearance: none;
+  -webkit-appearance: none;
+  margin: 0;
+  padding: 8px 18px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--surface-solid);
+  color: var(--navy);
+  font: 600 0.9rem var(--display);
+  cursor: pointer;
+  transition: border-color 120ms ease, background-color 120ms ease;
+}
+
+.slabs-controls button:hover {
+  border-color: var(--blue);
+}
+
+/* A pressed toggle is filled with the navy and keeps its outline: a change of shape and colour, paired
+   with aria-pressed so it never relies on colour alone. */
+.slabs-controls button[aria-pressed="true"] {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #ffffff;
+}
+
+.slabs-controls button:focus-visible,
+.slabs-day input[type="range"]:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.slabs-day {
+  flex: 1 1 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  color: var(--navy);
+  font: 600 0.9rem var(--display);
+}
+
+.slabs-day output {
+  font-variant-numeric: tabular-nums;
+  color: var(--blue);
+}
+
+.slabs-day input[type="range"] {
+  flex: 1 1 100%;
+  min-width: 0;
+  min-height: 44px;
+  margin: 0;
+  accent-color: var(--blue);
+}
+
+.slabs-read {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.slabs-read li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 2px 10px;
+  align-items: start;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 10px 14px;
+  background: #ffffffb3;
+  font-size: 0.9rem;
+}
+
+.slabs-read .mark {
+  margin-top: 6px;
+}
+
+.slabs-read b {
+  color: var(--navy);
+  font-weight: 600;
+}
+
+.slabs-read li > span:not(.mark) {
+  grid-column: 2;
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.slabs-read li.found {
+  border-color: var(--found-line);
+  background: var(--found-ground);
+  box-shadow: inset 4px 0 0 var(--found-mark);
+}
+
+.slabs-read li.found b {
+  color: var(--found);
+}
+
+.slabs-read li.not_found b {
+  color: var(--not-found);
+}
+
+.slabs-read li.unmeasured {
+  border: 1px dashed var(--unmeasured-line);
+  background: var(--unmeasured-ground);
+}
+
+.slabs-read li.unmeasured b {
+  color: var(--unmeasured);
+}
+
+@media (max-width: 820px) {
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding-top: 48px;
+  }
+
+  .slabs canvas {
+    aspect-ratio: 5 / 4;
+  }
+
+  .slabs-panel {
+    grid-template-columns: 1fr;
   }
 }
 
@@ -1494,7 +1324,7 @@ footer p {
 }
 
 /* E12 micro-interactions (web) */
-/* A press, a soft keyboard-focus ring and one small tally pulse, mirroring apps/desktop/src/micro.css
+/* A press and a soft keyboard-focus ring, mirroring apps/desktop/src/micro.css
    without importing it. Decoration only: it never scores, hides, greys out or vouches for anything,
    never re-colours a found / not found / unmeasured mark, and changes no text or layout. Everything
    sits inside the no-preference query, so a reader who asks for reduced motion keeps the page's
@@ -1509,13 +1339,6 @@ footer p {
       background-color 120ms ease;
   }
 
-  .tally-box {
-    transition:
-      transform 120ms ease,
-      box-shadow 120ms ease,
-      border-color 120ms ease;
-  }
-
   .cmp .seg button {
     transition:
       transform 120ms ease,
@@ -1526,7 +1349,6 @@ footer p {
 
   /* The pill buttons press in and return on the same 120 ms ease. */
   .btn:active,
-  .tally-box:active:not(:disabled),
   .cmp .seg button:active:not(:disabled) {
     transform: scale(0.97);
   }
@@ -1552,322 +1374,179 @@ footer p {
       0 0 0 4px rgba(8, 105, 176, 0.3),
       var(--shadow);
   }
-
-  .tally-box[aria-pressed="true"]:focus-visible {
-    box-shadow:
-      0 0 0 4px rgba(8, 105, 176, 0.3),
-      inset 0 0 0 1px var(--line-strong),
-      0 4px 10px -6px #2a5d9a99;
-  }
-
-  /* The specimen's count boxes and their numerals pulse once on load, transform only. */
-  .tally-box,
-  .tally b {
-    animation: tally-pulse 220ms ease-out 1;
-  }
-
-  @keyframes tally-pulse {
-    0%,
-    100% {
-      transform: scale(1);
-    }
-    50% {
-      transform: scale(1.04);
-    }
-  }
 }
 
-/* ==== One scan, start to finish: the scan scene ==== */
-/* One example scan, drawn under the sources it was read from. Every beat of .scan-beats pairs one source
-   on the left with the result row that came from reading it on the right, joined by a wire that runs one
-   direction only, from the source to the row. The words live in the HTML; the hooks, .scan-in,
-   .scan-active, --scan-wire and data-scan-live below are set by scan.js (the 2026-11-03 site-scan-scene
-   handoff). With JavaScript off — and until scan.js runs — the finished picture stands: every row, source
-   and wire drawn, and the play button, slider and output stay hidden as written. While data-scan-live is
-   set, a row the scan has not reached keeps its place out of sight, all three wires draw together with
-   --scan-wire (0 to 1 over the read beat), and a tally whose state has not appeared keeps its place with
-   its number out of sight. Colours are the page's existing vars, so the bright-sky look and
-   the AA text colours hold; the marks keep the page's shapes and never turn green. */
-.scan {
-  margin: 0;
-  padding: 20px;
-  background: var(--surface);
-  border: 2px solid #ffffff;
+/* ==== The two reports side by side ==== */
+/* The server's events and the PC's traces share one line of hours: --x is an event's place on it, written in
+   the HTML from its time. Orange stays for a found trace on the PC; the server's own events are blue. On a
+   narrow screen the events stack in order of time and keep only their written times. motion.js adds
+   .is-waiting and then .is-in; without it the events simply stand there. */
+.pair .lead {
+  max-width: 62ch;
+}
+
+.pair-lanes {
+  margin-top: 8px;
+  padding: 22px 24px 14px;
+  border: 1px solid var(--line);
   border-radius: var(--radius);
+  background: var(--surface);
   box-shadow: var(--shadow);
 }
 
-/* The tag always shows, in every beat, so no one takes the picture for a scan of their own PC. */
-.scan-tag {
-  width: fit-content;
-  margin: 0 0 12px auto;
-  font: 600 0.78rem var(--display);
-  color: var(--blue);
-  background: var(--blue-soft);
-  border-radius: 999px;
-  padding: 2px 10px;
-}
-
-.scan-beats {
+.pair-lane {
   display: grid;
-  gap: 10px;
-  margin: 0 0 16px;
-}
-
-.scan-beat {
-  display: grid;
-  grid-template-columns: minmax(8.5em, 13em) 44px 1fr;
-  gap: 6px 14px;
+  grid-template-columns: 180px 1fr;
+  gap: 16px;
   align-items: center;
 }
 
-.scan-source {
-  padding: 10px 14px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: var(--surface-solid);
-  color: var(--muted);
-  font-size: 0.86rem;
-  line-height: 1.5;
-  transition: border-color 120ms ease, box-shadow 120ms ease, color 120ms ease;
+.pair-lane + .pair-lane {
+  border-top: 1px dashed var(--line-strong);
 }
 
-/* Being read reads as a double line, as the pressed tally does: a change of shape, never colour alone. */
-.scan-source.scan-active {
-  border-color: var(--line-strong);
-  box-shadow: inset 0 0 0 1px var(--line-strong);
-  color: var(--text);
-}
-
-/* While the scene plays the three wires draw together: stroke-dashoffset against a pathLength of 1, so
-   --scan-wire (which runs 0 to 1 over the whole read beat) alone sets how far each has reached. Standing
-   still, every wire is simply drawn. */
-.scan-wire {
-  width: 100%;
-  height: 12px;
-  justify-self: stretch;
-}
-
-.scan-wire-line {
-  stroke: var(--line-strong);
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-dasharray: 1;
-  stroke-dashoffset: 0;
-}
-
-[data-scan-scene][data-scan-live] .scan-wire-line {
-  stroke-dashoffset: calc(1 - var(--scan-wire, 0));
-}
-
-/* The three result rows, drawn like the specimen's rows and the three states further up the page: found
-   keeps the warm ground and its inset bar, not found a plain box, not measured a dashed one. */
-.scan-row {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 4px 10px;
-  align-items: start;
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  padding: 10px 14px;
-  background: #ffffffb3;
-  box-shadow: none;
-  font-size: 0.9rem;
-}
-
-.scan-row[data-scan-row="found"] {
-  border-color: var(--found-line);
-  background: var(--found-ground);
-  box-shadow: inset 4px 0 0 var(--found-mark);
-}
-
-.scan-row[data-scan-row="unmeasured"] {
-  border: 1px dashed var(--unmeasured-line);
-  background: var(--unmeasured-ground);
-}
-
-.scan-row .mark {
-  margin-top: 7px;
-}
-
-.scan-words {
-  display: grid;
-  gap: 1px;
-}
-
-.scan-title {
-  font-weight: 600;
-  color: var(--navy);
-}
-
-.scan-desc {
-  color: var(--muted);
-  font-size: 0.85rem;
-  line-height: 1.5;
-}
-
-/* While the scene plays, a row the scan has not reached yet is out of sight but still occupies its grid
-   place, so the picture does not jump between beats. */
-[data-scan-scene][data-scan-live] .scan-row:not(.scan-in) {
-  visibility: hidden;
-}
-
-/* The jump tallies re-use the specimen's tally boxes, marks and state colours; only the spacing belongs
-   to the scene. */
-.scan .tally {
-  margin: 0 0 16px;
-}
-
-/* In the HTML every jump starts disabled: with script off it is a count in a box, not a control. So a
-   disabled jump keeps the enabled box's exact look — the browser's greyed text and dimmed form controls
-   stay out of it, and the shared tally-box hover and pointer cursor do not reach a disabled button.
-   scan.js enables a jump when script runs it, and the states come back on their own. */
-.scan .tally-box:disabled {
-  color: var(--text);
-  opacity: 1;
-  cursor: default;
-}
-
-.scan .tally-box:disabled:hover {
-  border-color: var(--line);
-}
-
-/* While the scene plays, a tally whose state has not appeared keeps its place and stays usable, with its
-   number out of sight until its row does. */
-[data-scan-scene][data-scan-live] [data-scan-jump]:not(.scan-in) b {
-  color: transparent;
-}
-
-/* The scene's one strip of controls. Everything in it starts hidden and scan.js reveals each part only
-   where it works, so the strip itself disappears while they all are. The scale under the slider is part
-   of the slider and never carries `hidden` of its own, so it does not count in the strip check: only the
-   strip's direct controls do. (:has fallback: without it the strip is merely a thin empty gap, and the
-   page still reads the same.) */
-.scan-controls {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-}
-
-.scan-controls:not(:has(> :not([hidden]):not(.scan-window-scale))) {
-  display: none;
-}
-
-.scan-play {
-  appearance: none;
-  -webkit-appearance: none;
+.pair-lane h3 {
   margin: 0;
-  padding: 5px 14px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: var(--surface-solid);
-  color: var(--navy);
-  font: 600 0.85rem var(--display);
-  cursor: pointer;
-  transition: border-color 120ms ease;
+  font-size: 1rem;
 }
 
-.scan-play:hover {
-  border-color: var(--line-strong);
-}
-
-.scan-play:focus-visible,
-.scan-controls input[type="range"]:focus-visible {
-  outline: 3px solid var(--blue);
-  outline-offset: 2px;
-}
-
-/* The window slider: days ago from 30 down, on a full-width line of its own so the scale's split under it
-   lines up. The track carries no progress fill — the browser's own one would paint the older side blue and
-   read against the labels. Left of data-reach it is the pale line colour, past it the page's blue, split at
-   16 of 29 where the scale's columns split. The thumb takes the page's blue; scan.js writes aria-valuetext,
-   so no extra labelling is needed beyond the aria-label the HTML carries. */
-.scan-controls input[type="range"] {
-  flex: 1 1 100%;
-  min-width: 0;
-  -webkit-appearance: none;
-  appearance: none;
-  background: none;
-}
-
-.scan-controls input[type="range"]::-webkit-slider-runnable-track {
-  height: 6px;
-  border-radius: 999px;
-  background: linear-gradient(90deg, var(--line) 0, var(--line) calc(100% * 16 / 29), var(--blue) calc(100% * 16 / 29));
-}
-
-.scan-controls input[type="range"]::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  width: 18px;
-  height: 18px;
-  margin-top: -6px;
-  border: 2px solid var(--surface-solid);
-  border-radius: 50%;
-  background: var(--blue);
-}
-
-.scan-controls input[type="range"]::-moz-range-track {
-  height: 6px;
-  border-radius: 999px;
-  background: linear-gradient(90deg, var(--line) 0, var(--line) calc(100% * 16 / 29), var(--blue) calc(100% * 16 / 29));
-}
-
-.scan-controls input[type="range"]::-moz-range-thumb {
-  width: 18px;
-  height: 18px;
-  border: 2px solid var(--surface-solid);
-  border-radius: 50%;
-  background: var(--blue);
-}
-
-/* The scale under the slider: out of reach on the older side, still held on the newer one, split where
-   data-reach falls on the track. It is aria-hidden because the output already says it, and it stays out
-   of sight for as long as the slider is hidden. */
-.scan-window-scale {
-  flex-basis: 100%;
-  display: none;
-  grid-template-columns: 16fr 13fr;
-  justify-items: center;
-  color: var(--muted);
-  font-size: 0.85rem;
-}
-
-.scan-controls input[type="range"]:not([hidden]) ~ .scan-window-scale {
-  display: grid;
-}
-
-.scan-window-out {
-  flex-basis: 100%;
-  margin: 0;
-  color: var(--muted);
-  font-size: 0.85rem;
-}
-
-/* While the scene plays, a hidden output keeps its place out of sight, so the figure's height does not
-   change and the page below it does not move. With script off data-scan-live is never set, so the
-   controls strip stays display none. */
-[data-scan-scene][data-scan-live] .scan-window-out[hidden] {
+.pair-lane small {
   display: block;
-  visibility: hidden;
+  color: var(--muted);
+  font: 400 0.82rem/1.45 "Anuphan", system-ui, sans-serif;
 }
 
-/* While the scene plays, the closing line stays out of sight — the scan has not said it is over yet —
-   but keeps its place, so the picture does not jump when scan.js removes data-scan-live at the end
-   frame. Script off and reduced motion never set data-scan-live, so the line stands as written there,
-   as the unreached rows above do. */
-[data-scan-scene][data-scan-live] .scan-end {
-  visibility: hidden;
+.pair-lane ol {
+  position: relative;
+  height: 76px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-/* Narrow screens: the beats stack, the decorative wire steps aside and the direction shows through the
-   order of source and row and the source being read. */
-@media (max-width: 560px) {
-  .scan-beat {
+.pair-lane li {
+  position: absolute;
+  left: var(--x);
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 6px 12px;
+  border: 1px solid var(--line-strong);
+  border-left: 4px solid var(--blue);
+  border-radius: 10px;
+  background: var(--surface-solid);
+  font-size: 0.88rem;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.pair-lane-pc li {
+  border-color: var(--found-line);
+  border-left-color: var(--found-mark);
+  background: var(--found-ground);
+}
+
+.pair-lane time {
+  color: var(--navy);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.pair-hours {
+  display: flex;
+  justify-content: space-between;
+  margin: 0 0 0 196px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.pair-free {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 32px;
+  margin-top: 16px;
+  padding: 20px 24px;
+  border-radius: var(--radius);
+  background: var(--blue-soft);
+}
+
+.pair-free h3 {
+  margin: 0 0 4px;
+}
+
+.pair-free p {
+  max-width: 68ch;
+  margin: 0;
+}
+
+.pair-free .btn {
+  flex: none;
+}
+
+.decides {
+  margin: 40px 0;
+  color: var(--navy);
+  font: 600 1.15rem/1.6 var(--display);
+  text-align: center;
+}
+
+@media (max-width: 820px) {
+  .pair-lane {
     grid-template-columns: 1fr;
+    gap: 8px;
+    padding: 14px 0;
   }
 
-  .scan-wire {
+  .pair-lane ol {
+    display: grid;
+    gap: 8px;
+    height: auto;
+  }
+
+  .pair-lane li {
+    position: static;
+    transform: none;
+    white-space: normal;
+  }
+
+  .pair-hours {
     display: none;
+  }
+
+  .pair-free {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pair-lanes.is-waiting li {
+    opacity: 0;
+  }
+
+  .pair-lanes.is-in li {
+    animation: pair-in 420ms ease-out both;
+  }
+
+  .pair-lanes.is-in li:nth-child(2) {
+    animation-delay: 160ms;
+  }
+
+  .pair-lanes.is-in .pair-lane-pc li {
+    animation-delay: 320ms;
+  }
+
+  .pair-lanes.is-in .pair-lane-pc li:nth-child(2) {
+    animation-delay: 480ms;
+  }
+
+  @keyframes pair-in {
+    from {
+      opacity: 0;
+      translate: 0 8px;
+    }
   }
 }

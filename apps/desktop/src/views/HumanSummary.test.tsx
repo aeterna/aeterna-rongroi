@@ -7,13 +7,20 @@
 
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import i18n, { initI18n } from "../i18n";
 import enReport from "../locales/en/report.json";
 import thReport from "../locales/th/report.json";
 import type { Evidence, ReportView } from "../types";
 import { HumanSummary } from "./HumanSummary";
+
+// The picture itself is tested on its own; here only what the overview hands it matters.
+vi.mock("./TimeSlabs", () => ({
+  TimeSlabs: ({ focusRule }: { focusRule?: string | null }) => (
+    <div data-testid="time-slabs" data-focus={focusRule ?? ""} />
+  ),
+}));
 
 // Vitest runs with apps/desktop as the working directory.
 const SNAPSHOTS = resolve(process.cwd(), "../../crates/rongroi-collectors/tests/snapshots");
@@ -113,7 +120,7 @@ describe("HumanSummary hero, with no tamper evidence and few unmeasured checks",
   it("shows the evidence-only sentence in English and no verdict wording", () => {
     const view = viewWith([POSTURE_FOUND, UNMEASURED_ONE]);
     const { container } = render(
-      <HumanSummary view={view} header={view.header} texts={{}} onSwitchToTechnical={vi.fn()} />,
+      <HumanSummary view={view} texts={{}} onSwitchToTechnical={vi.fn()} />,
     );
     expect(screen.getByText(EN_EVIDENCE_ONLY)).toBeTruthy();
     for (const word of FORBIDDEN_EN) {
@@ -125,7 +132,7 @@ describe("HumanSummary hero, with no tamper evidence and few unmeasured checks",
     await i18n.changeLanguage("th");
     const view = viewWith([POSTURE_FOUND, UNMEASURED_ONE]);
     const { container } = render(
-      <HumanSummary view={view} header={view.header} texts={{}} onSwitchToTechnical={vi.fn()} />,
+      <HumanSummary view={view} texts={{}} onSwitchToTechnical={vi.fn()} />,
     );
     expect(screen.getByText(TH_EVIDENCE_ONLY)).toBeTruthy();
     for (const word of FORBIDDEN_TH) {
@@ -135,9 +142,7 @@ describe("HumanSummary hero, with no tamper evidence and few unmeasured checks",
 
   it("shows no badge on the findings card", () => {
     const view = viewWith([POSTURE_FOUND, UNMEASURED_ONE]);
-    render(
-      <HumanSummary view={view} header={view.header} texts={{}} onSwitchToTechnical={vi.fn()} />,
-    );
+    render(<HumanSummary view={view} texts={{}} onSwitchToTechnical={vi.fn()} />);
     expect(glanceCard("Findings Overview").querySelector(".glance-badge")).toBeNull();
   });
 });
@@ -145,18 +150,14 @@ describe("HumanSummary hero, with no tamper evidence and few unmeasured checks",
 describe("HumanSummary hero, with one found item of strength tamper", () => {
   it("shows the tamper sentence with its count of 1", () => {
     const view = viewWith([TAMPER_FOUND]);
-    render(
-      <HumanSummary view={view} header={view.header} texts={{}} onSwitchToTechnical={vi.fn()} />,
-    );
+    render(<HumanSummary view={view} texts={{}} onSwitchToTechnical={vi.fn()} />);
     const hero = document.querySelector(".hero-note .hero-desc");
     expect(hero?.textContent).toBe(EN_TAMPER_HERO);
   });
 
   it("shows the tamper badge on the findings card", () => {
     const view = viewWith([TAMPER_FOUND]);
-    render(
-      <HumanSummary view={view} header={view.header} texts={{}} onSwitchToTechnical={vi.fn()} />,
-    );
+    render(<HumanSummary view={view} texts={{}} onSwitchToTechnical={vi.fn()} />);
     expect(glanceCard("Findings Overview").querySelector(".glance-badge")?.textContent).toBe(
       "Tamper evidence found",
     );
@@ -165,10 +166,65 @@ describe("HumanSummary hero, with one found item of strength tamper", () => {
   it("names no cleared log and no USN reset", () => {
     const view = viewWith([TAMPER_FOUND]);
     const { container } = render(
-      <HumanSummary view={view} header={view.header} texts={{}} onSwitchToTechnical={vi.fn()} />,
+      <HumanSummary view={view} texts={{}} onSwitchToTechnical={vi.fn()} />,
     );
     expect(container.textContent ?? "").not.toMatch(/Event Log cleared/);
     expect(container.textContent ?? "").not.toMatch(/USN Reset/);
+  });
+});
+
+describe("the overview's words about administrator rights", () => {
+  const many = Array.from({ length: 9 }, (_, i) => ({
+    ...UNMEASURED_ONE,
+    rule_id: `${i}`,
+  }));
+  const words = /standard user rights|Administrator rights/;
+
+  it("does not say an administrator's scan ran without those rights", () => {
+    const view = viewWith(many);
+    view.scope = { not_admin: 0, not_attempted: 0 };
+    const { container } = render(
+      <HumanSummary view={view} texts={{}} onSwitchToTechnical={vi.fn()} />,
+    );
+    expect(container.textContent).not.toMatch(words);
+    expect(screen.getByText(EN_EVIDENCE_ONLY)).toBeTruthy();
+  });
+
+  it("counts only the checks that missing rights left unanswered", () => {
+    const view = viewWith(many);
+    view.scope = { not_admin: 7, not_attempted: 0 };
+    const { container } = render(
+      <HumanSummary view={view} texts={{}} onSwitchToTechnical={vi.fn()} />,
+    );
+    expect(container.textContent).toContain("7 deep checks could not be measured");
+  });
+});
+
+describe("the time slabs in the overview", () => {
+  it("moves to a row's rule when the row opens, and back when it closes", () => {
+    const view = viewWith([POSTURE_FOUND]);
+    const { container } = render(
+      <HumanSummary view={view} texts={{}} onSwitchToTechnical={vi.fn()} />,
+    );
+    const focus = () => screen.getByTestId("time-slabs").dataset.focus;
+    const row = container.querySelector<HTMLButtonElement>(".finding-head");
+    expect(focus()).toBe("");
+    if (row) fireEvent.click(row);
+    expect(focus()).toBe(POSTURE_RULE_ID);
+    if (row) fireEvent.click(row);
+    expect(focus()).toBe("");
+  });
+
+  it("says to compare the times with the server's reports, in both languages", async () => {
+    const { rerender } = render(
+      <HumanSummary view={BASE} texts={{}} onSwitchToTechnical={vi.fn()} />,
+    );
+    expect(
+      screen.getByText("Compare the times with the server's own reports before deciding."),
+    ).toBeTruthy();
+    await i18n.changeLanguage("th");
+    rerender(<HumanSummary view={BASE} texts={{}} onSwitchToTechnical={vi.fn()} />);
+    expect(screen.getByText("เทียบเวลากับรายงานจากเซิร์ฟเวอร์ก่อนตัดสิน")).toBeTruthy();
   });
 });
 
@@ -182,9 +238,8 @@ describe("locales after ADR 0084 decision 1", () => {
     "glance.obs_benign_badge",
     "glance.obs_benign_desc",
     "glance.fivem_session_text",
-    "horizon_timeline.badge_continuous",
-    "horizon_timeline.badge_short",
-    "horizon_timeline.step_history_start_sub",
+    // The time slabs replace the old four-step timeline (ADR 0045, amendment of 2026-12-25).
+    "horizon_timeline",
   ];
 
   function hasKey(tree: unknown, path: string): boolean {
