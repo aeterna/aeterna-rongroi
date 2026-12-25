@@ -173,6 +173,33 @@ describe("HumanSummary hero, with one found item of strength tamper", () => {
   });
 });
 
+describe("the overview's words about administrator rights", () => {
+  const many = Array.from({ length: 9 }, (_, i) => ({
+    ...UNMEASURED_ONE,
+    rule_id: `${i}`,
+  }));
+  const words = /standard user rights|Administrator rights/;
+
+  it("does not say an administrator's scan ran without those rights", () => {
+    const view = viewWith(many);
+    view.scope = { not_admin: 0, not_attempted: 0 };
+    const { container } = render(
+      <HumanSummary view={view} texts={{}} onSwitchToTechnical={vi.fn()} />,
+    );
+    expect(container.textContent).not.toMatch(words);
+    expect(screen.getByText(EN_EVIDENCE_ONLY)).toBeTruthy();
+  });
+
+  it("counts only the checks that missing rights left unanswered", () => {
+    const view = viewWith(many);
+    view.scope = { not_admin: 7, not_attempted: 0 };
+    const { container } = render(
+      <HumanSummary view={view} texts={{}} onSwitchToTechnical={vi.fn()} />,
+    );
+    expect(container.textContent).toContain("7 deep checks could not be measured");
+  });
+});
+
 describe("the time slabs in the overview", () => {
   it("moves to a row's rule when the row opens, and back when it closes", () => {
     const view = viewWith([POSTURE_FOUND]);

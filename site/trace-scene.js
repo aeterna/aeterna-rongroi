@@ -444,6 +444,7 @@ class Scene {
         g.stroke();
       }
     }
+    const placed = [];
     // Labels last, whole; below 600 px only the first lane's trace labels are drawn.
     for (const o of it) {
       if (o.k < 0.5 || (small && o.lane > 0)) { continue; }
@@ -453,7 +454,12 @@ class Scene {
       const w = g.measureText(text).width + 16;
       const h = 24;
       const bx = Math.min(W - w - 2, Math.max(2, p[0] - w / 2));
-      const by = p[1] - h - (o.ghost ? 2 : 4);
+      let by = p[1] - h - (o.ghost ? 2 : 4);
+      // Marks a day or two apart would print their labels over each other: a later one moves up.
+      while (placed.some((q) => Math.abs(q[0] - bx) < Math.max(q[2], w) && Math.abs(q[1] - by) < h)) {
+        by -= h + 2;
+      }
+      placed.push([bx, by, w]);
       g.globalAlpha = (o.k - 0.5) * 2;
       g.fillStyle = rgb(SKY.chip); g.strokeStyle = rgba(SKY.mark, 0.9);
       g.lineWidth = 1; g.textAlign = "center"; g.textBaseline = "middle";

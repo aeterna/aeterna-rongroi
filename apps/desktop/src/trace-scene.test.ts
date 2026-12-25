@@ -246,6 +246,23 @@ describe("createScene", () => {
       }
     }
   });
+  it("stacks the labels of marks that stand close together", () => {
+    const { canvas, calls } = makeCanvas(946, 368);
+    const traces = [2, 2.4, 3].map((day) => ({ id: `t${day}`, day, label: `2026-12-${day}` }));
+    const data = { ...DATA, lanes: [{ id: "b", label: "BAM", days: 7, traces }] };
+    createScene(canvas, data, { reduced: () => true }).destroy();
+    const last = calls.map((call) => call.name).lastIndexOf("clearRect");
+    const boxes = calls.slice(last).filter((call) => call.name === "roundRect");
+    expect(boxes).toHaveLength(3);
+    for (const [i, a] of boxes.entries()) {
+      for (const b of boxes.slice(i + 1)) {
+        const [ax, ay, aw, ah] = a.args.map(Number);
+        const [bx, by] = b.args.map(Number);
+        const apart = Math.abs((ax ?? 0) - (bx ?? 0)) >= (aw ?? 0);
+        expect(apart || Math.abs((ay ?? 0) - (by ?? 0)) >= (ah ?? 0)).toBe(true);
+      }
+    }
+  });
   it("draws the not-found ring for an empty lane unless the caller says it is not one", () => {
     const rings = (ring?: boolean) => {
       const { canvas, calls } = makeCanvas(900, 400);

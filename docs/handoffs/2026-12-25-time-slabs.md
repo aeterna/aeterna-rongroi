@@ -70,7 +70,8 @@ model reviewed the whole branch. **Tried on real Windows**
 and then standing still; the CLI in Windows Terminal and in the older console host; a pipe and `--json`, which
 hold no escape code. Two faults found there are fixed: "Not measured" printed over itself when several sources
 could not be read, and the bars shifted by one cell. The older console host spaces Thai marks apart, as it does
-in the plain text. **Not tried:** the window as administrator, and Windows 10.
+in the plain text. The window as administrator and SS mode were tried the same day.
+**Not tried:** Windows 10.
 
 ## Way back
 

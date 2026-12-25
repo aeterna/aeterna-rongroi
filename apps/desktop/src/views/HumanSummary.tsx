@@ -43,7 +43,9 @@ export function HumanSummary({ view, texts, onSwitchToTechnical, mode }: Props) 
 
   const tamperCount = foundItems.filter((e) => e.strength === "tamper").length;
   const hasTamper = tamperCount > 0;
-  const unmeasuredCount = view.listed.unmeasured;
+  // Only what missing administrator rights left unanswered: a scan that had them says nothing here, however
+  // many checks it could not measure for other reasons.
+  const notAdminCount = view.scope.not_admin;
 
   // Hero note banner text: counts, not a verdict (ADR 0084 decision 1).
   let heroDesc = t("common:footer.evidence_only");
@@ -51,8 +53,8 @@ export function HumanSummary({ view, texts, onSwitchToTechnical, mode }: Props) 
   if (hasTamper) {
     heroDesc = t("hero_note.reassurance_tamper", { count: tamperCount });
     heroAlertClass = "warning";
-  } else if (unmeasuredCount > 5) {
-    heroDesc = t("hero_note.reassurance_unmeasured", { count: unmeasuredCount });
+  } else if (notAdminCount > 5) {
+    heroDesc = t("hero_note.reassurance_unmeasured", { count: notAdminCount });
     heroAlertClass = "alert";
   }
 
@@ -279,7 +281,7 @@ export function HumanSummary({ view, texts, onSwitchToTechnical, mode }: Props) 
           <div className="glance-text">
             {hasTamper
               ? t("glance.obs_tamper_desc")
-              : unmeasuredCount > 5
+              : notAdminCount > 5
                 ? t("glance.obs_unmeasured_desc")
                 : t("glance.obs_found_desc")}
           </div>
