@@ -33,11 +33,38 @@ pub struct ScanContext {
     pub tier: ScanTier,
 }
 
+/// One collector starting or finishing its run, for the CLI to show progress on standard error
+/// (ADR 0100 decision 4).
+///
+/// A step carries only the collector's id and its position among the collectors this scan calls —
+/// nothing that was read — so the callback can read nothing and change nothing.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum ScanStep<'a> {
+    /// The collector at `index` is about to run.
+    Started {
+        /// The collector's position among the ones this scan calls, 0-based.
+        index: usize,
+        /// How many collectors this scan calls at this tier.
+        total: usize,
+        /// The collector's id.
+        collector: &'a str,
+    },
+    /// The collector at `index` has just finished.
+    Finished {
+        /// The collector's position among the ones this scan calls, 0-based.
+        index: usize,
+        /// How many collectors this scan calls at this tier.
+        total: usize,
+        /// The collector's id.
+        collector: &'a str,
+    },
+}
+
 /// Runs every collector against `host` and evaluates `bundle`.
 pub fn run(host: &dyn Host, bundle: &Bundle, context: ScanContext) -> Report {
     let collectors = crate::all();
     let ids: Vec<&str> = collectors.iter().map(|collector| collector.id()).collect();
-    scan(host, bundle, context, &collectors, &ids)
+    scan(host, bundle, context, &collectors, &ids, &mut |_| {})
 }
 
 /// Runs the collectors named in `ids` against `host` and evaluates `bundle`.
@@ -60,7 +87,25 @@ pub fn run_selected(
     ids: &[&str],
 ) -> Report {
     let collectors = crate::all();
-    scan(host, bundle, context, &collectors, ids)
+    scan(host, bundle, context, &collectors, ids, &mut |_| {})
+}
+
+/// Runs every collector against `host` and evaluates `bundle`, reporting each collector that is
+/// actually called through `on_step` just before it runs and just after it finishes (ADR 0100
+/// decision 4).
+///
+/// The report is exactly [`run`]'s for the same inputs: `on_step` receives ids and counts only,
+/// nothing that was read, so it cannot change the scan or the report. A collector above
+/// `context.tier` is not called and produces no step.
+pub fn run_with_progress(
+    host: &dyn Host,
+    bundle: &Bundle,
+    context: ScanContext,
+    on_step: &mut dyn FnMut(ScanStep<'_>),
+) -> Report {
+    let collectors = crate::all();
+    let ids: Vec<&str> = collectors.iter().map(|collector| collector.id()).collect();
+    scan(host, bundle, context, &collectors, &ids, on_step)
 }
 
 /// The scan [`run`] and [`run_selected`] share. Every collector is visited, so a rule of one left
@@ -71,6 +116,7 @@ fn scan(
     context: ScanContext,
     collectors: &[Box<dyn crate::Collector>],
     ids: &[&str],
+    on_step: &mut dyn FnMut(ScanStep<'_>),
 ) -> Report {
     let every_collector = collectors
         .iter()
@@ -88,6 +134,14 @@ fn scan(
     // record that omitted it could show a user name (ADR 0049).
     let profiles_directory = profiles_directory(host);
     let tier = context.tier;
+    // How many collectors this scan actually calls: at or below the tier and named in `ids`. A
+    // collector above the tier or not named produces no step, so the progress total counts only
+    // these (ADR 0100 decision 4).
+    let total = collectors
+        .iter()
+        .filter(|collector| collector.tier() <= tier && ids.contains(&collector.id()))
+        .count();
+    let mut next_index = 0usize;
     let runs: Vec<CollectorRun> = collectors
         .iter()
         .map(|collector| {
@@ -98,7 +152,20 @@ fn scan(
                     reason: UnmeasuredReason::NotConsented,
                 }
             } else {
-                collector.collect(host)
+                let index = next_index;
+                next_index += 1;
+                on_step(ScanStep::Started {
+                    index,
+                    total,
+                    collector: collector.id(),
+                });
+                let run = collector.collect(host);
+                on_step(ScanStep::Finished {
+                    index,
+                    total,
+                    collector: collector.id(),
+                });
+                run
             }
         })
         .collect();
@@ -1292,6 +1359,108 @@ mod tests {
         assert!(
             view.scope.not_consented > 0,
             "no not_consented rule to read"
+        );
+    }
+
+    /// `run_with_progress` scans exactly as [`run`]: the report is the same for the same inputs, and
+    /// the callback adds nothing to it (ADR 0100 decision 4).
+    #[test]
+    fn run_with_progress_agrees_with_run() {
+        let bundle = Bundle::embedded().unwrap();
+        let fixture = host("platform: windows\n");
+        let mut steps = 0usize;
+        let progress = run_with_progress(
+            &fixture,
+            &bundle,
+            context(ScanTier::Standard),
+            &mut |_| steps += 1,
+        );
+        let plain = run(&fixture, &bundle, context(ScanTier::Standard));
+        assert_eq!(progress, plain);
+        assert!(steps > 0, "a standard scan reports steps");
+    }
+
+    /// The steps are one `Started` then one `Finished` per called collector, in run order: a pair
+    /// shares its collector and index, the index rises 0..`total`, and `total` is the same on every
+    /// step (ADR 0100 decision 4).
+    #[test]
+    fn progress_steps_are_started_finished_pairs_with_rising_index_and_one_total() {
+        let bundle = Bundle::embedded().unwrap();
+        let fixture = host("platform: windows\n");
+        let mut steps: Vec<(bool, usize, usize, String)> = Vec::new();
+        let _report = run_with_progress(
+            &fixture,
+            &bundle,
+            context(ScanTier::Standard),
+            &mut |step| {
+                steps.push(match step {
+                    ScanStep::Started {
+                        index,
+                        total,
+                        collector,
+                    } => (true, index, total, collector.to_owned()),
+                    ScanStep::Finished {
+                        index,
+                        total,
+                        collector,
+                    } => (false, index, total, collector.to_owned()),
+                });
+            },
+        );
+        assert!(
+            !steps.is_empty(),
+            "a standard scan calls collectors, so it must report steps"
+        );
+        let total = steps[0].2;
+        assert!(total > 0, "a standard scan calls collectors");
+        assert_eq!(steps.len(), total * 2, "one Started and one Finished each");
+        let mut expected = 0;
+        for pair in steps.chunks_exact(2) {
+            let (started, index, step_total, collector) = &pair[0];
+            let (finished, other_index, other_total, other_collector) = &pair[1];
+            assert!(*started, "a pair opens with Started: {collector}");
+            assert!(!*finished, "a pair closes with Finished: {collector}");
+            assert_eq!(index, other_index, "{collector} changes index");
+            assert_eq!(*index, expected, "{collector} is not the next index");
+            assert_eq!(*step_total, total, "{collector} changes total");
+            assert_eq!(*other_total, total, "{collector} changes total");
+            assert_eq!(collector, other_collector, "Started and Finished differ");
+            expected += 1;
+        }
+        assert_eq!(expected, total, "indices do not reach total");
+    }
+
+    /// A standard scan reports no `full` collector: it is above the tier, not called, and produces
+    /// no step, exactly as its run is `not_consented` (ADR 0052, ADR 0100 decision 4).
+    #[test]
+    fn progress_steps_never_name_a_full_collector_at_standard() {
+        let bundle = Bundle::embedded().unwrap();
+        let fixture = host("platform: windows\n");
+        let full: Vec<&str> = crate::all()
+            .iter()
+            .filter(|collector| collector.tier() == ScanTier::Full)
+            .map(|collector| collector.id())
+            .collect();
+        assert!(full.contains(&"fivem_servers"), "{full:?}");
+        let mut named: Vec<String> = Vec::new();
+        let _report = run_with_progress(
+            &fixture,
+            &bundle,
+            context(ScanTier::Standard),
+            &mut |step| {
+                let collector = match step {
+                    ScanStep::Started { collector, .. } | ScanStep::Finished { collector, .. } => {
+                        collector
+                    }
+                };
+                named.push(collector.to_owned());
+            },
+        );
+        assert!(
+            named
+                .iter()
+                .all(|collector| !full.contains(&collector.as_str())),
+            "a standard scan reported a full collector: {named:?}"
         );
     }
 }
