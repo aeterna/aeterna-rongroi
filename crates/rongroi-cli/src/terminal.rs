@@ -189,7 +189,7 @@ fn source_name(row: &TraceAge) -> String {
     }
     let width = chars.len();
     let mut out: String = chars.into_iter().collect();
-    out.push_str(&" ".repeat(NAME_CELLS - width));
+    out.push_str(&" ".repeat(NAME_CELLS - width + 1));
     out
 }
 

@@ -6,6 +6,8 @@
 <desc id="tp-desc">ภาพเคลื่อนไหวจากข้อมูลตัวอย่าง แหล่งข้อมูลของ Windows ห้าแหล่งวางเรียงกันเป็นแผ่น แต่ละแผ่นยาวเท่าจำนวนวันที่ยังย้อนดูได้ แผ่นสแกนเลื่อนจากวันนี้ไปถึง 30 วันก่อนแล้วทำเครื่องหมายสิ่งที่เจอ จากนั้นไฟล์โปรแกรมหายไป แต่ร่องรอยใน USN Journal, Prefetch และ UserAssist ยังอยู่</desc>
 <style>
 .mark{opacity:1}.mark.file{opacity:0}.pane{opacity:0}.end{opacity:1}
+.none{animation:none-found 14s infinite}
+@keyframes none-found{0%,27.6%{opacity:0}30.6%,94%{opacity:1}98%,100%{opacity:0}}
 .q0{animation:q0 14s infinite}
 @keyframes q0{0%,31.8%{opacity:0;transform:translateY(-14px)}34.8%,94%{opacity:1;transform:none}98%,100%{opacity:0;transform:none}}
 .q1{animation:q1 14s infinite}
@@ -53,12 +55,9 @@
 @media (prefers-reduced-motion: reduce){.mark,.pane,.end{animation:none}.mark{opacity:1}.mark.file{opacity:0}.pane{opacity:0}.end{opacity:1}}
 </style>
 <rect width="880" height="430" fill="#d9eeff"/>
-<path d="M260.1 358.9L757.3 200.8" stroke="rgba(29,42,68,.25)"/>
-<text x="765.3" y="204.8" font-size="13">วันนี้</text>
-<path d="M132.1 200.8L536.6 122.0" stroke="rgba(29,42,68,.25)"/>
-<text x="544.6" y="126.0" font-size="13">14 วัน</text>
-<path d="M61.7 113.9L389.8 69.6" stroke="rgba(29,42,68,.25)"/>
-<text x="397.8" y="73.6" font-size="13">30 วันก่อน</text>
+<path d="M260.1 358.9L747.6 203.9" stroke="rgba(29,42,68,.25)"/>
+<path d="M132.1 200.8L527.8 123.8" stroke="rgba(29,42,68,.25)"/>
+<path d="M61.7 113.9L382.1 70.6" stroke="rgba(29,42,68,.25)"/>
 <polygon points="685.9,223.5 687.9,214.4 472.7,127.4 472.4,134.5" fill="rgba(150,190,225,.8)"/>
 <polygon points="685.9,223.5 741.2,205.9 743.5,197.2 687.9,214.4" fill="rgb(255,255,255)" fill-opacity="0.8"/>
 <polygon points="687.9,214.4 743.5,197.2 522.6,118.0 472.7,127.4" fill="rgb(255,255,255)" fill-opacity="0.8" stroke="rgba(8,105,176,.6)"/>
@@ -79,6 +78,10 @@
 <polygon points="273.9,354.5 378.5,321.3 378.3,310.4 272.6,343.2" fill="rgb(255,255,255)" fill-opacity="0.8"/>
 <polygon points="272.6,343.2 378.3,310.4 362.1,296.7 258.9,327.3" fill="rgb(255,255,255)" fill-opacity="0.8" stroke="rgba(8,105,176,.6)"/>
 <text x="346.0" y="369.1" text-anchor="middle" font-size="15" font-weight="600">ไฟล์ในเครื่อง</text>
+<text x="765.3" y="204.8" font-size="13">วันนี้</text>
+<text x="544.6" y="126.0" font-size="13">14 วัน</text>
+<text x="397.8" y="73.6" font-size="13">30 วันก่อน</text>
+<ellipse class="mark none" cx="591.1" cy="157.2" rx="12.8" ry="4.7" fill="none" stroke="rgba(29,42,68,.7)" stroke-width="2.5"/>
 <g class="mark q0">
 <polygon points="323.1,136.7 321.8,115.9 309.6,109.7 311.1,130.0" fill="#a85a08"/>
 <polygon points="323.1,136.7 347.4,132.4 346.5,112.0 321.8,115.9" fill="rgb(230,130,14)"/>

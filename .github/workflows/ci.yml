@@ -108,6 +108,11 @@ jobs:
       - name: README architecture diagrams match the template and the counts
         if: steps.scope.outputs.skip != 'true'
         run: cargo xtask readme-diagram --check
+
+      # docs/assets/trace-slabs-*.svg are generated too: a changed word or shape without rerunning
+      # `cargo xtask trace-picture` fails here.
+      - name: The README's trace pictures match their command
+        run: cargo xtask trace-picture --check
       # The vulnerable-driver data file is rebuilt from LOLDrivers at the commit its PROVENANCE.md names and
       # compared with the committed file (ADR 0048). Only `yaml/` is fetched, one commit deep, and the step
       # fails if any other file lands on disk. A pull request fetches only when it changes the data file's
