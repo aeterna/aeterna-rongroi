@@ -9,7 +9,8 @@ mod output;
 mod terminal;
 mod trace_ages;
 
-use std::io::{BufRead, Write};
+use std::ffi::OsStr;
+use std::io::{BufRead, IsTerminal, Write};
 use std::process::ExitCode;
 
 use anyhow::Context;
@@ -17,7 +18,7 @@ use clap::{Args, Parser, Subcommand, ValueEnum};
 use rongroi_collectors::scan::{self, ScanContext};
 use rongroi_core::bundle::Bundle;
 use rongroi_core::engine::SelfIdentity;
-use rongroi_core::model::{Mode, ScanTier, SensitiveKind};
+use rongroi_core::model::{Mode, Report, ScanTier, SensitiveKind};
 use rongroi_core::provenance::Provenance;
 use rongroi_core::view::{self, SsOptions};
 use rongroi_host::Host;
@@ -189,7 +190,7 @@ fn scan(args: &ScanArgs) -> anyhow::Result<()> {
         self_identity,
         tier,
     };
-    let report = scan::run(host.as_ref(), &bundle, context);
+    let report = run_scan(host.as_ref(), &bundle, context, args.json);
     let scan_finished_at = jiff::Timestamp::now().to_string();
 
     if let Some(code) = case_code {
@@ -230,9 +231,36 @@ fn scan(args: &ScanArgs) -> anyhow::Result<()> {
     if args.json {
         println!("{}", serde_json::to_string_pretty(&view)?);
     } else {
-        print!("{}", output::render(&view, &bundle, args.lang));
+        let plain = output::render(&view, &bundle, args.lang);
+        if styled(
+            std::io::stdout().is_terminal(),
+            std::env::var_os("NO_COLOR").as_deref(),
+        ) {
+            anstream::print!("{}", terminal::style(&plain, &view.trace_ages, args.lang));
+        } else {
+            print!("{plain}");
+        }
     }
     Ok(())
+}
+
+/// Whether the text report is styled: only on a terminal, and only without `NO_COLOR`, which counts when
+/// it is set to anything but an empty value (ADR 0100 decision 2).
+fn styled(is_terminal: bool, no_color: Option<&OsStr>) -> bool {
+    is_terminal && no_color.is_none_or(OsStr::is_empty)
+}
+
+/// Scans, with one line of progress on standard error when a person is there to see it. Never with
+/// `--json`: that output is for a program (ADR 0100 decision 4).
+fn run_scan(host: &dyn Host, bundle: &Bundle, context: ScanContext, json: bool) -> Report {
+    let stderr = std::io::stderr();
+    if json || !stderr.is_terminal() {
+        return scan::run(host, bundle, context);
+    }
+    let mut progress = terminal::Progress::new(stderr);
+    let report = scan::run_with_progress(host, bundle, context, &mut |step| progress.step(step));
+    progress.finish();
+    report
 }
 
 /// Asks the player on standard error, not standard output.
@@ -342,6 +370,24 @@ mod tests {
 
     fn args(list: &[&str]) -> Vec<String> {
         list.iter().map(|arg| (*arg).to_owned()).collect()
+    }
+
+    #[test]
+    fn only_a_terminal_without_no_color_is_styled() {
+        for (is_terminal, no_color, expected) in [
+            (true, None, true),
+            (true, Some(""), true),
+            (true, Some("1"), false),
+            (true, Some("0"), false),
+            (false, None, false),
+            (false, Some(""), false),
+        ] {
+            assert_eq!(
+                styled(is_terminal, no_color.map(OsStr::new)),
+                expected,
+                "{is_terminal} {no_color:?}"
+            );
+        }
     }
 
     /// `--full` reaches the elevated copy, which asks again in its own window (ADR 0052).

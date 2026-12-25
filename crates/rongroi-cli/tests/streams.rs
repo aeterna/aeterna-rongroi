@@ -56,6 +56,23 @@ fn refusing_writes_nothing_to_standard_output() {
     assert!(text(&output.stderr).contains("Scan cancelled. Nothing was read."));
 }
 
+/// A pipe gets the plain text alone: no colour, none of the terminal view's marks, and no progress line
+/// (ADR 0100 decisions 1 and 4).
+#[test]
+fn a_pipe_gets_plain_text_and_no_progress() {
+    for lang in ["en", "th"] {
+        let output = run(&["scan", "--lang", lang], "");
+        assert!(output.status.success(), "{}", text(&output.stderr));
+        let stdout = text(&output.stdout);
+        assert!(!stdout.contains(['\x1b', '■', '━']), "{stdout}");
+        assert!(
+            !text(&output.stderr).contains('\r'),
+            "{}",
+            text(&output.stderr)
+        );
+    }
+}
+
 /// The pause the elevated copy is started with asks on standard error and ends at end of input, so a
 /// copy with no keyboard behind it exits instead of hanging.
 #[test]

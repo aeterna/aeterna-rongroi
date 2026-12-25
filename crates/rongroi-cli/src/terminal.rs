@@ -5,7 +5,9 @@
 //! The styled terminal view of the plain report (ADR 0100 decisions 2, 3 and 5).
 
 use std::fmt::Write as _;
+use std::io::Write;
 
+use rongroi_collectors::scan::ScanStep;
 use rongroi_core::view::{TraceAge, TraceAgeState, TraceAges};
 
 use crate::output::{Lang, state_label};
@@ -36,7 +38,6 @@ const LABELS: [(&str, State); 4] = [
 ];
 
 /// Styles `plain` — exactly what `output::render` returned — for a terminal.
-#[allow(dead_code)] // Wiring into `main` follows in a later change.
 pub fn style(plain: &str, ages: &TraceAges, lang: Lang) -> String {
     let lines: Vec<&str> = plain.lines().collect();
     let last = lines.len().checked_sub(1);
@@ -57,7 +58,12 @@ pub fn style(plain: &str, ages: &TraceAges, lang: Lang) -> String {
             push_styled(&mut out, ORANGE, line);
             found_row = false;
         } else if Some(index) == last {
-            // The report's last line is its evidence-only sentence.
+            // The report's last line is its evidence-only sentence. A report with no evidence row still
+            // shows how far back its sources reach.
+            if !bars_written {
+                out.push_str(&bars(ages, lang));
+                bars_written = true;
+            }
             push_styled(&mut out, BOLD, line);
             found_row = false;
         } else if index == 0 {
@@ -138,6 +144,16 @@ fn row_line(words: &Words, row: &TraceAge) -> String {
             let bar = format!("{}{}", "━".repeat(cells), "·".repeat(BAR_CELLS - cells));
             format!("  {name}{bar}  {}\n", words.days(*days))
         }
+        // Later than the scan: the time is shown, and no day count is made up for it (ADR 0088).
+        TraceAgeState::Measured {
+            oldest: Some(at),
+            days_before: None,
+            ..
+        } => format!(
+            "  {name}{}  {}\n",
+            "·".repeat(BAR_CELLS),
+            words.get("trace_ages.oldest_after_scan", &[("at", at)])
+        ),
         TraceAgeState::Measured {
             days_before: None, ..
         } => format!(
@@ -162,7 +178,11 @@ fn source_name(row: &TraceAge) -> String {
         name.push(' ');
         name.push_str(part);
     }
-    let mut chars: Vec<char> = name.chars().collect();
+    // A place or a subject is text read from the PC, so it never reaches the terminal as a control code.
+    let mut chars: Vec<char> = name
+        .chars()
+        .map(|c| if c.is_control() { '?' } else { c })
+        .collect();
     if chars.len() > NAME_CELLS {
         chars.truncate(NAME_CELLS - 1);
         chars.push('…');
@@ -171,6 +191,57 @@ fn source_name(row: &TraceAge) -> String {
     let mut out: String = chars.into_iter().collect();
     out.push_str(&" ".repeat(NAME_CELLS - width));
     out
+}
+
+/// The one line that shows how far a scan has come, rewritten in place (ADR 0100 decision 4). It holds
+/// counts and a collector's id only. A write that fails is ignored: progress never fails a scan.
+pub struct Progress<W: Write> {
+    out: W,
+    widest: usize,
+}
+
+impl<W: Write> Progress<W> {
+    const CELLS: usize = 24;
+
+    pub fn new(out: W) -> Self {
+        Self { out, widest: 0 }
+    }
+
+    pub fn step(&mut self, step: ScanStep<'_>) {
+        let (finished, total, collector) = match step {
+            ScanStep::Started {
+                index,
+                total,
+                collector,
+            } => (index, total, collector),
+            ScanStep::Finished {
+                index,
+                total,
+                collector,
+            } => (index + 1, total, collector),
+        };
+        let filled = (finished * Self::CELLS)
+            .checked_div(total)
+            .map_or(0, |cells| cells.min(Self::CELLS));
+        self.line(&format!(
+            "{}{}  {finished}/{total}  {collector}",
+            "━".repeat(filled),
+            "─".repeat(Self::CELLS - filled)
+        ));
+    }
+
+    /// Clears the line, so the report starts at the left edge of an empty one.
+    pub fn finish(&mut self) {
+        self.line("");
+        let _ = write!(self.out, "\r");
+        let _ = self.out.flush();
+    }
+
+    fn line(&mut self, text: &str) {
+        self.widest = self.widest.max(text.chars().count());
+        let _ = write!(self.out, "\r{text:<width$}", width = self.widest);
+        let _ = self.out.flush();
+    }
 }
 
 fn closing(lang: Lang) -> &'static str {
@@ -361,6 +432,70 @@ mod tests {
             );
             assert!(lines[found + 2].starts_with(DIM), "next detail is dim");
         }
+    }
+
+    fn measured(place: &str, oldest: Option<&str>) -> TraceAge {
+        TraceAge {
+            collector: "prefetch".to_owned(),
+            place: Some(place.to_owned()),
+            subject: None,
+            state: TraceAgeState::Measured {
+                oldest: oldest.map(str::to_owned),
+                days_before: None,
+                count: 1,
+                extra: std::collections::BTreeMap::new(),
+            },
+            index_beside: Vec::new(),
+        }
+    }
+
+    #[test]
+    fn a_time_later_than_the_scan_is_not_called_holding_nothing() {
+        let words = Words::new(Lang::En);
+        let late = row_line(&words, &measured("a", Some("2027-01-01T00:00:00Z")));
+        assert!(late.contains("2027-01-01T00:00:00Z"), "{late}");
+        assert!(!late.contains("holds nothing"), "{late}");
+        let empty = row_line(&words, &measured("a", None));
+        assert!(empty.contains("holds nothing"), "{empty}");
+    }
+
+    #[test]
+    fn a_name_read_from_the_pc_cannot_send_a_control_code() {
+        let name = source_name(&measured("a\u{1b}[2J\u{7}\u{9b}b", None));
+        assert!(!name.chars().any(char::is_control), "{name:?}");
+        assert!(name.contains("a?[2J??b"), "{name:?}");
+    }
+
+    #[test]
+    fn progress_counts_up_on_one_line_and_leaves_it_empty() {
+        let mut progress = Progress::new(Vec::new());
+        let ids = ["a_long_collector_id", "bam"];
+        for (index, collector) in ids.into_iter().enumerate() {
+            let total = ids.len();
+            progress.step(ScanStep::Started {
+                index,
+                total,
+                collector,
+            });
+            progress.step(ScanStep::Finished {
+                index,
+                total,
+                collector,
+            });
+        }
+        progress.finish();
+        let text = String::from_utf8(progress.out).unwrap();
+        assert!(!text.contains(['\n', '\x1b']), "{text:?}");
+        let shown: Vec<&str> = text.split('\r').collect();
+        let counts: Vec<&str> = shown
+            .iter()
+            .filter_map(|line| line.split_whitespace().nth(1))
+            .collect();
+        assert_eq!(counts, ["0/2", "1/2", "1/2", "2/2"]);
+        // A shorter line covers every cell a longer one wrote, and the last one is only spaces.
+        let widths: Vec<usize> = shown.iter().map(|line| line.chars().count()).collect();
+        assert_eq!(widths, [0, 50, 50, 50, 50, 50, 0]);
+        assert!(shown[5].trim().is_empty(), "{:?}", shown[5]);
     }
 
     #[test]
