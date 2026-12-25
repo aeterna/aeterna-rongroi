@@ -1,28 +1,29 @@
 <div align="center">
 
-**English** · [🇹🇭 ภาษาไทย](README.th.md)
+**English** · [ภาษาไทย](README.th.md)
 
 # aeterna-rongroi (ร่องรอย)
 
-### Transparent, Offline PC Forensics & Evidence Scanner for FiveM
+**A free, offline PC check for FiveM. It shows evidence, and a person decides.**
 
-**Shows evidence — never gives a "clean" verdict.**
+<a href="https://aeterna.github.io/aeterna-rongroi/en/">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/trace-slabs-en-dark.svg">
+  <img alt="Animated picture with example data. Five Windows sources lie side by side as slabs, each as long as the days it still reaches back. A pane moves from today to 30 days ago and marks what it finds. The program file then disappears, and its traces in the USN Journal, Prefetch and UserAssist stay." src="docs/assets/trace-slabs-en-light.svg" width="100%">
+</picture>
+</a>
 
-[![Release](https://img.shields.io/badge/Release-0.19.0-0869b0?style=flat-square&logo=windows)](https://github.com/aeterna/aeterna-rongroi/releases)
-[![Rules](https://img.shields.io/badge/Forensic_Rules-85-6a4fe0?style=flat-square)](docs/rules-reference.md)
-[![Privacy](https://img.shields.io/badge/Network_Code-0%25_Offline-166534?style=flat-square)](PRIVACY.md)
-[![License](https://img.shields.io/badge/License-GPL--3.0-f4c430?style=flat-square)](LICENSE)
-[![Invariants](https://img.shields.io/badge/Anti--Verdict-ADR_0002_Enforced-b45309?style=flat-square)](docs/adr/0002-evidence-not-verdict.md)
-
-**[Official Website](https://aeterna.github.io/aeterna-rongroi/) · [Screenshare Guide](docs/screenshare-guide.md) · [85 Rules Reference](docs/rules-reference.md) · [Test Results](docs/test-results.md) · [Privacy Policy](PRIVACY.md) · [Discord](https://discord.gg/eZ8CNrGe2b)**
-
-[Quick start](#quick-start) · [What it is](#what-it-is--and-what-it-is-not) · [Forensic Architecture](#forensic-architecture) · [3-Layer Evidence Model](#the-3-layer-evidence-model-adr-0045) · [85 Rules](#what-it-inspects-85-rules-across-27-collectors) · [Verification](#verifying-a-download)
-
-<a href="https://aeterna.github.io/aeterna-rongroi/"><img src="site/og.png" width="720" alt="aeterna-rongroi: a free, offline FiveM PC check that shows evidence and never says a PC is clean"></a>
-
-### [⬇ Download the desktop app (Windows, 0.19.0)](https://github.com/aeterna/aeterna-rongroi/releases/download/v2026.12.18-0.19.0/aeterna-rongroi-0.19.0-windows-x64.exe)
+### [Download the desktop app (Windows, 0.19.0)](https://github.com/aeterna/aeterna-rongroi/releases/download/v2026.12.18-0.19.0/aeterna-rongroi-0.19.0-windows-x64.exe)
 
 One portable file · no install · no network · [all files and SHA256SUMS](https://github.com/aeterna/aeterna-rongroi/releases/tag/v2026.12.18-0.19.0)
+
+**[Try it on the website](https://aeterna.github.io/aeterna-rongroi/en/) · [Screenshare guide](docs/screenshare-guide.md) · [Rules](docs/rules-reference.md) · [Test results](docs/test-results.md) · [Privacy](PRIVACY.md) · [Discord](https://discord.gg/eZ8CNrGe2b)**
+
+[![Release](https://img.shields.io/badge/Release-0.19.0-0869b0?style=flat-square&logo=windows)](https://github.com/aeterna/aeterna-rongroi/releases)
+[![Rules](https://img.shields.io/badge/Rules-85-6a4fe0?style=flat-square)](docs/rules-reference.md)
+[![License](https://img.shields.io/badge/License-GPL--3.0-4f5d77?style=flat-square)](LICENSE)
+
+[Quick start](#quick-start) · [With your server's reports](#use-it-with-your-servers-reports) · [What it inspects](#what-it-inspects-85-rules-across-27-collectors) · [Verify a download](#verifying-a-download) · [Architecture](#forensic-architecture)
 
 </div>
 
@@ -37,9 +38,7 @@ Players can run it to inspect their own machines, or server staff can review fin
 
 *rongroi* (ร่องรอย) is Thai for "traces".
 
----
-
-## ⚡ Quick Start
+## Quick Start
 
 ### Graphical Desktop App (Recommended)
 1. Download `aeterna-rongroi-0.19.0-windows-x64.exe` from [Official Releases](https://github.com/aeterna/aeterna-rongroi/releases).
@@ -57,9 +56,13 @@ For screenshare review with user path redaction:
 .\aeterna-rongroi-cli-0.19.0-windows-x64.exe scan --mode ss
 ```
 
----
+## Use it with your server's reports
 
-## ⚖️ What It Is — And What It Is Not
+Rongroi sees what is left on a player's PC. Your server sees what happened in the game. Put the times of both side by side and let your staff decide. Never ban anyone on one of them alone.
+
+If your server records nothing yet, [Nakara Guard](https://aeterna.github.io/nakara-oss/en/guard/) is our free (MIT) option. It checks the events you register with it before your code runs, and records each stop with a reason and a code. It is [not an anti-cheat](https://github.com/aeterna/nakara-oss/blob/main/docs/guard-is-not-an-anticheat.md), and the two programs do not exchange data: a person compares them.
+
+## What It Is — And What It Is Not
 
 | It is | It is not |
 |---|---|
@@ -68,9 +71,43 @@ For screenshare review with user path redaction:
 | Open: every rule, heuristic, and fixture is public in this repository | Able to see hardware (DMA) cheats or menus hidden from screen capture |
 | Offline: our code sends nothing anywhere (CI-enforced) | An online service, a telemetry agent, or a ban list |
 
----
+## Privacy Guarantee
 
-## 🏗️ Forensic Architecture
+- **Zero Network Code:** Our code contains no networking dependencies. Continuous-integration checks (`cargo-deny` and network scanners) strictly fail the build if network code is introduced.
+- **No Intrusive Surveillance:** No screenshots, no browser history, no remote access, and no memory dumping.
+- **SS Mode Consent:** Screenshare (SS) mode asks for informed consent before reading, masks Windows usernames in paths, and allows players to refuse. A player's refusal produces zero inspection.
+- **Desktop GUI:** Built with Microsoft WebView2 (the standard Windows component). For zero-WebView environments, the standalone CLI binary (`aeterna-rongroi-cli`) operates purely in user terminal with no GUI components.
+
+Details: [PRIVACY.md](PRIVACY.md).
+
+## What It Inspects (85 Rules across 27 Collectors)
+
+| Inspection Area | Technical Scope & Forensic Depth |
+|---|---|
+| **FiveM Integrity** | Authenticode digital signatures of FiveM binaries, add-on `plugins`, `asi` folders, root proxy DLLs (`version.dll`, `dxgi.dll`), and per-server cache structures. |
+| **Execution Traces** | Windows Prefetch, BAM (Background Activity Moderator), and PCA (Program Compatibility Assistant). Inspects ephemeral execution (programs run from Temp/Downloads missing on disk). |
+| **Anti-Forensics & Log Wiping** | NTFS USN Journal reset / truncation anomalies, digital entitlement wiping, event log clearing, and event file tamper states. |
+| **System Security Posture** | Microsoft Defender real-time status, tamper protection, exclusions, UEFI Secure Boot, TPM 2.0, HVCI memory integrity, and test-signing mode. |
+| **Vulnerable Drivers** | Compares all registered Windows kernel drivers against **1,847 verified LOLDrivers hashes** (Bring Your Own Vulnerable Driver / BYOVD attacks). |
+| **Code Integrity** | Microsoft-Windows-CodeIntegrity Event ID 3033 (blocked driver) and 3077 (revoked driver load) telemetry. |
+| **Hardware & Devices** | The PCI devices Windows remembers, with bus class and link facts; which PCI positions Windows started at each start its PCI log holds; bug check 0xE6; mice and keyboards. A full scan adds USB devices, displays and Bluetooth devices. Model numbers, type and set-up, arrival and removal times only, never a serial number, name or address. It shows traces a device leaves, such as a card Windows set up that is gone now, not the cheat itself. |
+| **Before the Scan** | Between the latest game session and the scan: how many devices Windows recorded as removed and how many times Windows started. Counts only. |
+| **Modified Windows Builds** | Detection of stripped/tweaked Windows distributions (AtlasOS, ReviOS) with disabled security subsystems. |
+| **Temporal Look-Back Horizon** | Maps trace horizon bounds so "not found" is never confused with "never occurred". |
+
+## Verifying a Download
+
+Official release binaries are published with cryptographically verifiable `SHA256SUMS`. To check that your downloaded file is authentic, open Command Prompt (`cmd`) in your download folder:
+
+```bat
+for %f in (aeterna-rongroi-*-windows-x64.exe) do @certutil -hashfile %f SHA256
+```
+
+Compare the output hash against the `SHA256SUMS` manifest published on the [GitHub Releases](https://github.com/aeterna/aeterna-rongroi/releases) page.
+
+Builds compiled outside the official release pipeline will prominently display an **UNOFFICIAL BUILD** banner in the header.
+
+## Forensic Architecture
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/architecture-en-dark.svg">
@@ -120,9 +157,7 @@ flowchart TD
 
 </details>
 
----
-
-## 📊 The 3-Layer Evidence Model (ADR 0045)
+## The 3-Layer Evidence Model (ADR 0045)
 
 Every finding is presented in three distinct layers to ensure transparency for both non-technical reviewers and forensic specialists:
 
@@ -144,59 +179,15 @@ Every finding is presented in three distinct layers to ensure transparency for b
    - Raw key-value observation fields with one-click **Copy raw JSON**.
    - Rule status, collector provenance, and direct clickable links to the exact lines in the open-source repository.
 
----
-
-## 🛡️ Privacy Guarantee
-
-- **Zero Network Code:** Our code contains no networking dependencies. Continuous-integration checks (`cargo-deny` and network scanners) strictly fail the build if network code is introduced.
-- **No Intrusive Surveillance:** No screenshots, no browser history, no remote access, and no memory dumping.
-- **SS Mode Consent:** Screenshare (SS) mode asks for informed consent before reading, masks Windows usernames in paths, and allows players to refuse. A player's refusal produces zero inspection.
-- **Desktop GUI:** Built with Microsoft WebView2 (the standard Windows component). For zero-WebView environments, the standalone CLI binary (`aeterna-rongroi-cli`) operates purely in user terminal with no GUI components.
-
-Details: [PRIVACY.md](PRIVACY.md).
-
----
-
-## 🔎 What It Inspects (85 Rules across 27 Collectors)
-
-| Inspection Area | Technical Scope & Forensic Depth |
-|---|---|
-| **FiveM Integrity** | Authenticode digital signatures of FiveM binaries, add-on `plugins`, `asi` folders, root proxy DLLs (`version.dll`, `dxgi.dll`), and per-server cache structures. |
-| **Execution Traces** | Windows Prefetch, BAM (Background Activity Moderator), and PCA (Program Compatibility Assistant). Inspects ephemeral execution (programs run from Temp/Downloads missing on disk). |
-| **Anti-Forensics & Log Wiping** | NTFS USN Journal reset / truncation anomalies, digital entitlement wiping, event log clearing, and event file tamper states. |
-| **System Security Posture** | Microsoft Defender real-time status, tamper protection, exclusions, UEFI Secure Boot, TPM 2.0, HVCI memory integrity, and test-signing mode. |
-| **Vulnerable Drivers** | Compares all registered Windows kernel drivers against **1,847 verified LOLDrivers hashes** (Bring Your Own Vulnerable Driver / BYOVD attacks). |
-| **Code Integrity** | Microsoft-Windows-CodeIntegrity Event ID 3033 (blocked driver) and 3077 (revoked driver load) telemetry. |
-| **Hardware & Devices** | The PCI devices Windows remembers, with bus class and link facts; which PCI positions Windows started at each start its PCI log holds; bug check 0xE6; mice and keyboards. A full scan adds USB devices, displays and Bluetooth devices. Model numbers, type and set-up, arrival and removal times only, never a serial number, name or address. It shows traces a device leaves, such as a card Windows set up that is gone now, not the cheat itself. |
-| **Before the Scan** | Between the latest game session and the scan: how many devices Windows recorded as removed and how many times Windows started. Counts only. |
-| **Modified Windows Builds** | Detection of stripped/tweaked Windows distributions (AtlasOS, ReviOS) with disabled security subsystems. |
-| **Temporal Look-Back Horizon** | Maps trace horizon bounds so "not found" is never confused with "never occurred". |
-
----
-
-## 🚀 Verifying a Download
-
-Official release binaries are published with cryptographically verifiable `SHA256SUMS`. To check that your downloaded file is authentic, open Command Prompt (`cmd`) in your download folder:
-
-```bat
-for %f in (aeterna-rongroi-*-windows-x64.exe) do @certutil -hashfile %f SHA256
-```
-
-Compare the output hash against the `SHA256SUMS` manifest published on the [GitHub Releases](https://github.com/aeterna/aeterna-rongroi/releases) page.
-
-Builds compiled outside the official release pipeline will prominently display an **UNOFFICIAL BUILD** banner in the header.
-
----
-
-## 📜 Intended Use & Ethics
+## Intended Use & Ethics
 
 This project is built to foster fair, transparent, and respectful cheat verification. Contributions designed to evade detection, clean or forge traces, or generate misleading reports are strictly out of scope. See [AGENTS.md](AGENTS.md).
 
-## 🛠️ Need Something Built for Your Server?
+## Need Something Built for Your Server?
 
 Rongroi is free and stays free. If your server needs its own system (tickets, launcher, admin tools, a custom resource), the same team takes paid work at a fixed rate through [AETERNA Works](https://aeterna.github.io/works/). Free FiveM scripts you can check before installing are in [nakara-oss](https://github.com/aeterna/nakara-oss).
 
-## 📄 License
+## License
 
 - Code: **GPL-3.0-or-later** with GPL Section 7 additional terms (attribution, unofficial build marking). See [NOTICE](NOTICE).
 - Rules, translations, and fixtures: **CC-BY-SA-4.0**.
