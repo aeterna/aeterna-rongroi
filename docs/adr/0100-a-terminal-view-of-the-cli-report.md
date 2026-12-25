@@ -33,8 +33,8 @@ What this must not do:
    report, and is never shown with `--json`. The scan reports each collector through a callback; the callback
    can read nothing and change nothing.
 5. **Thai text ends its line.** Consoles disagree about the width of Thai marks, so nothing is aligned after it.
-6. **`anstream` and `anstyle` become direct dependencies.** Both are already in the lock file through `clap`.
-   `anstream` turns on Windows' escape sequences and removes styling where a console has none.
+6. **`anstream` becomes a direct dependency.** It is already in the lock file through `clap`. It turns on
+   Windows' escape sequences and removes styling where a console has none.
 
 ## Consequences
 
