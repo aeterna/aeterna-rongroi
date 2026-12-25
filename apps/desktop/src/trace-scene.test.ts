@@ -246,6 +246,39 @@ describe("createScene", () => {
       }
     }
   });
+  it("keeps the labels of close marks apart and on the canvas", () => {
+    const lane = (id: string, days: number[]) => ({
+      id,
+      label: id,
+      days: 30,
+      traces: days.map((day, i) => ({ id: `${id}${i}`, day, label: `2026-12-${day}` })),
+    });
+    const cases: [number, number, ReturnType<typeof lane>[]][] = [
+      [946, 368, [lane("a", [2, 2.4, 3])]],
+      [950, 370, [lane("a", [30, 30, 30])]],
+      [950, 370, [lane("a", [3, 3, 3]), lane("b", [3, 3, 3]), lane("c", [3, 3, 3])]],
+      [700, 273, [lane("a", [0, 0, 0]), lane("b", [0, 0, 0])]],
+      [360, 288, [lane("a", [25, 27, 29])]],
+    ];
+    for (const [width, height, lanes] of cases) {
+      const { canvas, calls } = makeCanvas(width, height);
+      createScene(canvas, { ...DATA, lanes }, { reduced: () => true }).destroy();
+      const last = calls.map((call) => call.name).lastIndexOf("clearRect");
+      const boxes = calls
+        .slice(last)
+        .filter((call) => call.name === "roundRect")
+        .map((call) => call.args.map(Number) as [number, number, number, number]);
+      const marks = lanes.flatMap((l) => l.traces).length;
+      expect(boxes).toHaveLength(marks);
+      for (const [i, [x, y, w, h]] of boxes.entries()) {
+        expect(y).toBeGreaterThanOrEqual(0);
+        expect(y + h).toBeLessThanOrEqual(height);
+        for (const [bx, by] of boxes.slice(i + 1)) {
+          expect(Math.abs(x - bx) >= w || Math.abs(y - by) >= h).toBe(true);
+        }
+      }
+    }
+  });
   it("draws the not-found ring for an empty lane unless the caller says it is not one", () => {
     const rings = (ring?: boolean) => {
       const { canvas, calls } = makeCanvas(900, 400);

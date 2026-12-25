@@ -1543,6 +1543,41 @@ footer {
 }
 
 /* Findings Toolbar & Chips */
+.section-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 16px;
+  font: 600 1.15rem var(--display);
+  color: var(--navy);
+}
+
+.match-stat {
+  color: var(--muted);
+  font:
+    400 0.9rem "Anuphan",
+    system-ui,
+    sans-serif;
+}
+
+.search-box-wrap {
+  position: relative;
+}
+
+.search-box-wrap .search-icon {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+  pointer-events: none;
+}
+
+.search-box-wrap .search-input {
+  padding-left: 32px;
+}
+
 .findings-toolbar {
   display: flex;
   justify-content: space-between;
@@ -1640,6 +1675,8 @@ footer {
   color: inherit;
   width: 100%;
   text-align: left;
+  /* The row's own corners, so the focus ring follows the row and is not an oval across its words. */
+  border-radius: 14px;
 }
 
 .finding-head-left {

@@ -17,6 +17,10 @@ and the project uses [Semantic Versioning](https://semver.org/).
 - The overview's four-step timeline is replaced by the time slabs. Install date, last start and the last FiveM session stay in the detailed report.
 - The site's sample card and scan scene are replaced by the time slabs.
 
+### Fixed
+- The overview said "This scan ran with standard user rights" for a scan that had administrator rights, when more than five checks were unmeasured for other reasons. It now counts only the checks that missing rights left unanswered.
+- In the overview, keyboard focus on a row follows the row's shape, and the list's heading and search field are laid out.
+
 ## [0.19.0] - 2026-12-18
 
 ### Added
