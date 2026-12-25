@@ -53,7 +53,7 @@
 | kind | count |
 | --- | ---: |
 | collector | 34 |
-| rule | 71 |
+| rule | 86 |
 
 ## Gaps
 
