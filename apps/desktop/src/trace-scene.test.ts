@@ -56,7 +56,7 @@ function fakeRaf(callback: FrameRequestCallback): number {
   frames.set(nextFrame, callback);
   return nextFrame;
 }
-const fakeCaf = (handle: number): void => {
+const fakeCancel = (handle: number): void => {
   frames.delete(handle);
 };
 function advanceTo(time: number): void {
@@ -76,8 +76,8 @@ function sceneOn(canvas: HTMLCanvasElement, onDay?: (day: number) => void, still
 }
 Reflect.set(globalThis, "requestAnimationFrame", fakeRaf);
 Reflect.set(window, "requestAnimationFrame", fakeRaf);
-Reflect.set(globalThis, "cancelAnimationFrame", fakeCaf);
-Reflect.set(window, "cancelAnimationFrame", fakeCaf);
+Reflect.set(globalThis, "cancelAnimationFrame", fakeCancel);
+Reflect.set(window, "cancelAnimationFrame", fakeCancel);
 Reflect.set(globalThis, "IntersectionObserver", FakeObserver);
 Reflect.set(window, "IntersectionObserver", FakeObserver);
 Reflect.set(globalThis, "ResizeObserver", FakeObserver);
