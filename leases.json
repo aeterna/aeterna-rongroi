@@ -12,6 +12,18 @@
       "plan": "time-slabs",
       "acquired": "2026-12-25T03:50:51Z",
       "expires": "2026-12-25T07:50:51Z"
+    },
+    {
+      "id": "slabs-l2a-a45966aa",
+      "repo": "aeterna-rongroi",
+      "lane": "slabs-l2a",
+      "host": "mac",
+      "scope": [
+        "crates/rongroi-collectors/src/scan.rs"
+      ],
+      "plan": "time-slabs",
+      "acquired": "2026-12-25T03:56:01Z",
+      "expires": "2026-12-25T07:56:01Z"
     }
   ]
 }
