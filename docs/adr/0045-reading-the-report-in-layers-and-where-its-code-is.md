@@ -225,3 +225,30 @@ answers were 260 and 210 pixels wide, sized by their labels; they now share one 
 The overview's banner, cards and time horizon no longer say "benign", "no wiping", "continuous" or "sealed".
 They show the tamper or rights text when either applies, and otherwise "Evidence only. This report cannot
 prove that a PC is clean." with a "not found within what was read" history card (ADR 0084 decision 1).
+
+## Amendment (2026-12-25) — time slabs: one picture for the site, the window and the README
+
+Owner decision of 2026-12-25, on an interactive mockup. The bright sky look of 2026-10-02 stays. What is new
+is one picture shared by the landing page, the overview and the README: each Windows source is a slab lying on
+a floor of days, as long as the time it still reaches back; a pane moves from today into the past, and what
+was found stands on the slab at its date. A short slab ends in plain sight, so "not found" cannot be read as
+"nothing happened".
+
+- **Where the lengths come from.** In the window, only from `trace_ages` (ADR 0061): the scene states no
+  length, date or count the report does not hold. A source that could not be read is a dashed outline with its
+  reason, never a short slab.
+- **No line between sources in the window.** The engine does not join observations (ADR 0061, context 4), so
+  the window draws no link between two marks. The landing page does, on example data marked as an example.
+- **Never a scan in progress.** The scan ends before the window opens, so the window's scene shows what was
+  read. In SS mode it stands still, and it stands still when motion is off or reduced.
+- **Words first.** Everything the scene shows is also text beside it. With JavaScript off, the landing page's
+  text still says it.
+- **Motion ends.** The site and the window play once and stop. The README picture repeats, because GitHub
+  offers no replay control; it stands still for a reader who asked for reduced motion.
+- **On the landing page** the scene replaces the leaning sample card and the "One scan, start to finish"
+  figure. Gradient text, outlined letters and numbered tiles go.
+- **Beside the server's own reports.** The landing page and the README say to read this report together with
+  what the server recorded, and name Nakara Guard as a free option for a server that records nothing. They say
+  that it is not an anti-cheat and that it covers only the events registered through it, and never that the
+  two programs exchange data. The window and the CLI say only to compare with the server's reports, and name no
+  product.
