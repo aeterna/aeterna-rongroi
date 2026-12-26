@@ -25,6 +25,7 @@ import { AiExportButton } from "./AiExportButton";
 import { CodeLink } from "./CodeLink";
 import { CommandPalette, evidenceMatches } from "./CommandPalette";
 import { EvidenceRow } from "./EvidenceRow";
+import { GameScope } from "./GameScope";
 import { GameWindowsSection } from "./GameWindows";
 import { HumanSummary } from "./HumanSummary";
 import "./Report.motion.css";
@@ -254,6 +255,8 @@ export function Report({ mode, options, saved, onBack }: Props) {
         </div>
         <AiExportButton view={view} header={header} texts={texts} />
       </div>
+
+      <GameScope />
 
       <div
         className="view-human-wrap"
