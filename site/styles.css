@@ -1120,7 +1120,8 @@ footer p {
 .use td {
   padding: 10px 12px 10px 0;
   border-bottom: 1px solid var(--line);
-  overflow-wrap: anywhere;
+  overflow-wrap: normal;
+  word-break: normal;
 }
 
 .use thead th {
@@ -1185,7 +1186,7 @@ footer p {
   margin: 32px 0 0;
   color: var(--navy);
   font: 600 1.15rem/1.6 var(--display);
-  text-align: center;
+  text-align: left;
 }
 
 @media (max-width: 720px) {
@@ -1214,5 +1215,11 @@ footer p {
 
   .use {
     grid-template-columns: 1fr;
+  }
+
+  .use th,
+  .use td {
+    padding: 8px 8px 8px 0;
+    font-size: 15px;
   }
 }

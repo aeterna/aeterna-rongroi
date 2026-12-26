@@ -1177,6 +1177,10 @@ mod tests {
             (PAGES[1], "Other games", "for study only", "Not checked"),
         ] {
             let text = read(page);
+            assert!(
+                !text.contains("Sends reports"),
+                "{page}: still says `Sends reports`"
+            );
             let games_tag =
                 tag_with_class(&text, "games").unwrap_or_else(|reason| panic!("{page}: {reason}"));
             let games = element_from(&text, games_tag, "</div>")

@@ -134,9 +134,7 @@ describe("Report game-scope placement", () => {
       expect(techCounts).toBeTruthy();
       if (!modeBar || !humanWrap || !humanCounts || !techCounts) return;
 
-      expect(
-        modeBar.compareDocumentPosition(note) & Node.DOCUMENT_POSITION_FOLLOWING,
-      ).toBeTruthy();
+      expect(modeBar.compareDocumentPosition(note) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
       expect(
         note.compareDocumentPosition(humanWrap) & Node.DOCUMENT_POSITION_FOLLOWING,
       ).toBeTruthy();
