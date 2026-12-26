@@ -2,7 +2,7 @@
 <!-- SPDX-FileCopyrightText: 2026 aeterna-rongroi contributors -->
 <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
 <!-- Part of aeterna-rongroi, a cheat-detection tool. Using it to evade detection is out of scope — see AGENTS.md. -->
-<!-- The Thai landing page. Four local scripts (slabs.js for the time slabs, flow.js for the data-flow diagram, compare.js for the comparison, motion.js for the cards and the two reports); no tracker, nothing loaded from another host. Update the version on each release. -->
+<!-- The Thai landing page. Two local scripts (slabs.js for the time slabs, motion.js for the cards); no tracker, nothing loaded from another host. Update the version on each release. -->
 <html lang="th">
 <head>
 <meta charset="utf-8">
@@ -53,10 +53,7 @@
       { "@type": "Question", "name": "ใช้ฟรีไหม", "acceptedAnswer": { "@type": "Answer", "text": "ฟรี เป็น open-source ภายใต้สัญญาอนุญาต GPL-3.0-or-later ส่วน rule ใช้ CC-BY-SA-4.0" } },
       { "@type": "Question", "name": "ส่งข้อมูลเครื่องผมออกไปไหนไหม", "acceptedAnswer": { "@type": "Answer", "text": "โค้ดของโปรแกรมไม่ส่งอะไรออกไปเลย รุ่นที่มีหน้าต่างใช้ Microsoft WebView2 ซึ่งเป็นส่วนหนึ่งของ Windows และอาจส่งข้อมูลวินิจฉัยของ Windows ตามการตั้งค่า Windows ของคุณ ถ้าไม่อยากให้มีส่วนนี้ ใช้รุ่นบรรทัดคำสั่ง (CLI) ซึ่งไม่ใช้ WebView2 รายละเอียดอยู่ใน <a href=\"https://github.com/aeterna/aeterna-rongroi/blob/dev/PRIVACY.md\">PRIVACY.md</a>" } },
       { "@type": "Question", "name": "ทำไม Windows ขึ้นเตือนตอนเปิด", "acceptedAnswer": { "@type": "Answer", "text": "เพราะรุ่นนี้ยังไม่ได้เซ็นโค้ด Windows จึงยังไม่รู้จักผู้เผยแพร่ ให้เช็ค hash ตามขั้นที่ 2 ก่อนเปิดเสมอ ถ้า hash ตรง กด More info แล้วกด Run anyway ถ้าไม่มีปุ่ม Run anyway ให้ถามคนที่ดูแลเครื่อง และอย่าปิด SmartScreen ทั้งเครื่อง" } },
-      { "@type": "Question", "name": "ต้องใช้สิทธิ์ผู้ดูแลระบบ (admin) ไหม", "acceptedAnswer": { "@type": "Answer", "text": "ไม่บังคับ สแกนได้โดยไม่มีสิทธิ์ admin แต่บางข้อจะขึ้นว่า \"ยังไม่ได้วัด\" และรายงานจะบอกจำนวนไว้" } },
       { "@type": "Question", "name": "จับโปรได้ทุกตัวไหม", "acceptedAnswer": { "@type": "Answer", "text": "ไม่ได้ โปรแกรมแสดงร่องรอยที่เหลืออยู่บนเครื่องเท่านั้น โปรบนเครื่องที่สอง (DMA) และเมนูที่ซ่อนจากการแชร์หน้าจอ จะมองไม่เห็น แสดงได้แค่ร่องรอยที่ฮาร์ดแวร์ทิ้งไว้บนเครื่องนี้ ไม่ใช่ตัวโปร" } },
-      { "@type": "Question", "name": "บอกได้ไหมว่าเครื่องนี้สะอาด", "acceptedAnswer": { "@type": "Answer", "text": "ไม่ได้ และจะไม่มีวันบอก การไม่เจออะไรไม่ได้แปลว่าไม่มีอะไร" } },
-      { "@type": "Question", "name": "ใช้กับ Windows แบบไหนได้", "acceptedAnswer": { "@type": "Answer", "text": "Windows 64 บิต (x64) การวัดที่บันทึกไว้ในโปรเจกต์ทำบน Windows 11" } },
       { "@type": "Question", "name": "เจอวิธีหลบการตรวจ ควรแจ้งที่ไหน", "acceptedAnswer": { "@type": "Answer", "text": "แจ้งแบบส่วนตัวตาม <a href=\"https://github.com/aeterna/aeterna-rongroi/blob/dev/SECURITY.md\">SECURITY.md</a> อย่าโพสต์ในที่สาธารณะ" } }
     ]
   }
@@ -74,6 +71,8 @@
 </header>
 
 <main class="wrap">
+  <div class="games"><span class="games-group"><b>FiveM</b><a href="https://fivem.net/" rel="noopener">Legacy</a><a href="https://fivem.net/" rel="noopener">Enhanced</a></span><a class="games-group games-lab" href="#lab"><b>SixM</b><span>VI:MP</span><em>lab เพื่อการศึกษาเท่านั้น</em></a></div>
+
   <div class="hero">
     <h1><span class="phrase">โปรแกรมเช็คเครื่อง</span> <span class="phrase">FiveM ฟรี</span> <span class="phrase">แสดงหลักฐาน</span> <span class="phrase">ไม่ตัดสินแทนคน</span></h1>
     <div class="hero-side">
@@ -116,180 +115,62 @@
     </div>
   </figure>
 
-  <p class="lead">aeterna-rongroi มองหาร่องรอยที่โปรโกงทิ้งไว้บนเครื่อง Windows และการตั้งค่าที่เปิดทางให้โกงได้ง่าย แล้วแสดงเป็นหลักฐานให้คนดู
-    <strong>ไม่มีวันบอกว่าเครื่อง "สะอาด"</strong> · <a href="fivem-pc-check/">เช็คเครื่อง FiveM คืออะไร อ่านผลยังไง</a> · <a href="pc-check-vs-anticheat/">ใช้คู่กับ anticheat ในเกม</a></p>
-
   <p class="note">
     <svg class="icon icon-alert" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
     <span><strong>ยังเป็นรุ่นทดลอง (pre-alpha)</strong> rule ส่วนใหญ่ยังไม่ได้ลองกับเครื่องจริงมากพอ อย่าแบนใครเพราะสิ่งที่โปรแกรมนี้แสดง และอย่าใช้ยืนยันว่าใครไม่ผิด</span>
   </p>
 
   <section>
-    <h2>ต่างจากโปรแกรมเช็คโปรอื่นตรงไหน</h2>
-    <ul class="ledger">
-      <li><h3>ไม่ส่งข้อมูลออกไปไหน</h3><p>โค้ดของโปรแกรมไม่มีส่วนที่ต่อเน็ตเลย และ CI จะไม่ยอมให้ build ผ่านถ้ามีใครเพิ่มเข้ามา ไม่จับภาพหน้าจอ ไม่อ่านประวัติเว็บ ไม่มีการรีโมตเข้าเครื่อง</p></li>
-      <li><h3>เปิดให้ทุกคนตรวจได้</h3><p>rule ทุกตัวและการตรวจทุกข้ออยู่บน GitHub ใครก็อ่านได้ว่าโปรแกรมมองหาอะไร และมีเรื่องปกติอะไรบ้างที่ทำให้เกิดผลแบบเดียวกัน</p></li>
-      <li><h3>หลักฐาน ไม่ใช่คำตัดสิน</h3><p>ไม่ให้คะแนน ไม่บอกว่าผ่านหรือไม่ผ่าน คนเป็นคนตัดสิน โดยใช้รายงานเป็นหลักฐานประกอบชิ้นหนึ่ง</p></li>
-    </ul>
-  </section>
-
-  <section class="compare" data-compare data-label-group="เลือกมุมมอง" data-label-rr="rongroi" data-label-gen="ภาพสมมติ: เครื่องมือทั่วไป" aria-labelledby="cmp-h">
-    <h2 id="cmp-h">คะแนนตัดสิน เทียบกับหลักฐานสามสถานะ</h2>
-    <p class="lead">ภาพสมมติของเครื่องมือที่ให้คะแนนแล้วตัดสิน (ไม่ระบุเจ้าใด) เทียบกับวิธีของ rongroi ที่แสดงหลักฐานสามสถานะ</p>
-    <div class="cmp">
-      <div class="panels" id="cmp-panels">
-        <section id="cmp-rr" aria-label="rongroi: เจอ ไม่เจอ ยังไม่ได้วัด">
-          <div class="three">
-            <div class="st f">
-              <svg viewBox="0 0 48 48" aria-hidden="true"><rect class="sh" x="12" y="12" width="24" height="24" rx="5"/></svg>
-              <h3>เจอ</h3>
-              <p>เจอร่องรอย แสดงหลักฐานพร้อมบอกที่มา</p>
-            </div>
-            <div class="st n">
-              <svg viewBox="0 0 48 48" aria-hidden="true"><circle class="sh" cx="24" cy="24" r="10" transform="rotate(-90 24 24)"/></svg>
-              <h3>ไม่เจอ</h3>
-              <p>ไม่เจอ และบอกว่าแหล่งนั้นย้อนดูได้ไกลแค่ไหน</p>
-            </div>
-            <div class="st u">
-              <svg viewBox="0 0 48 48" aria-hidden="true"><circle class="sh" cx="24" cy="24" r="10"/></svg>
-              <h3>ยังไม่ได้วัด</h3>
-              <p>ตรวจข้อนั้นไม่ได้ พร้อมเหตุผล เช่น ต้องใช้สิทธิ์ผู้ดูแลระบบ</p>
-            </div>
-          </div>
-        </section>
-        <section id="cmp-gen" aria-label="ภาพสมมติ: คะแนนแล้วตัดสิน">
-          <div class="score">
-            <p class="note">ภาพสมมติของเครื่องมือทั่วไป ไม่ใช่ rongroi · rongroi ไม่ให้คะแนนและไม่ตัดสิน</p>
-            <span class="tag">ความเสี่ยงรวม (ตัวอย่างสมมติ)</span>
-            <div class="big" id="cmp-big">87</div>
-            <div class="meter" aria-hidden="true"><i></i></div>
-            <div class="stamp">ตัดสิน: ไม่ผ่าน</div>
-          </div>
-        </section>
-      </div>
+    <h2>ผลมี 3 แบบ ไม่มีคะแนน</h2>
+    <div class="cards">
+      <div><span class="mark mark-found" aria-hidden="true"></span><h3>เจอ</h3><p>มีร่องรอย พร้อมที่มา <strong>ไม่ได้แปลว่าผู้เล่นโกง</strong></p></div>
+      <div><span class="mark mark-not-found" aria-hidden="true"></span><h3>ไม่เจอ</h3><p>บอกว่าย้อนดูได้ไกลแค่ไหน <strong>ไม่ได้แปลว่าเครื่องสะอาด</strong></p></div>
+      <div><span class="mark mark-unmeasured" aria-hidden="true"></span><h3>ยังไม่ได้วัด</h3><p>บอกเหตุผลที่วัดไม่ได้ <strong>ไม่ได้แปลว่าผู้เล่นซ่อนอะไร</strong></p></div>
     </div>
-  </section>
-
-  <section>
-    <h2>ผลมี 3 แบบ</h2>
-    <div class="states">
-      <div class="state found"><span class="mark mark-found" aria-hidden="true"></span><strong>เจอ</strong><span>เจอร่องรอย แสดงหลักฐานพร้อมบอกว่ามาจากไหน</span></div>
-      <div class="state not-found"><span class="mark mark-not-found" aria-hidden="true"></span><strong>ไม่เจอ</strong><span>ไม่เจอ และบอกด้วยว่าแหล่งนั้นย้อนดูได้ไกลแค่ไหน เช่น "log นี้เก็บแค่ไม่กี่วันล่าสุด"</span></div>
-      <div class="state unmeasured"><span class="mark mark-unmeasured" aria-hidden="true"></span><strong>ยังไม่ได้วัด</strong><span>ตรวจข้อนั้นไม่ได้ พร้อมเหตุผล เช่น "ต้องใช้สิทธิ์ผู้ดูแลระบบ"</span></div>
-    </div>
-  </section>
-
-  <!-- Two example reports on one line of hours. The words and times are all written here; motion.js only
-       lets the events rise once. -->
-  <section class="pair" data-pair>
-    <h2>ใช้คู่กับรายงานจากเซิร์ฟเวอร์ของคุณ</h2>
-    <p class="lead">Rongroi เห็นแค่ร่องรอยบนเครื่องผู้เล่น ส่วนเซิร์ฟเวอร์เห็นว่าเกิดอะไรในเกม วางเวลาของสองฝั่งเทียบกัน แล้วให้ทีมงานตัดสิน อย่าใช้ฝั่งเดียวแบนใคร</p>
-    <p class="slabs-tag">ข้อมูลตัวอย่าง</p>
-    <div class="pair-lanes">
-      <div class="pair-lane">
-        <h3>รายงานเซิร์ฟเวอร์<small>สิ่งที่เกิดในเกม</small></h3>
-        <ol>
-          <li style="--x: 36.7%"><time datetime="21:42">21:42</time> <code>g17a</code> amount: max 10</li>
-          <li style="--x: 75%"><time datetime="22:05">22:05</time> ผู้เล่นออก</li>
-        </ol>
-      </div>
-      <div class="pair-lane pair-lane-pc">
-        <h3>รายงาน Rongroi<small>ร่องรอยบนเครื่องผู้เล่น</small></h3>
-        <ol>
-          <li style="--x: 18.3%"><time datetime="21:31">21:31</time> loader.exe รัน</li>
-          <li style="--x: 63.3%"><time datetime="21:58">21:58</time> ไฟล์ถูกลบ</li>
-        </ol>
-      </div>
-      <p class="pair-hours" aria-hidden="true"><span>21:20</span><span>21:50</span><span>22:20</span></p>
-    </div>
-    <div class="pair-free">
-      <div>
-        <h3>เซิร์ฟเวอร์ยังไม่มีรายงานใช่ไหม</h3>
-        <p>ลอง Nakara Guard ของเรา ฟรี (MIT) มันเช็ค event ที่คุณลงทะเบียนไว้ก่อนโค้ดของคุณทำงาน และจดเหตุผลพร้อมรหัสทุกครั้งที่หยุด Guard ไม่ใช่ anticheat และสองโปรแกรมนี้ไม่ได้ส่งข้อมูลหากัน</p>
-      </div>
-      <a class="btn secondary" href="https://aeterna.github.io/nakara-oss/guard/?ref=rongroi">ดู Nakara Guard</a>
-    </div>
-  </section>
-
   <p class="decides">จบตรงนี้ ไม่มีคะแนน ไม่มีคำว่าผ่านหรือไม่ผ่าน คนเป็นผู้ตัดสิน</p>
-
-  <section class="dataflow">
-    <h2>ข้อมูลไหลอยู่ในเครื่องนี้เท่านั้น</h2>
-    <p>จุดวิ่งตามเส้นจากไฟล์ของ Windows ไปที่ตัวสแกนและไปที่รายงานบนจอ เส้นประไปอินเทอร์เน็ตมีเครื่องหมายกั้น จุดที่ลองไปถึงกั้นแล้วจางหาย</p>
-    <svg id="flow-svg" viewBox="0 0 900 310" role="img" aria-label="ข้อมูลจากไฟล์ของ Windows ไหลไปที่ตัวสแกนในเครื่องแล้วไปที่รายงานบนจอ ส่วนเส้นไปอินเทอร์เน็ตถูกกั้น">
-      <path id="flow-wire-a" class="df-wire" d="M250 190 L386 190"/>
-      <path id="flow-wire-b" class="df-wire" d="M514 190 L650 190"/>
-      <path id="flow-wire-c" class="df-wire df-wire-no" d="M492 142 C540 70 580 44 650 44"/>
-      <polygon class="df-head" points="386,182 400,190 386,198"/>
-      <polygon class="df-head" points="650,182 636,190 650,198"/>
-      <rect class="df-box" x="20" y="130" width="230" height="120" rx="14"/>
-      <text class="df-lab" x="135" y="182" text-anchor="middle">ไฟล์ · Registry · Log</text>
-      <text class="df-sub" x="135" y="208" text-anchor="middle">ของ Windows เครื่องนี้</text>
-      <circle class="df-core" cx="450" cy="190" r="64"/>
-      <text class="df-lab" x="450" y="186" text-anchor="middle">สแกน</text>
-      <text class="df-sub" x="450" y="208" text-anchor="middle">ในเครื่องนี้</text>
-      <rect class="df-box" x="650" y="130" width="230" height="120" rx="14"/>
-      <text class="df-lab" x="765" y="182" text-anchor="middle">รายงานบนจอ</text>
-      <text class="df-sub" x="765" y="208" text-anchor="middle">แสดงบนจอนี้เท่านั้น</text>
-      <rect class="df-box" x="650" y="14" width="230" height="60" rx="14" stroke-dasharray="6 6"/>
-      <text class="df-lab" x="765" y="50" text-anchor="middle">อินเทอร์เน็ต</text>
-      <line class="df-x" x1="572" y1="42" x2="592" y2="68"/>
-      <line class="df-x" x1="592" y1="42" x2="572" y2="68"/>
-      <circle class="df-pkt df-pkt-1" r="5" opacity="0"><animateMotion dur="2.4s" repeatCount="indefinite" begin="0s"><mpath href="#flow-wire-a"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.15;.85;1" dur="2.4s" repeatCount="indefinite" begin="0s"/></circle>
-      <circle class="df-pkt df-pkt-1" r="5" opacity="0"><animateMotion dur="2.4s" repeatCount="indefinite" begin="0.8s"><mpath href="#flow-wire-a"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.15;.85;1" dur="2.4s" repeatCount="indefinite" begin="0.8s"/></circle>
-      <circle class="df-pkt df-pkt-1" r="5" opacity="0"><animateMotion dur="2.4s" repeatCount="indefinite" begin="1.6s"><mpath href="#flow-wire-a"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.15;.85;1" dur="2.4s" repeatCount="indefinite" begin="1.6s"/></circle>
-      <circle class="df-pkt df-pkt-2" r="5" opacity="0"><animateMotion dur="2.4s" repeatCount="indefinite" begin="0.4s"><mpath href="#flow-wire-b"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.15;.85;1" dur="2.4s" repeatCount="indefinite" begin="0.4s"/></circle>
-      <circle class="df-pkt df-pkt-2" r="5" opacity="0"><animateMotion dur="2.4s" repeatCount="indefinite" begin="1.2s"><mpath href="#flow-wire-b"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.15;.85;1" dur="2.4s" repeatCount="indefinite" begin="1.2s"/></circle>
-      <circle class="df-pkt df-pkt-x" r="5" opacity="0"><animateMotion dur="3.2s" repeatCount="indefinite" begin="0.6s" calcMode="linear" keyPoints="0;.64;.64" keyTimes="0;.55;1"><mpath href="#flow-wire-c"/></animateMotion><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;.1;.5;.62;1" dur="3.2s" repeatCount="indefinite" begin="0.6s"/></circle>
-    </svg>
-    <p>โค้ดของโปรแกรมไม่ส่งอะไรออกไปเลย เส้นประไปอินเทอร์เน็ตในภาพจึงถูกกั้น ส่วนรุ่นที่มีหน้าต่างใช้ Microsoft WebView2 ซึ่งเป็นส่วนหนึ่งของ Windows และอาจส่งข้อมูลวินิจฉัยของ Windows ตามการตั้งค่า Windows ของคุณ ถ้าไม่อยากให้มีส่วนนี้ ใช้รุ่นบรรทัดคำสั่ง (CLI) ซึ่งไม่ใช้ WebView2 รายละเอียดอยู่ใน <a href="https://github.com/aeterna/aeterna-rongroi/blob/dev/PRIVACY.md">PRIVACY.md</a></p>
   </section>
 
   <section>
-    <h2>รุ่น {{rongroi.version}} ตรวจอะไรบ้าง</h2>
-    <div class="table-scroll"><table>
-      <thead><tr><th>ตรวจอะไร</th><th>อธิบาย</th></tr></thead>
-      <tbody>
-        <tr><td>ตัว FiveM เอง</td><td>ไฟล์ของ FiveM เป็นของแท้ที่มีลายเซ็นไหม มีไฟล์เสริมอะไรอยู่ในโฟลเดอร์ และเล่นครั้งล่าสุดเมื่อไรเทียบกับเวลาที่โฟลเดอร์ถูกเขียน<small>ทั้ง Legacy และ GTA V Enhanced</small></td></tr>
-        <tr><td>โปรแกรมที่เคยรัน</td><td>สิ่งที่ Windows จำได้ว่าเพิ่งเปิดอะไรไป<small>Prefetch, BAM, PCA · ใช้เป็นข้อมูลประกอบ ไม่มี rule ตัดสินจากชื่อไฟล์อย่างเดียว</small></td></tr>
-        <tr><td>ร่องรอยการลบบันทึก</td><td>log ของ Windows ถูกล้าง หรือถูกตั้งค่าไม่ให้บันทึก</td></tr>
-        <tr><td>การป้องกันถูกปิด</td><td>Microsoft Defender ถูกปิด, Secure Boot, TPM, memory integrity และการตั้งค่าความปลอดภัยอื่นของ Windows</td></tr>
-        <tr><td>driver อันตราย</td><td>driver ที่มีช่องโหว่ซึ่งรู้กันอยู่แล้ว โปรโกงใช้ช่องโหว่นี้เจาะลึกเข้าไปใน Windows ได้<small>เทียบกับรายชื่อ LOLDrivers 1,847 ตัว</small></td></tr>
-        <tr><td>ไฟล์ที่ถูกลบหรือเปลี่ยนชื่อ</td><td>ในโฟลเดอร์ไฟล์เสริมของ FiveM</td></tr>
-        <tr><td>Windows ที่ถูกดัดแปลง</td><td>Windows ที่ถูกตัดระบบป้องกันออกมาก่อน เช่น Atlas, ReviOS<small>เจ้าของเครื่องมีสิทธิ์ใช้ Windows แบบไหนก็ได้ แถวนี้บอกแค่ว่าเป็นแบบไหน</small></td></tr>
-        <tr><td>การตั้งค่าอื่นๆ</td><td>โปรแกรมไม่มีลายเซ็นที่เปิดเองตอนเปิดเครื่อง และไฟล์ hosts ที่เปลี่ยนเส้นทางของ FiveM หรือ Rockstar</td></tr>
-        <tr><td>PowerShell</td><td>คำสั่งดาวน์โหลดบางอย่างแล้วรันไหม สั่งให้ Microsoft Defender มองข้ามไหม หรือล้าง log ไหม — เก็บเป็นชนิดของคำ ไม่เก็บตัวคำสั่ง<small>เฉพาะการสแกนแบบ Full เมื่อผู้เล่นยินยอม</small></td></tr>
-        <tr><td>ฮาร์ดแวร์และอุปกรณ์</td><td>อุปกรณ์ PCI ที่ Windows จำไว้ และตำแหน่ง PCI ที่ Windows เริ่มใช้งานในแต่ละครั้งที่เปิดเครื่อง เมาส์และคีย์บอร์ด และในการสแกนแบบ Full รวมอุปกรณ์ USB จอ และ Bluetooth — เก็บหมายเลขรุ่น ชนิด และเวลา ไม่มีหมายเลขซีเรียล ชื่อ หรือที่อยู่<span class="new">ใหม่</span><small>เห็นร่องรอยที่อุปกรณ์ทิ้งไว้ เช่น การ์ดที่ Windows เคยตั้งค่าแล้วตอนนี้หายไป ไม่ใช่ตัวโปร</small></td></tr>
-        <tr><td>ย้อนดูได้ไกลแค่ไหน</td><td>เพื่อไม่ให้ "ไม่เจอ" ถูกเข้าใจว่า "ไม่เคยเกิดขึ้น"</td></tr>
-      </tbody>
-    </table></div>
-    <p>รายละเอียดทุก rule: <a href="https://github.com/aeterna/aeterna-rongroi/blob/dev/docs/rules-reference.th.md">คู่มืออ้างอิง rule</a></p>
-  </section>
-
-  <section>
-    <h2>SS ผู้เล่นใน 5 ขั้น</h2>
-    <ol class="steps">
-      <li><strong>ให้ผู้เล่นโหลดเอง</strong>จาก<a href="https://github.com/aeterna/aeterna-rongroi/releases">หน้า Releases</a> ส่งลิงก์ให้ อย่าส่งไฟล์ให้เอง</li>
-      <li><strong>เช็คว่าเป็นไฟล์ของจริง</strong>เปิด Command Prompt (<code>cmd</code>) ในโฟลเดอร์ที่โหลดมา แล้วรัน <code>certutil -hashfile &lt;ชื่อไฟล์&gt; SHA256</code> เทียบกับไฟล์ <code>SHA256SUMS</code> ในหน้า release ถ้าไม่ตรงให้หยุด</li>
-      <li><strong>เปิดโหมด SS</strong>กด "ตรวจระหว่างแชร์หน้าจอ (โหมด SS)" แล้วผู้เล่นเป็นคนกดยินยอมเอง ผู้เล่นปฏิเสธได้ และถ้าปฏิเสธ โปรแกรมจะไม่อ่านอะไรเลย</li>
-      <li><strong>ดูหัวรายงาน</strong>ต้องขึ้นว่า build ทางการ ถ้าขึ้น UNOFFICIAL BUILD ผลใช้ไม่ได้</li>
-      <li><strong>อ่านผลทีละแถว</strong>และอ่านเรื่องปกติที่ทำให้เกิดผลแบบเดียวกันด้วย</li>
-    </ol>
-    <p>ขั้นตอนเต็มและวิธีอ่านทุกแถว: <a href="https://github.com/aeterna/aeterna-rongroi/blob/dev/docs/screenshare-guide.th.md">คู่มือตรวจเครื่องระหว่างแชร์หน้าจอ</a></p>
-  </section>
-
-  <section>
-    <h2>สิ่งที่ห้ามสรุป</h2>
-    <div class="table-scroll"><table>
-      <thead><tr><th>รายงานแสดง</th><th>ไม่ได้แปลว่า</th></tr></thead>
-      <tbody>
-        <tr><td>มีแถว "เจอ"</td><td>ผู้เล่นโกง</td></tr>
-        <tr><td>ไม่มีแถว "เจอ" เลย</td><td>เครื่องสะอาด</td></tr>
-        <tr><td>"ยังไม่ได้วัด"</td><td>ผู้เล่นซ่อนอะไรอยู่</td></tr>
-        <tr><td>แถวเรื่องการตั้งค่าเครื่อง</td><td>อะไรเกี่ยวกับตัวคน</td></tr>
-      </tbody>
-    </table></div>
+    <h2>ตรวจอะไรบ้าง</h2>
+    <ul class="checks">
+      <li><strong>ไฟล์ของ FiveM</strong> ปลั๊กอิน, ASI และลายเซ็นของไฟล์</li>
+      <li><strong>โปรแกรมที่เคยรัน</strong> จากที่ Windows จดไว้</li>
+      <li><strong>ร่องรอยที่ถูกลบ</strong> เช่น log ที่ถูกล้าง</li>
+      <li><strong>การตั้งค่าเครื่อง</strong> Secure Boot, TPM และข้อยกเว้นของ Defender</li>
+      <li><strong>driver อันตราย</strong> เทียบกับรายชื่อ LOLDrivers</li>
+      <li><strong>อุปกรณ์</strong> ที่ Windows จำไว้</li>
+    </ul>
+    <p><a href="https://github.com/aeterna/aeterna-rongroi/blob/dev/docs/rules-reference.th.md">ดูครบทุก rule</a></p>
     <p class="blind"><strong>โปรแกรมนี้มองไม่เห็น:</strong> โปรที่รันบนเครื่องที่สอง (DMA) — แสดงได้แค่ร่องรอยที่ฮาร์ดแวร์ทิ้งไว้บนเครื่องนี้ ไม่ใช่ตัวโปร — เมนูที่ซ่อนตัวจากการแชร์หน้าจอ และ Windows ที่ถูกแก้ให้หลอกโปรแกรมที่รันอยู่บนมัน</p>
+  </section>
+
+  <section class="use" id="games">
+    <div>
+      <h2>ใช้กับเกมไหนได้</h2>
+      <table>
+        <thead><tr><td></td><th scope="col">ตรวจไฟล์เกมในเครื่อง</th><th scope="col">รับรายงานเข้าเซิร์ฟ</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><a href="https://fivem.net/" rel="noopener">FiveM Legacy</a></th><td>ได้</td><td>ได้</td></tr>
+          <tr><th scope="row"><a href="https://fivem.net/" rel="noopener">FiveM Enhanced</a></th><td>ได้</td><td>ได้</td></tr>
+          <tr><th scope="row">เกมอื่น</th><td class="unchecked"><span class="mark mark-unmeasured" aria-hidden="true"></span>ยังไม่ได้ตรวจ</td><td>ยังไม่รองรับ</td></tr>
+        </tbody>
+      </table>
+      <p>เซิร์ฟรับรายงานได้ด้วยสคริปต์ฟรี <a href="https://aeterna.github.io/nakara-oss/?ref=rongroi">nakara_rongroi</a></p>
+    </div>
+    <aside class="lab" id="lab">
+      <h3>ห้องทดลอง SixM</h3>
+      <p>เราลองให้เซิร์ฟ VI:MP ในเครื่องเรารับรายงานจากผู้เล่นจำลอง เพื่อการศึกษาเท่านั้น ไม่มีให้ดาวน์โหลด</p>
+      <p>ตัวตรวจเครื่องไม่อ่านไฟล์ของ GTA VI เราไม่ใช้ไฟล์เกมหรือ client จริง และรอ GTA VI บน PC อย่างเป็นทางการจาก Rockstar Games</p>
+    </aside>
+  </section>
+
+  <section>
+    <h2>เริ่มใช้</h2>
+    <div class="cards">
+      <div><h3>เช็คเครื่องตัวเอง</h3><p>โหลด เช็ค hash แล้วกดสแกน ข้อมูลไม่ออกจากเครื่อง</p><a href="fivem-pc-check/">วิธีเช็คและอ่านผล</a></div>
+      <div><h3>SS ผู้เล่น</h3><p>ผู้เล่นโหลดเองและกดยินยอมเอง ปฏิเสธได้</p><a href="https://github.com/aeterna/aeterna-rongroi/blob/dev/docs/screenshare-guide.th.md">ขั้นตอนเต็ม 5 ขั้น</a></div>
+      <div data-pair><h3>ใช้คู่กับรายงานของเซิร์ฟ</h3><p>ถ้าเซิร์ฟยังไม่จดอะไร Nakara Guard ของเราเป็นตัวเลือกฟรี Guard ไม่ใช่ anticheat</p><a href="pc-check-vs-anticheat/">ใช้คู่กับ anticheat</a> · <a href="https://aeterna.github.io/nakara-oss/guard/?ref=rongroi">Nakara Guard</a></div>
+    </div>
   </section>
 
   <section>
@@ -305,10 +186,7 @@
       </ol>
       <p>ถ้าไม่มีปุ่ม Run anyway หรือขึ้นข้อความว่าบล็อกเลย แปลว่าเครื่องนี้ตั้งให้บล็อกแอปที่ Windows ยังไม่รู้จัก ให้ถามคนที่ดูแลเครื่อง อย่าปิด SmartScreen ทั้งเครื่อง</p>
       <p class="smartscreen-note">ภาพวาดประกอบ ไม่ใช่ภาพหน้าจอจริง</p></details>
-    <details><summary>ต้องใช้สิทธิ์ผู้ดูแลระบบ (admin) ไหม</summary><p>ไม่บังคับ สแกนได้โดยไม่มีสิทธิ์ admin แต่บางข้อจะขึ้นว่า "ยังไม่ได้วัด" และรายงานจะบอกจำนวนไว้</p></details>
     <details><summary>จับโปรได้ทุกตัวไหม</summary><p>ไม่ได้ โปรแกรมแสดงร่องรอยที่เหลืออยู่บนเครื่องเท่านั้น โปรบนเครื่องที่สอง (DMA) และเมนูที่ซ่อนจากการแชร์หน้าจอ จะมองไม่เห็น แสดงได้แค่ร่องรอยที่ฮาร์ดแวร์ทิ้งไว้บนเครื่องนี้ ไม่ใช่ตัวโปร</p></details>
-    <details><summary>บอกได้ไหมว่าเครื่องนี้สะอาด</summary><p>ไม่ได้ และจะไม่มีวันบอก การไม่เจออะไรไม่ได้แปลว่าไม่มีอะไร</p></details>
-    <details><summary>ใช้กับ Windows แบบไหนได้</summary><p>Windows 64 บิต (x64) การวัดที่บันทึกไว้ในโปรเจกต์ทำบน Windows 11</p></details>
     <details><summary>เจอวิธีหลบการตรวจ ควรแจ้งที่ไหน</summary><p>แจ้งแบบส่วนตัวตาม <a href="https://github.com/aeterna/aeterna-rongroi/blob/dev/SECURITY.md">SECURITY.md</a> อย่าโพสต์ในที่สาธารณะ</p></details>
     <p>ถามเพิ่มได้ที่ <a href="https://github.com/aeterna/aeterna-rongroi/discussions">GitHub Discussions</a></p>
   </section>
@@ -324,8 +202,6 @@
     <p>สคริปต์ FiveM ฟรีที่ตรวจได้ก่อนลงเซิร์ฟ รวมตัวต่อ Rongroi ฝั่งเซิร์ฟ (nakara_rongroi) → <a href="https://aeterna.github.io/nakara-oss/?ref=rongroi">nakara-oss</a></p>
   </div>
 </footer>
-<script src="flow.js" defer></script>
-<script src="compare.js" defer></script>
 <script src="motion.js" defer></script>
 <script type="module" src="slabs.js"></script>
 </body>

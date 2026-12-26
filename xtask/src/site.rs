@@ -853,16 +853,92 @@ mod tests {
         text.split_whitespace().collect::<Vec<_>>().join(" ")
     }
 
+    fn tag_with_value<'a>(text: &'a str, name: &str, value: &str) -> Result<&'a str, String> {
+        let mut found = opening_tags(text)
+            .into_iter()
+            .filter(|tag| attribute_value(tag, name).as_deref() == Some(value));
+        let tag = found
+            .next()
+            .ok_or_else(|| format!("no element has `{name}=\"{value}\"`"))?;
+        if found.next().is_some() {
+            return Err(format!("more than one element has `{name}=\"{value}\"`"));
+        }
+        Ok(tag)
+    }
+
+    fn tag_with_class<'a>(text: &'a str, class: &str) -> Result<&'a str, String> {
+        let mut found = opening_tags(text).into_iter().filter(|tag| {
+            attribute_value(tag, "class")
+                .is_some_and(|classes| classes.split_whitespace().any(|name| name == class))
+        });
+        let tag = found
+            .next()
+            .ok_or_else(|| format!("no element has class `{class}`"))?;
+        if found.next().is_some() {
+            return Err(format!("more than one element has class `{class}`"));
+        }
+        Ok(tag)
+    }
+
     /// The one element that carries `hook`, from its opening tag to the first `close` after it.
     fn element<'a>(page: &'a str, hook: &str, close: &str) -> Result<&'a str, String> {
         let tag = tag_with(page, hook)?;
+        element_from(page, tag, close)
+    }
+
+    /// The element starting at `start_tag`, through the first `close` after it.
+    fn element_from<'a>(page: &'a str, start_tag: &str, close: &str) -> Result<&'a str, String> {
         let start = page
-            .find(tag)
-            .ok_or_else(|| format!("`{hook}` is not in the page"))?;
+            .find(start_tag)
+            .ok_or_else(|| format!("`{start_tag}` is not in the page"))?;
         let end = page[start..]
             .find(close)
-            .ok_or_else(|| format!("the `{hook}` element never closes"))?;
+            .ok_or_else(|| format!("the `{start_tag}` element never closes"))?;
         Ok(&page[start..start + end + close.len()])
+    }
+
+    fn strip_tags(html: &str) -> String {
+        let mut out = String::new();
+        let mut rest = html;
+        while let Some(start) = rest.find('<') {
+            out.push_str(&rest[..start]);
+            let Some(end) = rest[start..].find('>') else {
+                return out;
+            };
+            rest = &rest[start + end + 1..];
+        }
+        out.push_str(rest);
+        out
+    }
+
+    /// Every `<a>...</a>` in `html`: its opening tag and its text without tags.
+    fn anchors(html: &str) -> Vec<(String, String)> {
+        let mut found = Vec::new();
+        let mut rest = html;
+        while let Some(start) = rest.find("<a") {
+            let after = &rest[start..];
+            let boundary = after
+                .as_bytes()
+                .get(2)
+                .is_some_and(|byte| byte.is_ascii_whitespace() || *byte == b'>');
+            if !boundary {
+                rest = &after[2..];
+                continue;
+            }
+            let Some(open_end) = after.find('>') else {
+                break;
+            };
+            let body = &after[open_end + 1..];
+            let Some(close) = body.find("</a>") else {
+                break;
+            };
+            found.push((
+                after[..=open_end].to_owned(),
+                squash(&strip_tags(&body[..close])),
+            ));
+            rest = &body[close + 4..];
+        }
+        found
     }
 
     fn slabs_figure(page: &str) -> Result<&str, String> {
@@ -995,19 +1071,16 @@ mod tests {
         Ok(())
     }
 
-    /// g1: the section about the server's own reports names the free option, says what it is not, and marks
-    /// its two rows of times as an example.
-    fn check_pair(page: &str, not_an_anticheat: &str, example: &str) -> Result<(), String> {
-        let section = element(page, "data-pair", "</section>")?;
-        for words in ["Nakara Guard", not_an_anticheat, example] {
-            if !squash(section).contains(words) {
-                return Err(format!("the section does not say `{words}`"));
+    /// g1: the small card about pairing with the server's own reports names the free option and says what
+    /// it is not.
+    fn check_pair(page: &str, not_an_anticheat: &str) -> Result<(), String> {
+        let card = element(page, "data-pair", "</div>")?;
+        for words in ["Nakara Guard", not_an_anticheat] {
+            if !squash(card).contains(words) {
+                return Err(format!("the card does not say `{words}`"));
             }
         }
-        if attr_values(section, "datetime").len() != 4 {
-            return Err("the section does not have four events".to_owned());
-        }
-        check_words(section)
+        check_words(card)
     }
 
     #[test]
@@ -1088,24 +1161,87 @@ mod tests {
 
     #[test]
     fn each_page_says_to_read_the_report_beside_the_servers_own() {
-        for (page, not_an_anticheat, example) in [
-            (PAGES[0], "Guard ไม่ใช่ anticheat", "ข้อมูลตัวอย่าง"),
-            (PAGES[1], "It is not an anti-cheat", "Example data"),
+        for (page, not_an_anticheat) in [
+            (PAGES[0], "Guard ไม่ใช่ anticheat"),
+            (PAGES[1], "It is not an anti-cheat"),
         ] {
-            check_pair(&read(page), not_an_anticheat, example)
+            check_pair(&read(page), not_an_anticheat)
                 .unwrap_or_else(|reason| panic!("{page}: {reason}"));
         }
-        let places = |page: &str| {
+    }
+
+    #[test]
+    fn both_pages_name_the_games_and_keep_sixm_in_the_lab() {
+        for (page, other_games, study_only, other_row) in [
+            (PAGES[0], "เกมอื่น", "เพื่อการศึกษาเท่านั้น", "ยังไม่ได้ตรวจ"),
+            (PAGES[1], "Other games", "for study only", "Not checked"),
+        ] {
             let text = read(page);
-            let section = element(&text, "data-pair", "</section>")
-                .unwrap()
-                .to_owned();
-            (
-                attr_values(&section, "datetime"),
-                attr_values(&section, "style"),
-            )
-        };
-        assert_eq!(places(PAGES[0]), places(PAGES[1]));
+            let games_tag =
+                tag_with_class(&text, "games").unwrap_or_else(|reason| panic!("{page}: {reason}"));
+            let games = element_from(&text, games_tag, "</div>")
+                .unwrap_or_else(|reason| panic!("{page}: {reason}"));
+            let links = anchors(games);
+            for label in ["Legacy", "Enhanced"] {
+                let Some((tag, _)) = links.iter().find(|(_, text)| text == label) else {
+                    panic!("{page}: no `{label}` link in the games element");
+                };
+                assert_eq!(
+                    attribute_value(tag, "href").as_deref(),
+                    Some("https://fivem.net/"),
+                    "{page}: the `{label}` link does not point to FiveM"
+                );
+                assert_eq!(
+                    attribute_value(tag, "rel").as_deref(),
+                    Some("noopener"),
+                    "{page}: the `{label}` link has no rel=noopener"
+                );
+            }
+            let Some((sixm_tag, _)) = links
+                .iter()
+                .find(|(_, text)| text.contains("SixM") && text.contains("VI:MP"))
+            else {
+                panic!("{page}: no SixM group link in the games element");
+            };
+            assert_eq!(
+                attribute_value(sixm_tag, "href").as_deref(),
+                Some("#lab"),
+                "{page}: the SixM group does not link to the lab"
+            );
+            let lab_tag = tag_with_value(&text, "id", "lab")
+                .unwrap_or_else(|reason| panic!("{page}: {reason}"));
+            let lab = element_from(&text, lab_tag, "</aside>")
+                .unwrap_or_else(|reason| panic!("{page}: {reason}"));
+            assert!(
+                squash(lab).contains(study_only),
+                "{page}: the lab does not say `{study_only}`"
+            );
+            for href in attr_values(&text, "href") {
+                let lower = href.to_lowercase();
+                for banned in ["vi:mp", "vi-mp", "vimp", "sixm"] {
+                    assert!(
+                        !lower.contains(banned),
+                        "{page}: href `{href}` points to a VI:MP host or repository"
+                    );
+                }
+            }
+            let games_tag = tag_with_value(&text, "id", "games")
+                .unwrap_or_else(|reason| panic!("{page}: {reason}"));
+            let section = element_from(&text, games_tag, "</section>")
+                .unwrap_or_else(|reason| panic!("{page}: {reason}"));
+            let table = element_from(section, "<table>", "</table>")
+                .unwrap_or_else(|reason| panic!("{page}: {reason}"));
+            let row = table
+                .split("<tr")
+                .skip(1)
+                .map(|row| &row[..row.find("</tr>").unwrap_or(row.len())])
+                .find(|row| squash(row).contains(other_games))
+                .unwrap_or_else(|| panic!("{page}: no row for other games"));
+            assert!(
+                squash(row).contains(other_row),
+                "{page}: the row for other games does not say `{other_row}`"
+            );
+        }
     }
 
     #[test]
@@ -1163,7 +1299,12 @@ mod tests {
         );
         assert!(check_script_header("// x").is_err());
         let silent = page.replacen("It is not an anti-cheat", "It is", 1);
-        assert!(check_pair(&silent, "It is not an anti-cheat", "Example data").is_err());
+        assert_ne!(
+            silent, page,
+            "the card no longer carries the words to remove"
+        );
+        let reason = check_pair(&silent, "It is not an anti-cheat").unwrap_err();
+        assert!(reason.contains("It is not an anti-cheat"), "{reason}");
     }
 
     #[test]
