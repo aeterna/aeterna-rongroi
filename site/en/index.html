@@ -2,7 +2,7 @@
 <!-- SPDX-FileCopyrightText: 2026 aeterna-rongroi contributors -->
 <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
 <!-- Part of aeterna-rongroi, a cheat-detection tool. Using it to evade detection is out of scope — see AGENTS.md. -->
-<!-- The English landing page. Four local scripts (slabs.js for the time slabs, flow.js for the data-flow diagram, compare.js for the comparison, motion.js for the cards and the two reports); no tracker, nothing loaded from another host. Update the version on each release. -->
+<!-- The English landing page. Two local scripts (slabs.js for the time slabs, motion.js for the cards); no tracker, nothing loaded from another host. Update the version on each release. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -52,10 +52,7 @@
       { "@type": "Question", "name": "Is it free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. It is open source under GPL-3.0-or-later; the rules are CC-BY-SA-4.0." } },
       { "@type": "Question", "name": "Does it send anything from my PC?", "acceptedAnswer": { "@type": "Answer", "text": "The program's own code sends nothing. The window version uses Microsoft WebView2, a Windows component that may send Windows diagnostic data according to your Windows settings. The command-line (CLI) version does not use WebView2. Details: <a href=\"https://github.com/aeterna/aeterna-rongroi/blob/dev/PRIVACY.md\">PRIVACY.md</a>" } },
       { "@type": "Question", "name": "Why does Windows warn when I open it?", "acceptedAnswer": { "@type": "Answer", "text": "Releases are not code-signed yet, so Windows does not know the publisher. Always check the hash first (step 2). If it matches, select More info, then Run anyway. If there is no Run anyway button, ask whoever looks after the PC, and do not turn SmartScreen off for the whole PC." } },
-      { "@type": "Question", "name": "Does it need administrator rights?", "acceptedAnswer": { "@type": "Answer", "text": "No. It scans without them, but some checks then read \"not measured\", and the report says how many." } },
       { "@type": "Question", "name": "Does it catch every cheat?", "acceptedAnswer": { "@type": "Answer", "text": "No. It shows the traces left on the PC. Cheats on a second PC (DMA) and menus hidden from screen capture are out of its sight. It can show traces the hardware leaves on this PC, never the cheat itself." } },
-      { "@type": "Question", "name": "Can it tell me a PC is clean?", "acceptedAnswer": { "@type": "Answer", "text": "No, and it never will. Finding nothing does not mean there is nothing." } },
-      { "@type": "Question", "name": "Which Windows does it run on?", "acceptedAnswer": { "@type": "Answer", "text": "64-bit Windows (x64). The measurements recorded in the project were made on Windows 11." } },
       { "@type": "Question", "name": "I found a way around a check. Where do I report it?", "acceptedAnswer": { "@type": "Answer", "text": "Privately, as <a href=\"https://github.com/aeterna/aeterna-rongroi/blob/dev/SECURITY.md\">SECURITY.md</a> describes. Please do not post it publicly." } }
     ]
   }
@@ -73,6 +70,8 @@
 </header>
 
 <main class="wrap">
+  <div class="games"><span class="games-group"><b>FiveM</b><a href="https://fivem.net/" rel="noopener">Legacy</a><a href="https://fivem.net/" rel="noopener">Enhanced</a></span><a class="games-group games-lab" href="#lab"><b>SixM</b><span>VI:MP</span><em>lab, for study only</em></a></div>
+
   <div class="hero">
     <h1><span class="phrase">A free FiveM PC check.</span> <span class="phrase">It shows evidence.</span> <span class="phrase">A person decides.</span></h1>
     <div class="hero-side">
@@ -115,180 +114,62 @@
     </div>
   </figure>
 
-  <p class="lead">aeterna-rongroi looks for the traces cheats leave on a Windows PC, and for settings that make cheating easier, then shows them as evidence.
-    <strong>It never tells you a PC is "clean".</strong></p>
-
   <p class="note">
     <svg class="icon icon-alert" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
     <span><strong>Pre-alpha.</strong> Most rules have not yet been checked against enough real PCs. Do not ban anyone because of what this tool shows, or clear anyone because of it.</span>
   </p>
 
   <section>
-    <h2>How it differs from other PC checkers</h2>
-    <ul class="ledger">
-      <li><h3>Sends nothing anywhere</h3><p>The program's code has no network access, and CI fails the build if someone adds it. No screenshots, no browser history, no remote access.</p></li>
-      <li><h3>Open to inspection</h3><p>Every rule and every check is on GitHub. Anyone can read what it looks for, and which ordinary things produce the same result.</p></li>
-      <li><h3>Evidence, not a verdict</h3><p>No score, no pass or fail. A person decides, with the report as one piece of evidence.</p></li>
-    </ul>
-  </section>
-
-  <section class="compare" data-compare data-label-group="Choose a view" data-label-rr="rongroi" data-label-gen="Made-up picture: a generic tool" aria-labelledby="cmp-h">
-    <h2 id="cmp-h">A score and a verdict, or three states of evidence</h2>
-    <p class="lead">A made-up picture of a tool that gives a score and then a verdict (naming no product), beside rongroi's way: three states of evidence.</p>
-    <div class="cmp">
-      <div class="panels" id="cmp-panels">
-        <section id="cmp-rr" aria-label="rongroi: found, not found, not measured">
-          <div class="three">
-            <div class="st f">
-              <svg viewBox="0 0 48 48" aria-hidden="true"><rect class="sh" x="12" y="12" width="24" height="24" rx="5"/></svg>
-              <h3>Found</h3>
-              <p>A trace was found, with the evidence and where it came from.</p>
-            </div>
-            <div class="st n">
-              <svg viewBox="0 0 48 48" aria-hidden="true"><circle class="sh" cx="24" cy="24" r="10" transform="rotate(-90 24 24)"/></svg>
-              <h3>Not found</h3>
-              <p>Nothing was found, and the report says how far back that source can see.</p>
-            </div>
-            <div class="st u">
-              <svg viewBox="0 0 48 48" aria-hidden="true"><circle class="sh" cx="24" cy="24" r="10"/></svg>
-              <h3>Not measured</h3>
-              <p>The check could not run, with the reason — for example, it needed administrator rights.</p>
-            </div>
-          </div>
-        </section>
-        <section id="cmp-gen" aria-label="Made-up picture: a score and then a verdict">
-          <div class="score">
-            <p class="note">A made-up picture of a generic tool, not rongroi · rongroi gives no score and no verdict</p>
-            <span class="tag">Overall risk (made-up example)</span>
-            <div class="big" id="cmp-big">87</div>
-            <div class="meter" aria-hidden="true"><i></i></div>
-            <div class="stamp">Verdict: fail</div>
-          </div>
-        </section>
-      </div>
+    <h2>Three results, no score</h2>
+    <div class="cards">
+      <div><span class="mark mark-found" aria-hidden="true"></span><h3>Found</h3><p>A trace, with its source. <strong>It does not mean the player cheated.</strong></p></div>
+      <div><span class="mark mark-not-found" aria-hidden="true"></span><h3>Not found</h3><p>Says how far back it could look. <strong>It does not mean the PC is clean.</strong></p></div>
+      <div><span class="mark mark-unmeasured" aria-hidden="true"></span><h3>Not measured</h3><p>Says why it could not look. <strong>It does not mean the player is hiding something.</strong></p></div>
     </div>
-  </section>
-
-  <section>
-    <h2>Every result is one of three</h2>
-    <div class="states">
-      <div class="state found"><span class="mark mark-found" aria-hidden="true"></span><strong>Found</strong><span>A trace was found. The evidence is shown, with where it came from.</span></div>
-      <div class="state not-found"><span class="mark mark-not-found" aria-hidden="true"></span><strong>Not found</strong><span>Nothing was found, and the report says how far back that source can see — for example, "this log only keeps the last few days".</span></div>
-      <div class="state unmeasured"><span class="mark mark-unmeasured" aria-hidden="true"></span><strong>Not measured</strong><span>The check could not run, with the reason — for example, "needs administrator rights".</span></div>
-    </div>
-  </section>
-
-  <!-- Two example reports on one line of hours. The words and times are all written here; motion.js only
-       lets the events rise once. -->
-  <section class="pair" data-pair>
-    <h2>Use it with your server's reports</h2>
-    <p class="lead">Rongroi sees what is left on a player's PC. Your server sees what happened in the game. Put the times of both side by side and let your staff decide. Never ban anyone on one of them alone.</p>
-    <p class="slabs-tag">Example data</p>
-    <div class="pair-lanes">
-      <div class="pair-lane">
-        <h3>Server report<small>What happened in the game</small></h3>
-        <ol>
-          <li style="--x: 36.7%"><time datetime="21:42">21:42</time> <code>g17a</code> amount: max 10</li>
-          <li style="--x: 75%"><time datetime="22:05">22:05</time> Player left</li>
-        </ol>
-      </div>
-      <div class="pair-lane pair-lane-pc">
-        <h3>Rongroi report<small>Traces on the player's PC</small></h3>
-        <ol>
-          <li style="--x: 18.3%"><time datetime="21:31">21:31</time> loader.exe ran</li>
-          <li style="--x: 63.3%"><time datetime="21:58">21:58</time> File deleted</li>
-        </ol>
-      </div>
-      <p class="pair-hours" aria-hidden="true"><span>21:20</span><span>21:50</span><span>22:20</span></p>
-    </div>
-    <div class="pair-free">
-      <div>
-        <h3>Does your server record nothing yet?</h3>
-        <p>Try our Nakara Guard, free (MIT). It checks the events you register with it before your code runs, and records each stop with a reason and a code. It is not an anti-cheat, and the two programs do not exchange data.</p>
-      </div>
-      <a class="btn secondary" href="https://aeterna.github.io/nakara-oss/en/guard/?ref=rongroi">See Nakara Guard</a>
-    </div>
-  </section>
-
   <p class="decides">It ends here: no score, no pass or fail. A person decides.</p>
-
-  <section class="dataflow">
-    <h2>Data stays on this PC</h2>
-    <p>Dots travel along the wires, from Windows' files to the scanner and on to the report on screen. The dashed wire to the internet is blocked by a barrier mark; the dot that reaches it fades out.</p>
-    <svg id="flow-svg" viewBox="0 0 900 310" role="img" aria-label="Data from Windows' files flows to the scanner on this PC and then to the report on screen; the dashed wire to the internet is blocked">
-      <path id="flow-wire-a" class="df-wire" d="M250 190 L386 190"/>
-      <path id="flow-wire-b" class="df-wire" d="M514 190 L650 190"/>
-      <path id="flow-wire-c" class="df-wire df-wire-no" d="M492 142 C540 70 580 44 650 44"/>
-      <polygon class="df-head" points="386,182 400,190 386,198"/>
-      <polygon class="df-head" points="650,182 636,190 650,198"/>
-      <rect class="df-box" x="20" y="130" width="230" height="120" rx="14"/>
-      <text class="df-lab" x="135" y="182" text-anchor="middle">Files · Registry · Logs</text>
-      <text class="df-sub" x="135" y="208" text-anchor="middle">on this Windows PC</text>
-      <circle class="df-core" cx="450" cy="190" r="64"/>
-      <text class="df-lab" x="450" y="186" text-anchor="middle">Scan</text>
-      <text class="df-sub" x="450" y="208" text-anchor="middle">on this PC</text>
-      <rect class="df-box" x="650" y="130" width="230" height="120" rx="14"/>
-      <text class="df-lab" x="765" y="182" text-anchor="middle">Report on screen</text>
-      <text class="df-sub" x="765" y="208" text-anchor="middle">shown on this screen only</text>
-      <rect class="df-box" x="650" y="14" width="230" height="60" rx="14" stroke-dasharray="6 6"/>
-      <text class="df-lab" x="765" y="50" text-anchor="middle">Internet</text>
-      <line class="df-x" x1="572" y1="42" x2="592" y2="68"/>
-      <line class="df-x" x1="592" y1="42" x2="572" y2="68"/>
-      <circle class="df-pkt df-pkt-1" r="5" opacity="0"><animateMotion dur="2.4s" repeatCount="indefinite" begin="0s"><mpath href="#flow-wire-a"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.15;.85;1" dur="2.4s" repeatCount="indefinite" begin="0s"/></circle>
-      <circle class="df-pkt df-pkt-1" r="5" opacity="0"><animateMotion dur="2.4s" repeatCount="indefinite" begin="0.8s"><mpath href="#flow-wire-a"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.15;.85;1" dur="2.4s" repeatCount="indefinite" begin="0.8s"/></circle>
-      <circle class="df-pkt df-pkt-1" r="5" opacity="0"><animateMotion dur="2.4s" repeatCount="indefinite" begin="1.6s"><mpath href="#flow-wire-a"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.15;.85;1" dur="2.4s" repeatCount="indefinite" begin="1.6s"/></circle>
-      <circle class="df-pkt df-pkt-2" r="5" opacity="0"><animateMotion dur="2.4s" repeatCount="indefinite" begin="0.4s"><mpath href="#flow-wire-b"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.15;.85;1" dur="2.4s" repeatCount="indefinite" begin="0.4s"/></circle>
-      <circle class="df-pkt df-pkt-2" r="5" opacity="0"><animateMotion dur="2.4s" repeatCount="indefinite" begin="1.2s"><mpath href="#flow-wire-b"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.15;.85;1" dur="2.4s" repeatCount="indefinite" begin="1.2s"/></circle>
-      <circle class="df-pkt df-pkt-x" r="5" opacity="0"><animateMotion dur="3.2s" repeatCount="indefinite" begin="0.6s" calcMode="linear" keyPoints="0;.64;.64" keyTimes="0;.55;1"><mpath href="#flow-wire-c"/></animateMotion><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;.1;.5;.62;1" dur="3.2s" repeatCount="indefinite" begin="0.6s"/></circle>
-    </svg>
-    <p>The program's own code sends nothing, so the dashed wire to the internet is blocked. The window version uses Microsoft WebView2, a Windows component that may send Windows diagnostic data according to your Windows settings; if you want no part of that, use the command-line (CLI) version, which does not use WebView2. Details: <a href="https://github.com/aeterna/aeterna-rongroi/blob/dev/PRIVACY.md">PRIVACY.md</a></p>
   </section>
 
   <section>
-    <h2>What {{rongroi.version}} checks</h2>
-    <div class="table-scroll"><table>
-      <thead><tr><th>What</th><th>In plain words</th></tr></thead>
-      <tbody>
-        <tr><td>FiveM itself</td><td>Whether FiveM's files are the real, signed ones, what add-on files sit in its folders, and when FiveM was last played beside when its folders were last written<small>Both Legacy and GTA V Enhanced</small></td></tr>
-        <tr><td>Programs that ran</td><td>What Windows remembers running recently<small>Prefetch, BAM, PCA · context only: no rule judges a program by its file name alone</small></td></tr>
-        <tr><td>Wiped records</td><td>Windows' own logs cleared, or set so they cannot record</td></tr>
-        <tr><td>Protection switched off</td><td>Microsoft Defender switched off, Secure Boot, TPM, memory integrity and other Windows security settings</td></tr>
-        <tr><td>Risky drivers</td><td>Drivers with known security holes, which a cheat can abuse to get deep into Windows<small>Compared with 1,847 LOLDrivers entries</small></td></tr>
-        <tr><td>Deleted or renamed files</td><td>In FiveM's add-on folders</td></tr>
-        <tr><td>Modified Windows</td><td>Windows versions that come with protections removed, such as Atlas or ReviOS<small>A person may run whatever Windows they like; this row only says which one it is</small></td></tr>
-        <tr><td>Other settings</td><td>Unsigned programs that start by themselves, and a hosts file that redirects FiveM or Rockstar</td></tr>
-        <tr><td>PowerShell</td><td>Whether a command downloaded something and ran it, told Microsoft Defender to look away, or cleared a log — kept as kinds of words, never the command<small>Full scan only, with the player's agreement</small></td></tr>
-        <tr><td>Hardware and devices</td><td>The PCI devices Windows remembers and which PCI positions it started at each start of Windows, mice and keyboards, and in a full scan USB devices, displays and Bluetooth devices — model numbers, type and times, never a serial number, name or address<span class="new">NEW</span><small>Traces a device leaves, such as a card Windows set up that is gone now — not the cheat itself</small></td></tr>
-        <tr><td>How far back it can see</td><td>So that "not found" is never read as "never happened"</td></tr>
-      </tbody>
-    </table></div>
-    <p>Every rule in detail: the <a href="https://github.com/aeterna/aeterna-rongroi/blob/dev/docs/rules-reference.md">rule reference</a></p>
-  </section>
-
-  <section>
-    <h2>A screenshare in five steps</h2>
-    <ol class="steps">
-      <li><strong>The player downloads it</strong>from the <a href="https://github.com/aeterna/aeterna-rongroi/releases">Releases page</a>. Send the link, never the file.</li>
-      <li><strong>Check that it is the real file</strong>In Command Prompt (<code>cmd</code>), in the download folder, run <code>certutil -hashfile &lt;file name&gt; SHA256</code> and compare it with <code>SHA256SUMS</code> on the release page. If it does not match, stop.</li>
-      <li><strong>Open SS mode</strong>Click "Screenshare check (SS mode)". The player agrees, or refuses; if they refuse, nothing is read.</li>
-      <li><strong>Check the header</strong>It must say official build. If it says UNOFFICIAL BUILD, do not rely on the result.</li>
-      <li><strong>Read the results row by row</strong>together with the ordinary causes of each.</li>
-    </ol>
-    <p>The full steps and how to read every row: the <a href="https://github.com/aeterna/aeterna-rongroi/blob/dev/docs/screenshare-guide.md">screenshare guide</a></p>
-  </section>
-
-  <section>
-    <h2>What not to conclude</h2>
-    <div class="table-scroll"><table>
-      <thead><tr><th>The report shows</th><th>It does not mean</th></tr></thead>
-      <tbody>
-        <tr><td>A "found" row</td><td>The player cheated</td></tr>
-        <tr><td>No "found" row at all</td><td>The PC is clean</td></tr>
-        <tr><td>"Not measured"</td><td>The player is hiding something</td></tr>
-        <tr><td>A machine-setting row</td><td>Anything about the person</td></tr>
-      </tbody>
-    </table></div>
+    <h2>What it checks</h2>
+    <ul class="checks">
+      <li><strong>FiveM files</strong> plugins, ASI files and their signatures</li>
+      <li><strong>Programs that ran</strong> from what Windows wrote down</li>
+      <li><strong>Traces that were removed</strong> such as a cleared log</li>
+      <li><strong>PC settings</strong> Secure Boot, TPM and Defender exclusions</li>
+      <li><strong>Dangerous drivers</strong> compared with the LOLDrivers list</li>
+      <li><strong>Devices</strong> that Windows remembers</li>
+    </ul>
+    <p><a href="https://github.com/aeterna/aeterna-rongroi/blob/dev/docs/rules-reference.md">See every rule</a></p>
     <p class="blind"><strong>It cannot see:</strong> cheats running on a second PC (DMA) — only traces the hardware leaves on this PC, such as a card Windows set up and no longer sees — menus hidden from screen capture, or a Windows modified to fool the programs running on it.</p>
+  </section>
+
+  <section class="use" id="games">
+    <div>
+      <h2>Which games it works with</h2>
+      <table>
+        <thead><tr><td></td><th scope="col">Checks game files on the PC</th><th scope="col">Server receives reports</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><a href="https://fivem.net/" rel="noopener">FiveM Legacy</a></th><td>Yes</td><td>Yes</td></tr>
+          <tr><th scope="row"><a href="https://fivem.net/" rel="noopener">FiveM Enhanced</a></th><td>Yes</td><td>Yes</td></tr>
+          <tr><th scope="row">Other games</th><td class="unchecked"><span class="mark mark-unmeasured" aria-hidden="true"></span>Not checked</td><td>Not supported yet</td></tr>
+        </tbody>
+      </table>
+      <p>A server receives reports with our free script, <a href="https://aeterna.github.io/nakara-oss/en/?ref=rongroi">nakara_rongroi</a></p>
+    </div>
+    <aside class="lab" id="lab">
+      <h3>SixM lab</h3>
+      <p>We let a VI:MP server on our own PC receive reports from mock players. It is for study only, and there is nothing to download.</p>
+      <p>The PC check does not read GTA VI files. We use no game files and no real client, and we are waiting for the official GTA VI on PC from Rockstar Games.</p>
+    </aside>
+  </section>
+
+  <section>
+    <h2>Start here</h2>
+    <div class="cards">
+      <div><h3>Check your own PC</h3><p>Download it, check the hash and scan. Nothing leaves your PC.</p><a href="fivem-ss-player/">A guide for players</a></div>
+      <div><h3>Screenshare a player</h3><p>The player downloads it and agrees to the check, or says no.</p><a href="https://github.com/aeterna/aeterna-rongroi/blob/dev/docs/screenshare-guide.md">All five steps</a></div>
+      <div data-pair><h3>Read it beside your server's reports</h3><p>If your server records nothing yet, our Nakara Guard is a free option. It is not an anti-cheat.</p><a href="pc-check-vs-anticheat/">Use it with an anticheat</a> · <a href="https://aeterna.github.io/nakara-oss/en/guard/?ref=rongroi">Nakara Guard</a></div>
+    </div>
   </section>
 
   <section>
@@ -304,10 +185,7 @@
       </ol>
       <p>If there is no Run anyway button, or Windows says the app was blocked, this PC is set to block apps it does not know. Ask whoever looks after the PC, and do not turn SmartScreen off for the whole PC.</p>
       <p class="smartscreen-note">The pictures are drawings, not screenshots.</p></details>
-    <details><summary>Does it need administrator rights?</summary><p>No. It scans without them, but some checks then read "not measured", and the report says how many.</p></details>
     <details><summary>Does it catch every cheat?</summary><p>No. It shows the traces left on the PC. Cheats on a second PC (DMA) and menus hidden from screen capture are out of its sight. It can show traces the hardware leaves on this PC, never the cheat itself.</p></details>
-    <details><summary>Can it tell me a PC is clean?</summary><p>No, and it never will. Finding nothing does not mean there is nothing.</p></details>
-    <details><summary>Which Windows does it run on?</summary><p>64-bit Windows (x64). The measurements recorded in the project were made on Windows 11.</p></details>
     <details><summary>I found a way around a check. Where do I report it?</summary><p>Privately, as <a href="https://github.com/aeterna/aeterna-rongroi/blob/dev/SECURITY.md">SECURITY.md</a> describes. Please do not post it publicly.</p></details>
     <p>More questions: <a href="https://github.com/aeterna/aeterna-rongroi/discussions">GitHub Discussions</a></p>
   </section>
@@ -323,8 +201,6 @@
     <p>Free FiveM scripts you can audit before they reach your server, including the Rongroi server kit (nakara_rongroi) → <a href="https://aeterna.github.io/nakara-oss/?ref=rongroi">nakara-oss</a></p>
   </div>
 </footer>
-<script src="../flow.js" defer></script>
-<script src="../compare.js" defer></script>
 <script src="../motion.js" defer></script>
 <script type="module" src="../slabs.js"></script>
 </body>

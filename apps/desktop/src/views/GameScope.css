@@ -1,0 +1,61 @@
+/* SPDX-FileCopyrightText: 2026 aeterna-rongroi contributors */
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+/* Part of aeterna-rongroi, a cheat-detection tool. Using it to evade detection is out of scope — see AGENTS.md. */
+
+/* The game-scope note: an unmeasured mark beside the scope of the scan, sized to fit a 360px window. */
+.game-scope {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+  box-sizing: border-box;
+  min-width: 0;
+  padding: 16px 20px;
+  border: 2px dashed var(--unmeasured-line);
+  border-radius: 14px;
+  background: var(--unmeasured-ground);
+}
+
+.game-scope .mark-unmeasured {
+  margin-top: 0.35em;
+}
+
+.game-scope-body {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.game-scope-title {
+  margin: 0;
+  font-family: var(--display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--unmeasured);
+  overflow-wrap: anywhere;
+}
+
+.game-scope-text {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.game-scope-more {
+  min-width: 0;
+}
+
+.game-scope-more summary {
+  color: var(--blue);
+  overflow-wrap: anywhere;
+}
+
+.game-scope-more summary:focus-visible {
+  outline: 3px solid #0869b066;
+  outline-offset: 2px;
+}
+
+.game-scope-more p {
+  margin: 8px 0 0;
+  overflow-wrap: anywhere;
+}

@@ -625,5 +625,11 @@
   "ask": {
     "title": "Is there a row you are unsure about, or think is wrong?",
     "body": "Ask or tell us on this GitHub page. The page is public: do not post the whole report. The rule's name and the program you think caused it are enough."
+  },
+  "game_scope": {
+    "title": "Game files: FiveM only",
+    "body": "Other games on this PC were not checked, so \"Not found\" does not cover them.",
+    "more": "What about SixM and GTA VI?",
+    "more_text": "SixM and GTA VI are in our lab, for study only. This version does not read their files. We are waiting for the official GTA VI on PC."
   }
 }

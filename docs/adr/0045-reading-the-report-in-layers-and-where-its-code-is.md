@@ -252,3 +252,20 @@ was found stands on the slab at its date. A short slab ends in plain sight, so "
   that it is not an anti-cheat and that it covers only the events registered through it, and never that the
   two programs exchange data. The window and the CLI say only to compare with the server's reports, and name no
   product.
+
+## Amendment (2026-12-26) — which game's files were checked, and a shorter landing page
+
+Owner decision of 2026-12-26, on an interactive mockup.
+
+- **The report names the game.** `fivem_dir` and `fivem_servers` read FiveM's folders only. On a made-up PC
+  with a file in another client's `mods` folder, the report did not name the file and eight `fivem_dir` rules
+  said "not found": true for FiveM, and easy to read as covering the other game. The window now says "Game
+  files: FiveM only" above the counts, in both views and both modes, with the not-measured colours and mark.
+  The Server Kit says the same above a received case. The words are fixed; they do not depend on the report.
+- **SixM and GTA VI stay in the lab.** The note and the site say they are for study only, that this program
+  does not read their files, and that we wait for the official GTA VI on PC. The site links to no GTA VI
+  multiplayer project, and a test keeps it so. A collector for another game needs its own ADR.
+- **The landing page is about half as long.** The score comparison, the data-flow figure and the section with
+  two rows of times go. Reading the report beside the server's own reports, Nakara Guard included, is one card.
+  Framework logos are not shown: the page loads nothing from another host.
+- **Not covered:** the CLI's text output, a saved record and Rongroi Connect do not carry the note yet.
