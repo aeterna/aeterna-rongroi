@@ -1345,6 +1345,55 @@ mod tests {
         ("7915515", "Server Supporter", "$19.99"),
     ];
 
+    /// One pack's button and card: its id, type, disabled state, aria-label, h3 name and price.
+    fn check_support_pack(page: &str, text: &str, button: &str, id: &str, name: &str, price: &str) {
+        assert_eq!(
+            attribute_value(button, "data-pack").as_deref(),
+            Some(id),
+            "{page}"
+        );
+        assert_eq!(
+            attribute_value(button, "type").as_deref(),
+            Some("button"),
+            "{page}: pack {id} is not type=button"
+        );
+        assert!(
+            has_attribute(button, "disabled"),
+            "{page}: pack {id} button is enabled"
+        );
+        assert!(
+            attribute_value(button, "aria-label")
+                .is_some_and(|label| label.contains(name) && label.contains(price)),
+            "{page}: pack {id} aria-label does not name its pack and price"
+        );
+        let button_at = text
+            .find(button)
+            .unwrap_or_else(|| panic!("{page}: pack {id} button is not in the page"));
+        let before = &text[..button_at];
+        let h3_at = before
+            .rfind("<h3>")
+            .unwrap_or_else(|| panic!("{page}: pack {id} has no h3 before its button"));
+        let card = &text[h3_at..button_at + button.len()];
+        let (h3_body, _) = card
+            .strip_prefix("<h3>")
+            .and_then(|rest| rest.split_once("</h3>"))
+            .unwrap_or_else(|| panic!("{page}: pack {id} card has no h3"));
+        assert_eq!(
+            strip_tags(h3_body),
+            name,
+            "{page}: pack {id} h3 is not `{name}`"
+        );
+        let (strong_body, _) = card
+            .split_once("<strong>")
+            .and_then(|(_, rest)| rest.split_once("</strong>"))
+            .unwrap_or_else(|| panic!("{page}: pack {id} card has no strong price"));
+        assert_eq!(
+            strip_tags(strong_body),
+            price,
+            "{page}: pack {id} price is not `{price}`"
+        );
+    }
+
     #[test]
     fn both_support_pages_ship_closed_with_the_same_three_packs() {
         let mut first_ids = None;
@@ -1394,51 +1443,7 @@ mod tests {
             assert_eq!(buttons.len(), SUPPORT_PACKS.len(), "{page}");
             let mut ids = Vec::new();
             for (button, (id, name, price)) in buttons.iter().zip(SUPPORT_PACKS) {
-                assert_eq!(
-                    attribute_value(button, "data-pack").as_deref(),
-                    Some(id),
-                    "{page}"
-                );
-                assert_eq!(
-                    attribute_value(button, "type").as_deref(),
-                    Some("button"),
-                    "{page}: pack {id} is not type=button"
-                );
-                assert!(
-                    has_attribute(button, "disabled"),
-                    "{page}: pack {id} button is enabled"
-                );
-                assert!(
-                    attribute_value(button, "aria-label")
-                        .is_some_and(|label| label.contains(name) && label.contains(price)),
-                    "{page}: pack {id} aria-label does not name its pack and price"
-                );
-                let button_at = text
-                    .find(button)
-                    .unwrap_or_else(|| panic!("{page}: pack {id} button is not in the page"));
-                let before = &text[..button_at];
-                let h3_at = before
-                    .rfind("<h3>")
-                    .unwrap_or_else(|| panic!("{page}: pack {id} has no h3 before its button"));
-                let card = &text[h3_at..button_at + button.len()];
-                let (h3_body, _) = card
-                    .strip_prefix("<h3>")
-                    .and_then(|rest| rest.split_once("</h3>"))
-                    .unwrap_or_else(|| panic!("{page}: pack {id} card has no h3"));
-                assert_eq!(
-                    strip_tags(h3_body),
-                    name,
-                    "{page}: pack {id} h3 is not `{name}`"
-                );
-                let (strong_body, _) = card
-                    .split_once("<strong>")
-                    .and_then(|(_, rest)| rest.split_once("</strong>"))
-                    .unwrap_or_else(|| panic!("{page}: pack {id} card has no strong price"));
-                assert_eq!(
-                    strip_tags(strong_body),
-                    price,
-                    "{page}: pack {id} price is not `{price}`"
-                );
+                check_support_pack(page, &text, button, id, name, price);
                 ids.push(id.to_owned());
             }
             if let Some(first) = &first_ids {
@@ -1459,6 +1464,10 @@ mod tests {
                 "{page}: says `donate`"
             );
             assert!(!text.contains("บริจาค"), "{page}: says `บริจาค`");
+            assert!(
+                !text.to_lowercase().contains("ticket"),
+                "{page}: says `ticket`"
+            );
         }
     }
 
