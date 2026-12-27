@@ -1576,7 +1576,7 @@ mod tests {
         let done = element_from(&text, done_tag, "</div>")?;
         let role_tag = tag_with(done, "data-done-role")?;
         let role = element_from(done, role_tag, "</p>")?;
-        if !squash(role).ends_with(role_tail) {
+        if !squash(&strip_tags(role)).ends_with(role_tail) {
             return Err("the role paragraph lost its new sentence".to_owned());
         }
         Ok(())
