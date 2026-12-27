@@ -1336,4 +1336,121 @@ mod tests {
         }
         assert!(has_attribute("<input hidden>", "hidden"));
     }
+
+    const SUPPORT_PAGES: [&str; 2] = ["site/support/index.html", "site/en/support/index.html"];
+    const SUPPORT_TOKEN: &str = "13ddo-d6f811566c9a23d9f11ac9f647987251e4cb3a82";
+    const SUPPORT_PACKS: [(&str, &str, &str); 3] = [
+        ("7915513", "Supporter", "4.99"),
+        ("7915514", "Supporter Plus", "9.99"),
+        ("7915515", "Server Supporter", "19.99"),
+    ];
+
+    #[test]
+    fn both_support_pages_ship_closed_with_the_same_three_packs() {
+        let mut first_ids = None;
+        for page in SUPPORT_PAGES {
+            let text = read(page);
+            let main = tag_with(&text, "data-support-open")
+                .unwrap_or_else(|reason| panic!("{page}: {reason}"));
+            assert_eq!(
+                attribute_value(main, "id").as_deref(),
+                Some("support"),
+                "{page}"
+            );
+            assert_eq!(
+                attribute_value(main, "data-support-open").as_deref(),
+                Some("false"),
+                "{page}: the shop must ship closed"
+            );
+            assert_eq!(
+                attribute_value(main, "data-source").as_deref(),
+                Some("rongroi"),
+                "{page}"
+            );
+            assert_eq!(
+                attribute_value(main, "data-token").as_deref(),
+                Some(SUPPORT_TOKEN),
+                "{page}"
+            );
+            for attr in ["data-msg-wait", "data-msg-fail"] {
+                assert!(
+                    attribute_value(main, attr).is_some_and(|value| !value.is_empty()),
+                    "{page}: `{attr}` is empty"
+                );
+            }
+
+            let robots = tag_with_value(&text, "name", "robots")
+                .unwrap_or_else(|reason| panic!("{page}: {reason}"));
+            assert_eq!(
+                attribute_value(robots, "content").as_deref(),
+                Some("noindex"),
+                "{page}: closed page must carry robots noindex"
+            );
+
+            let buttons: Vec<&str> = opening_tags(&text)
+                .into_iter()
+                .filter(|tag| tag.starts_with("<button") && has_attribute(tag, "data-pack"))
+                .collect();
+            assert_eq!(buttons.len(), SUPPORT_PACKS.len(), "{page}");
+            let mut ids = Vec::new();
+            for (button, (id, name, price)) in buttons.iter().zip(SUPPORT_PACKS) {
+                assert_eq!(
+                    attribute_value(button, "data-pack").as_deref(),
+                    Some(id),
+                    "{page}"
+                );
+                assert_eq!(
+                    attribute_value(button, "type").as_deref(),
+                    Some("button"),
+                    "{page}: pack {id} is not type=button"
+                );
+                assert!(
+                    has_attribute(button, "disabled"),
+                    "{page}: pack {id} button is enabled"
+                );
+                assert!(
+                    attribute_value(button, "aria-label")
+                        .is_some_and(|label| label.contains(name) && label.contains(price)),
+                    "{page}: pack {id} aria-label does not name its pack and price"
+                );
+                assert!(
+                    squash(&text).contains(price),
+                    "{page}: pack {id} price {price} is not shown"
+                );
+                ids.push(id.to_owned());
+            }
+            if let Some(first) = &first_ids {
+                assert_eq!(first, &ids, "{page}: pack ids differ between languages");
+            } else {
+                first_ids = Some(ids);
+            }
+
+            let loads_support = opening_tags(&text).into_iter().any(|tag| {
+                tag.starts_with("<script")
+                    && attribute_value(tag, "src").is_some_and(|src| src.ends_with("support.js"))
+                    && has_attribute(tag, "defer")
+            });
+            assert!(loads_support, "{page}: no deferred support.js script");
+
+            assert!(
+                !text.to_lowercase().contains("donate"),
+                "{page}: says `donate`"
+            );
+            assert!(!text.contains("บริจาค"), "{page}: says `บริจาค`");
+        }
+    }
+
+    #[test]
+    fn both_home_pages_link_to_support() {
+        for (page, label) in [(PAGES[0], "สนับสนุน"), (PAGES[1], "Support")] {
+            let text = read(page);
+            let links = anchors(&text);
+            assert!(
+                links.iter().any(|(tag, words)| {
+                    attribute_value(tag, "href").as_deref() == Some("support/") && words == label
+                }),
+                "{page}: no `{label}` link to support/"
+            );
+        }
+    }
 }

@@ -1223,3 +1223,37 @@ footer p {
     font-size: 15px;
   }
 }
+
+/* Support packs: three cards side by side, one column under 760px, with the buy buttons on the bottom. */
+.packs > div {
+  display: flex;
+  flex-direction: column;
+}
+
+.packs ul {
+  margin: 0 0 18px;
+  padding-left: 20px;
+  color: var(--muted);
+  font-size: 0.97rem;
+}
+
+.packs .btn {
+  margin-top: auto;
+  justify-content: center;
+}
+
+.btn:disabled,
+.btn:disabled:hover {
+  background: var(--line);
+  color: var(--muted);
+  border-color: var(--line);
+  box-shadow: none;
+  cursor: not-allowed;
+  transform: none;
+}
+
+@media (max-width: 759px) {
+  .packs {
+    grid-template-columns: 1fr;
+  }
+}
