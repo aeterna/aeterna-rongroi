@@ -1398,6 +1398,39 @@ mod tests {
         );
     }
 
+    #[test]
+    fn each_ticket_row_is_promised_by_the_cards_of_the_ticked_packs_only() {
+        for (page, words) in [
+            (SUPPORT_PAGES[0], ["ยศ", "ชื่อ", "ลิงก์"]),
+            (SUPPORT_PAGES[1], ["role", "name", "link"]),
+        ] {
+            let text = read(page);
+            let after = |start: &str, end: &str| -> Vec<String> {
+                text.split(start)
+                    .skip(1)
+                    .filter_map(|rest| rest.split_once(end).map(|(inner, _)| strip_tags(inner)))
+                    .collect()
+            };
+            let rows = after("<div class=\"tk-row", "</b>");
+            let cards = after("<div class=\"pack\">", "</ul>");
+            assert_eq!((rows.len(), cards.len()), (3, 3), "{page}");
+            for (row, word) in words.iter().enumerate() {
+                assert!(
+                    rows[row].contains(word),
+                    "{page}: row {row} says no `{word}`"
+                );
+                for (pack, card) in cards.iter().enumerate() {
+                    assert_eq!(card.contains(word), row <= pack, "{page}: {pack} `{word}`");
+                }
+            }
+            // The tabs need the script, so the script shows them.
+            assert!(
+                text.contains("<div class=\"tk-tabs\" hidden>"),
+                "{page}: tabs"
+            );
+        }
+    }
+
     /// Every page of the site, as a path from the repository's root.
     fn site_pages(dir: &str) -> Vec<String> {
         let mut pages = Vec::new();

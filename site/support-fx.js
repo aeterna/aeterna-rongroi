@@ -71,6 +71,7 @@
     card.addEventListener("focusin", function () { show(index); });
   });
   show(0);
+  ticket.querySelector(".tk-tabs").hidden = false;
   stage.addEventListener("pointermove", function (event) {
     if (event.pointerType !== "mouse" || reduce.matches) return;
     var box = stage.getBoundingClientRect(), x = (event.clientX - box.left) / box.width, y = (event.clientY - box.top) / box.height;

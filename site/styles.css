@@ -1452,5 +1452,6 @@ header.top .wrap .sup-btn{margin-left:auto}
 @keyframes fl{0%,13%{transform:scale(0)}17%,23%{transform:none}28%,100%{transform:scale(0)}}
 @keyframes bob{to{transform:translateX(12px)}}
 @media(max-width:860px){.sup-hero{grid-template-columns:minmax(0,1fr);gap:12px;padding-top:28px}.c1{left:-12px}.c2{right:20px}}
-@media(max-width:560px){.brand small{display:none}header.top{padding-inline:10px}header.top .wrap{padding:0 6px 0 14px;gap:6px}.brand{font-size:1rem}.sup-btn{padding:0 12px 0 9px;font-size:.9rem;gap:6px}nav.lang a{padding:6px 8px;font-size:.88rem}nav.lang a[aria-current=page],nav.lang a[href="../"]:not([hreflang]){display:none}}
+.tk-tabs[hidden]{display:none}
+@media(max-width:640px){.brand small{display:none}header.top{padding-inline:10px}header.top .wrap{padding:0 6px 0 14px;gap:6px}.brand{font-size:1rem}.sup-btn{padding:0 12px 0 9px;font-size:.9rem;gap:6px}nav.lang a{padding:6px 8px;font-size:.88rem}nav.lang a[aria-current=page],nav.lang a[href="../"]:not([hreflang]){display:none}}
 @media(prefers-reduced-motion:reduce){.sup-btn,.sup-ico *,.btn.primary[data-pack],.btn.primary[data-pack] .go,.packs>.pack,.cl,.tk,.mk{transition:none!important}}
