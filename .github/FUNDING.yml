@@ -1,0 +1,5 @@
+# SPDX-FileCopyrightText: 2026 aeterna-rongroi contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Shows the Sponsor button. Sponsors get no say in detection rules, scan results or reports.
+
+github: [aeterna]
