@@ -25,19 +25,42 @@
 <meta name="theme-color" content="#a9d8ff">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../styles.css">
+<script src="../support-fx.js" defer></script>
 </head>
 <body>
 <header class="top">
   <div class="wrap">
     <a class="brand" href="../">aeterna-rongroi<small>ร่องรอย</small></a>
+    <a class="sup-btn" href="./" aria-current="page"><svg class="sup-ico" viewBox="0 0 24 24" aria-hidden="true"><path class="tr" d="M12 20.2 4.6 12.9a4.6 4.6 0 0 1 6.5-6.5l.9.9.9-.9a4.6 4.6 0 0 1 6.5 6.5Z"/><path class="fl" d="M12 20.2 4.6 12.9a4.6 4.6 0 0 1 6.5-6.5l.9.9.9-.9a4.6 4.6 0 0 1 6.5 6.5Z"/><path class="ln" d="M12 20.2 4.6 12.9a4.6 4.6 0 0 1 6.5-6.5l.9.9.9-.9a4.6 4.6 0 0 1 6.5 6.5Z"/></svg><span>สนับสนุน</span></a>
     <nav class="lang" aria-label="ภาษา"><a href="../">หน้าแรก</a><a href="../en/support/" hreflang="en" lang="en">English</a></nav>
   </div>
   <div class="ruler" aria-hidden="true"></div>
 </header>
 
 <main class="wrap" id="support" data-support-open="true" data-token="13ddo-d6f811566c9a23d9f11ac9f647987251e4cb3a82" data-source="rongroi" data-page="rongroi-th" data-msg-lost="เชื่อม Discord แล้ว แต่แท็บนี้ไม่มีแพ็กที่คุณเลือกไว้ เลือกแพ็กอีกครั้ง" data-login="https://works-bot-edge-318165068499.us-central1.run.app/support/discord/start" data-msg-wait="กำลังพาไปหน้า Tebex" data-msg-fail="ไปหน้า Tebex ไม่สำเร็จ ยังไม่มีการเก็บเงิน ลองกดใหม่อีกครั้ง" data-msg-role="จะให้ยศกับ {name} กำลังพาไปหน้า Tebex" data-msg-cancel="ยังไม่ได้เชื่อม Discord เลือกแพ็กเพื่อลองใหม่ หรือจ่ายอย่างเดียวก็ได้" data-msg-login-fail="เชื่อม Discord ไม่สำเร็จ ยังไม่มีการเก็บเงิน ลองใหม่ หรือจ่ายอย่างเดียวก็ได้">
+  <div class="sup-hero"><div>
   <h1>สนับสนุน Rongroi</h1>
   <p class="lead">Rongroi ใช้ฟรีและได้ครบทุกฟีเจอร์ แพ็กด้านล่างคือการสนับสนุนคนทำ ไม่ใช่ค่าโปรแกรม</p>
+  </div>
+<div class="tk-stage">
+  <span class="cl c1" aria-hidden="true"><svg viewBox="0 0 200 80"><path d="M30 80a28 28 0 0 1 4-55 44 44 0 0 1 80-9 32 32 0 0 1 48 20 23 23 0 0 1 6 44Z"/></svg></span>
+  <span class="cl c3" aria-hidden="true"><svg viewBox="0 0 200 80"><path d="M30 80a28 28 0 0 1 4-55 44 44 0 0 1 80-9 32 32 0 0 1 48 20 23 23 0 0 1 6 44Z"/></svg></span>
+  <div class="tk" data-on="0" data-yes="ได้" data-no="ไม่รวม" role="group" aria-label="สิ่งที่ได้ในแต่ละแพ็ก">
+    <div class="tk-head"><span data-role>Supporter</span><span data-price>$4.99</span></div>
+    <div class="tk-rows">
+    <div class="tk-row is-in" style="--n:0"><span class="mk" aria-hidden="true"></span><div><span class="sr">ได้</span><b>ยศ <span data-role>Supporter</span></b><small>ในเซิร์ฟเวอร์ Discord ของเรา</small></div></div>
+    <div class="tk-row" style="--n:1"><span class="mk" aria-hidden="true"></span><div><span class="sr">ไม่รวม</span><b>ชื่อของคุณ</b><small>ในหน้าผู้สนับสนุน ถ้าอยากให้แสดง</small></div></div>
+    <div class="tk-row" style="--n:2"><span class="mk" aria-hidden="true"></span><div><span class="sr">ไม่รวม</span><b>ลิงก์เซิร์ฟเวอร์</b><small>ต่อท้ายชื่อในหน้าผู้สนับสนุน</small></div></div>
+    </div>
+    <div class="tk-tabs">
+      <button type="button" data-name="Supporter" data-price="$4.99" aria-pressed="true">Supporter</button>
+      <button type="button" data-name="Supporter Plus" data-price="$9.99" aria-pressed="false">Supporter Plus</button>
+      <button type="button" data-name="Server Supporter" data-price="$19.99" aria-pressed="false">Server Supporter</button>
+    </div>
+  </div>
+  <span class="cl c2" aria-hidden="true"><svg viewBox="0 0 200 80"><path d="M30 80a28 28 0 0 1 4-55 44 44 0 0 1 80-9 32 32 0 0 1 48 20 23 23 0 0 1 6 44Z"/></svg></span>
+</div>
+  </div>
   <p class="note" data-support-closed hidden><span>ยังไม่เปิดขาย ตอนนี้ดูรายละเอียดแพ็กได้ แต่ยังกดซื้อไม่ได้</span></p>
   <p id="support-status" role="status" aria-live="polite"></p>
   <div id="support-done" hidden tabindex="-1">
@@ -53,7 +76,7 @@
         <h3>Supporter</h3>
         <p><strong>$4.99</strong></p>
         <ul><li>ยศ Supporter ใน <a href="https://discord.gg/eZ8CNrGe2b">Discord</a></li></ul>
-        <button type="button" class="btn primary" data-pack="7915513" aria-label="ซื้อแพ็ก Supporter ราคา $4.99 ผ่าน Tebex" disabled>ไปจ่ายที่ Tebex</button>
+        <button type="button" class="btn primary" data-pack="7915513" aria-label="ซื้อแพ็ก Supporter ราคา $4.99 ผ่าน Tebex" disabled>ไปจ่ายที่ Tebex<svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
       </div>
       <div class="pack">
         <h3>Supporter Plus</h3>
@@ -62,7 +85,7 @@
           <li>ยศ Supporter Plus ใน <a href="https://discord.gg/eZ8CNrGe2b">Discord</a></li>
           <li>ชื่อของคุณใน<a href="https://github.com/aeterna/aeterna-rongroi/blob/dev/docs/supporters.th.md">หน้าผู้สนับสนุน</a> ถ้าต้องการให้แสดง</li>
         </ul>
-        <button type="button" class="btn primary" data-pack="7915514" data-listing="name" aria-label="ซื้อแพ็ก Supporter Plus ราคา $9.99 ผ่าน Tebex" disabled>ไปจ่ายที่ Tebex</button>
+        <button type="button" class="btn primary" data-pack="7915514" data-listing="name" aria-label="ซื้อแพ็ก Supporter Plus ราคา $9.99 ผ่าน Tebex" disabled>ไปจ่ายที่ Tebex<svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
       </div>
       <div class="pack">
         <h3>Server Supporter</h3>
@@ -71,7 +94,7 @@
           <li>ยศ Server Supporter ใน <a href="https://discord.gg/eZ8CNrGe2b">Discord</a></li>
           <li>ชื่อและลิงก์เซิร์ฟเวอร์ใน<a href="https://github.com/aeterna/aeterna-rongroi/blob/dev/docs/supporters.th.md">หน้าผู้สนับสนุน</a> ถ้าต้องการให้แสดง</li>
         </ul>
-        <button type="button" class="btn primary" data-pack="7915515" data-listing="server" aria-label="ซื้อแพ็ก Server Supporter ราคา $19.99 ผ่าน Tebex" disabled>ไปจ่ายที่ Tebex</button>
+        <button type="button" class="btn primary" data-pack="7915515" data-listing="server" aria-label="ซื้อแพ็ก Server Supporter ราคา $19.99 ผ่าน Tebex" disabled>ไปจ่ายที่ Tebex<svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
       </div>
     </div>
     <noscript><p>ปุ่มซื้อต้องใช้ JavaScript</p></noscript>
