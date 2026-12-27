@@ -269,3 +269,18 @@ Owner decision of 2026-12-26, on an interactive mockup.
   two rows of times go. Reading the report beside the server's own reports, Nakara Guard included, is one card.
   Framework logos are not shown: the page loads nothing from another host.
 - **Not covered:** the CLI's text output, a saved record and Rongroi Connect do not carry the note yet.
+
+## Amendment (2026-12-27) — the support button, the one motion that repeats
+
+Owner decision of 2026-12-27, on an interactive mockup that showed both choices.
+
+- **The support button in the site's header repeats its motion.** Clouds pass behind the label, and every
+  seven seconds the dashed heart is drawn and filled. The amendment of 2026-12-25 says that motion ends; this
+  button is the one exception, on the site only. The window is unchanged.
+- **Everything else still ends.** The clouds on the support page settle after a few seconds. A buy button moves
+  only while it is pointed at or focused. A test names the selectors that may repeat, so a new one fails.
+- **Reduced motion stands still.** A reader who asks for reduced motion sees none of it.
+- **Its shapes are the report's own.** A filled square, an open circle and a dashed circle leave the pressed
+  button. On the support page they are decoration, and a filled square means "this pack includes it".
+- **Known cost.** The page has no control to pause the button. If readers report that it distracts them, it
+  goes back to moving only when it is pointed at.

@@ -1312,7 +1312,7 @@ mod tests {
     }
 
     #[test]
-    fn both_pages_load_motion_and_the_styles_hold_no_looping_animation() {
+    fn both_pages_load_motion_and_only_the_support_button_repeats() {
         for page in PAGES {
             let loads = opening_tags(&read(page)).into_iter().any(|tag| {
                 tag.starts_with("<script")
@@ -1320,10 +1320,228 @@ mod tests {
             });
             assert!(loads, "{page}: no script tag for motion.js");
         }
+        let css = read("site/styles.css");
         assert!(
-            !read("site/styles.css").contains("infinite"),
-            "site/styles.css keeps a looping animation"
+            css.contains("infinite"),
+            "no repeating rule: the check below reads nothing"
         );
+        assert_eq!(wrong_loops(&css), Vec::<String>::new());
+    }
+
+    /// The selectors of repeating motion that is not the support button's, or that a reader who asked for
+    /// reduced motion would still see (ADR 0045, amendment of 2026-12-27).
+    fn wrong_loops(css: &str) -> Vec<String> {
+        let mut plain = String::new();
+        let mut rest = css;
+        while let Some(start) = rest.find("/*") {
+            plain.push_str(&rest[..start]);
+            rest = rest[start..]
+                .split_once("*/")
+                .map_or("", |(_, after)| after);
+        }
+        plain.push_str(rest);
+
+        let mut wrong = Vec::new();
+        let mut open: Vec<String> = Vec::new();
+        let mut text = String::new();
+        for c in plain.chars() {
+            match c {
+                '{' => open.push(squash(&std::mem::take(&mut text))),
+                '}' => {
+                    let selector = open.pop().unwrap_or_default();
+                    let calm = open
+                        .iter()
+                        .any(|rule| squash(rule).contains("prefers-reduced-motion:no-preference"));
+                    let body = std::mem::take(&mut text);
+                    if body.contains("infinite") && !(calm && names_only_buttons(&selector)) {
+                        wrong.push(selector);
+                    }
+                }
+                _ => text.push(c),
+            }
+        }
+        wrong
+    }
+
+    /// True when every selector of the list starts at the support button or at a buy button.
+    fn names_only_buttons(selector: &str) -> bool {
+        let mut depth = 0_usize;
+        selector
+            .split(|c: char| {
+                match c {
+                    '(' => depth += 1,
+                    ')' => depth = depth.saturating_sub(1),
+                    _ => {}
+                }
+                c == ',' && depth == 0
+            })
+            .map(str::trim)
+            .all(|part| part.starts_with(".sup-btn") || part.starts_with(".btn.primary[data-pack]"))
+    }
+
+    #[test]
+    fn a_loop_outside_the_support_button_is_reported() {
+        let sheet = |selector: &str| {
+            format!(
+                "@media(prefers-reduced-motion:no-preference){{/* a */{selector}{{animation:a 1s infinite}}}}"
+            )
+        };
+        let none = Vec::<String>::new();
+        assert_eq!(wrong_loops(&sheet(".sup-btn:not(:hover,.x) .ln")), none);
+        assert_eq!(wrong_loops(&sheet(".btn.primary[data-pack]::after")), none);
+        for wrong in [".cl", ".sup-btn,.cl"] {
+            assert_eq!(wrong_loops(&sheet(wrong)), vec![wrong.to_owned()]);
+        }
+        assert_eq!(
+            wrong_loops(".sup-btn{animation:a 1s infinite}"),
+            vec![".sup-btn".to_owned()]
+        );
+    }
+
+    #[test]
+    fn each_ticket_row_is_promised_by_the_cards_of_the_ticked_packs_only() {
+        for (page, words) in [
+            (SUPPORT_PAGES[0], ["ยศ", "ชื่อ", "ลิงก์"]),
+            (SUPPORT_PAGES[1], ["role", "name", "link"]),
+        ] {
+            let text = read(page);
+            let after = |start: &str, end: &str| -> Vec<String> {
+                text.split(start)
+                    .skip(1)
+                    .filter_map(|rest| rest.split_once(end).map(|(inner, _)| strip_tags(inner)))
+                    .collect()
+            };
+            let rows = after("<div class=\"tk-row", "</b>");
+            let cards = after("<div class=\"pack\">", "</ul>");
+            assert_eq!((rows.len(), cards.len()), (3, 3), "{page}");
+            for (row, word) in words.iter().enumerate() {
+                assert!(
+                    rows[row].contains(word),
+                    "{page}: row {row} says no `{word}`"
+                );
+                for (pack, card) in cards.iter().enumerate() {
+                    assert_eq!(card.contains(word), row <= pack, "{page}: {pack} `{word}`");
+                }
+            }
+            // The tabs need the script, so the script shows them.
+            assert!(
+                text.contains("<div class=\"tk-tabs\" hidden>"),
+                "{page}: tabs"
+            );
+        }
+    }
+
+    /// Every page of the site, as a path from the repository's root.
+    fn site_pages(dir: &str) -> Vec<String> {
+        let mut pages = Vec::new();
+        for entry in std::fs::read_dir(site_root().join(dir)).expect("the site directory") {
+            let entry = entry.expect("a directory entry");
+            let path = format!("{dir}/{}", entry.file_name().to_string_lossy());
+            if entry.path().is_dir() {
+                pages.extend(site_pages(&path));
+            } else if path.ends_with("/index.html") {
+                pages.push(path);
+            }
+        }
+        pages.sort();
+        pages
+    }
+
+    /// Where a relative link on `page` leads, from the repository's root.
+    fn resolved(page: &str, link: &str) -> String {
+        let mut parts: Vec<&str> = page.split('/').collect();
+        parts.pop();
+        for part in link.split('/') {
+            match part {
+                "" | "." => {}
+                ".." => {
+                    parts.pop();
+                }
+                name => parts.push(name),
+            }
+        }
+        parts.join("/")
+    }
+
+    #[test]
+    fn every_page_has_one_support_button_in_its_own_language() {
+        let pages = site_pages("site");
+        assert!(pages.len() >= 9, "only {} pages found", pages.len());
+        for page in &pages {
+            let text = read(page);
+            assert_eq!(text.matches("class=\"sup-btn\"").count(), 1, "{page}");
+            let header = element_from(&text, "<header class=\"top\">", "</header>")
+                .unwrap_or_else(|reason| panic!("{page}: {reason}"));
+            let tag = tag_with_class(header, "sup-btn")
+                .unwrap_or_else(|reason| panic!("{page}: {reason}"));
+            let button = element_from(header, tag, "</a>")
+                .unwrap_or_else(|reason| panic!("{page}: {reason}"));
+            let (label, support) = if page.starts_with("site/en/") {
+                ("Support", "site/en/support")
+            } else {
+                ("สนับสนุน", "site/support")
+            };
+            assert_eq!(squash(&strip_tags(button)), label, "{page}");
+            let href = attribute_value(tag, "href").unwrap_or_default();
+            assert_eq!(resolved(page, &href), support, "{page}: {href}");
+            assert_eq!(
+                attribute_value(tag, "aria-current").as_deref() == Some("page"),
+                *page == format!("{support}/index.html"),
+                "{page}: aria-current"
+            );
+
+            let scripts: Vec<&str> = opening_tags(&text)
+                .into_iter()
+                .filter(|tag| tag.starts_with("<script") && tag.contains("support-fx.js"))
+                .collect();
+            assert_eq!(scripts.len(), 1, "{page}: support-fx.js");
+            assert!(has_attribute(scripts[0], "defer"), "{page}: not deferred");
+            let src = attribute_value(scripts[0], "src").unwrap_or_default();
+            assert_eq!(resolved(page, &src), "site/support-fx.js", "{page}: {src}");
+        }
+    }
+
+    #[test]
+    fn the_support_button_script_is_plain_and_makes_no_request() {
+        let js = read("site/support-fx.js");
+        check_script_header(&js).unwrap_or_else(|reason| panic!("site/support-fx.js: {reason}"));
+        check_script_safety(&js).unwrap_or_else(|reason| panic!("site/support-fx.js: {reason}"));
+    }
+
+    #[test]
+    fn the_pack_ticket_says_what_the_cards_say_and_starts_on_the_first() {
+        for page in SUPPORT_PAGES {
+            let text = read(page);
+            let tabs: Vec<&str> = opening_tags(&text)
+                .into_iter()
+                .filter(|tag| has_attribute(tag, "data-name"))
+                .collect();
+            assert_eq!(tabs.len(), SUPPORT_PACKS.len(), "{page}");
+            for (index, (tab, (_, name, price))) in tabs.iter().zip(SUPPORT_PACKS).enumerate() {
+                let value = |attr| attribute_value(tab, attr).unwrap_or_default();
+                assert_eq!(value("data-name"), name, "{page}");
+                assert_eq!(value("data-price"), price, "{page}");
+                assert_eq!(value("aria-pressed"), (index == 0).to_string(), "{page}");
+            }
+
+            let ticket = tag_with(&text, "data-yes").unwrap_or_else(|r| panic!("{page}: {r}"));
+            let yes = attribute_value(ticket, "data-yes").unwrap_or_default();
+            let no = attribute_value(ticket, "data-no").unwrap_or_default();
+            assert!(!yes.is_empty() && !no.is_empty() && yes != no, "{page}");
+            let said: Vec<&str> = text
+                .split("<span class=\"sr\">")
+                .skip(1)
+                .filter_map(|rest| rest.split_once("</span>").map(|(word, _)| word))
+                .collect();
+            assert_eq!(said, [yes.as_str(), no.as_str(), no.as_str()], "{page}");
+            assert_eq!(text.matches("class=\"tk-row is-in\"").count(), 1, "{page}");
+            let (_, name, price) = SUPPORT_PACKS[0];
+            let head = format!("<span data-role>{name}</span><span data-price>{price}</span>");
+            assert!(
+                text.contains(&head),
+                "{page}: the ticket does not start on {name}"
+            );
+        }
     }
 
     #[test]

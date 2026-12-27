@@ -25,19 +25,42 @@
 <meta name="theme-color" content="#a9d8ff">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../styles.css">
+<script src="../../support-fx.js" defer></script>
 </head>
 <body>
 <header class="top">
   <div class="wrap">
     <a class="brand" href="../">aeterna-rongroi<small>traces</small></a>
+    <a class="sup-btn" href="./" aria-current="page"><svg class="sup-ico" viewBox="0 0 24 24" aria-hidden="true"><path class="tr" d="M12 20.2 4.6 12.9a4.6 4.6 0 0 1 6.5-6.5l.9.9.9-.9a4.6 4.6 0 0 1 6.5 6.5Z"/><path class="fl" d="M12 20.2 4.6 12.9a4.6 4.6 0 0 1 6.5-6.5l.9.9.9-.9a4.6 4.6 0 0 1 6.5 6.5Z"/><path class="ln" d="M12 20.2 4.6 12.9a4.6 4.6 0 0 1 6.5-6.5l.9.9.9-.9a4.6 4.6 0 0 1 6.5 6.5Z"/></svg><span>Support</span></a>
     <nav class="lang" aria-label="Language"><a href="../">Home</a><a href="../../support/" hreflang="th" lang="th">ไทย</a></nav>
   </div>
   <div class="ruler" aria-hidden="true"></div>
 </header>
 
 <main class="wrap" id="support" data-support-open="true" data-token="13ddo-d6f811566c9a23d9f11ac9f647987251e4cb3a82" data-source="rongroi" data-page="rongroi-en" data-msg-lost="Discord is connected, but this tab does not have the pack you chose. Choose a pack again" data-login="https://works-bot-edge-318165068499.us-central1.run.app/support/discord/start" data-msg-wait="Taking you to Tebex" data-msg-fail="We could not open Tebex. You have not been charged. Please try again." data-msg-role="The role goes to {name}. Taking you to Tebex" data-msg-cancel="Discord is not connected. Choose a pack to try again, or just pay" data-msg-login-fail="We could not connect Discord. You have not been charged. Try again, or just pay">
+  <div class="sup-hero"><div>
   <h1>Support Rongroi</h1>
   <p class="lead">Rongroi is free, with every feature included. The packs below support the people who make it. They are not a licence.</p>
+  </div>
+<div class="tk-stage">
+  <span class="cl c1" aria-hidden="true"><svg viewBox="0 0 200 80"><path d="M30 80a28 28 0 0 1 4-55 44 44 0 0 1 80-9 32 32 0 0 1 48 20 23 23 0 0 1 6 44Z"/></svg></span>
+  <span class="cl c3" aria-hidden="true"><svg viewBox="0 0 200 80"><path d="M30 80a28 28 0 0 1 4-55 44 44 0 0 1 80-9 32 32 0 0 1 48 20 23 23 0 0 1 6 44Z"/></svg></span>
+  <div class="tk" data-on="0" data-yes="Included" data-no="Not included" role="group" aria-label="What each pack gives">
+    <div class="tk-head"><span data-role>Supporter</span><span data-price>$4.99</span></div>
+    <div class="tk-rows">
+    <div class="tk-row is-in" style="--n:0"><span class="mk" aria-hidden="true"></span><div><span class="sr">Included</span><b><span data-role>Supporter</span> role</b><small>In our Discord server</small></div></div>
+    <div class="tk-row" style="--n:1"><span class="mk" aria-hidden="true"></span><div><span class="sr">Not included</span><b>A name on the supporters page</b><small>If you want it shown</small></div></div>
+    <div class="tk-row" style="--n:2"><span class="mk" aria-hidden="true"></span><div><span class="sr">Not included</span><b>A server link</b><small>Next to that name on the supporters page</small></div></div>
+    </div>
+    <div class="tk-tabs" hidden>
+      <button type="button" data-name="Supporter" data-price="$4.99" aria-pressed="true">Supporter</button>
+      <button type="button" data-name="Supporter Plus" data-price="$9.99" aria-pressed="false">Supporter Plus</button>
+      <button type="button" data-name="Server Supporter" data-price="$19.99" aria-pressed="false">Server Supporter</button>
+    </div>
+  </div>
+  <span class="cl c2" aria-hidden="true"><svg viewBox="0 0 200 80"><path d="M30 80a28 28 0 0 1 4-55 44 44 0 0 1 80-9 32 32 0 0 1 48 20 23 23 0 0 1 6 44Z"/></svg></span>
+</div>
+  </div>
   <p class="note" data-support-closed hidden><span>Not on sale yet. You can read about the packs, but you cannot buy one yet.</span></p>
   <p id="support-status" role="status" aria-live="polite"></p>
   <div id="support-done" hidden tabindex="-1">
@@ -53,7 +76,7 @@
         <h3>Supporter</h3>
         <p><strong>$4.99</strong></p>
         <ul><li>The Supporter role in our <a href="https://discord.gg/eZ8CNrGe2b">Discord</a></li></ul>
-        <button type="button" class="btn primary" data-pack="7915513" aria-label="Buy the Supporter pack for $4.99 on Tebex" disabled>Pay on Tebex</button>
+        <button type="button" class="btn primary" data-pack="7915513" aria-label="Buy the Supporter pack for $4.99 on Tebex" disabled>Pay on Tebex<svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
       </div>
       <div class="pack">
         <h3>Supporter Plus</h3>
@@ -62,7 +85,7 @@
           <li>The Supporter Plus role in our <a href="https://discord.gg/eZ8CNrGe2b">Discord</a></li>
           <li>Your name on the <a href="https://github.com/aeterna/aeterna-rongroi/blob/dev/docs/supporters.md">supporters page</a>, if you want it there</li>
         </ul>
-        <button type="button" class="btn primary" data-pack="7915514" data-listing="name" aria-label="Buy the Supporter Plus pack for $9.99 on Tebex" disabled>Pay on Tebex</button>
+        <button type="button" class="btn primary" data-pack="7915514" data-listing="name" aria-label="Buy the Supporter Plus pack for $9.99 on Tebex" disabled>Pay on Tebex<svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
       </div>
       <div class="pack">
         <h3>Server Supporter</h3>
@@ -71,7 +94,7 @@
           <li>The Server Supporter role in our <a href="https://discord.gg/eZ8CNrGe2b">Discord</a></li>
           <li>Your server's name and link on the <a href="https://github.com/aeterna/aeterna-rongroi/blob/dev/docs/supporters.md">supporters page</a>, if you want them there</li>
         </ul>
-        <button type="button" class="btn primary" data-pack="7915515" data-listing="server" aria-label="Buy the Server Supporter pack for $19.99 on Tebex" disabled>Pay on Tebex</button>
+        <button type="button" class="btn primary" data-pack="7915515" data-listing="server" aria-label="Buy the Server Supporter pack for $19.99 on Tebex" disabled>Pay on Tebex<svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
       </div>
     </div>
     <noscript><p>The buy buttons need JavaScript</p></noscript>
