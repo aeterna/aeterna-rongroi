@@ -340,6 +340,14 @@ nav.lang a[aria-current="page"] {
   margin-top: 3px;
 }
 
+[data-support-closed][hidden] {
+  display: none;
+}
+
+#support-status {
+  margin: 0;
+}
+
 /* Sections: a rounded title with a gradient dot, like a chapter of the reference site. */
 section {
   padding: 64px 0 0;
@@ -1221,5 +1229,47 @@ footer p {
   .use td {
     padding: 8px 8px 8px 0;
     font-size: 15px;
+  }
+}
+
+/* Support packs: three cards side by side, one column under 760px, with the buy buttons on the bottom. */
+.packs > div {
+  display: flex;
+  flex-direction: column;
+}
+
+.packs ul {
+  margin: 0 0 18px;
+  padding-left: 20px;
+  color: var(--muted);
+  font-size: 0.97rem;
+}
+
+.packs strong {
+  font-family: var(--display);
+  font-size: 1.6rem;
+  line-height: 1.2;
+  color: var(--navy);
+}
+
+.packs .btn {
+  margin-top: auto;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.btn:disabled,
+.btn:disabled:hover {
+  background: var(--line);
+  color: var(--muted);
+  border-color: var(--line);
+  box-shadow: none;
+  cursor: not-allowed;
+  transform: none;
+}
+
+@media (max-width: 759px) {
+  .packs {
+    grid-template-columns: 1fr;
   }
 }
