@@ -2,12 +2,11 @@
 <!-- SPDX-FileCopyrightText: 2026 aeterna-rongroi contributors -->
 <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
 <!-- Part of aeterna-rongroi, a cheat-detection tool. Using it to evade detection is out of scope — see AGENTS.md. -->
-<!-- An English support page with three Tebex packs, shipped closed until support.js opens it. No inline script or JSON-LD. -->
+<!-- An English support page with three Tebex packs; support.js enables the buy buttons. No inline script or JSON-LD. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
 <title>Support Rongroi | aeterna-rongroi</title>
 <meta name="description" content="Rongroi is free, with every feature included. The packs below support the people who make it. They are not a licence.">
 <link rel="canonical" href="https://aeterna.github.io/aeterna-rongroi/en/support/">
@@ -36,13 +35,14 @@
   <div class="ruler" aria-hidden="true"></div>
 </header>
 
-<main class="wrap" id="support" data-support-open="false" data-token="13ddo-d6f811566c9a23d9f11ac9f647987251e4cb3a82" data-source="rongroi" data-msg-wait="Taking you to Tebex" data-msg-fail="We could not open Tebex. You have not been charged. Please try again.">
+<main class="wrap" id="support" data-support-open="true" data-token="13ddo-d6f811566c9a23d9f11ac9f647987251e4cb3a82" data-source="rongroi" data-page="rongroi-en" data-msg-lost="Discord is connected, but this tab does not have the pack you chose. Choose a pack again" data-login="https://works-bot-edge-318165068499.us-central1.run.app/support/discord/start" data-msg-wait="Taking you to Tebex" data-msg-fail="We could not open Tebex. You have not been charged. Please try again." data-msg-role="The role goes to {name}. Taking you to Tebex" data-msg-cancel="Discord is not connected. Choose a pack to try again, or just pay" data-msg-login-fail="We could not connect Discord. You have not been charged. Try again, or just pay">
   <h1>Support Rongroi</h1>
   <p class="lead">Rongroi is free, with every feature included. The packs below support the people who make it. They are not a licence.</p>
-  <p class="note" data-support-closed><span>Not on sale yet. You can read about the packs, but you cannot buy one yet.</span></p>
+  <p class="note" data-support-closed hidden><span>Not on sale yet. You can read about the packs, but you cannot buy one yet.</span></p>
   <p id="support-status" role="status" aria-live="polite"></p>
   <div id="support-done" hidden tabindex="-1">
-    <p>You are back from Tebex. If the payment went through, Tebex emails you a receipt. Join our <a href="https://discord.gg/eZ8CNrGe2b">Discord</a>, press the "<span lang="th">รับยศ</span>" (Get role) button and enter the transaction ID from the receipt.</p>
+    <p data-done-role hidden>You are back from Tebex. If the payment went through, the bot gives <strong data-done-name></strong> the role in Discord within a few minutes. If the role has not arrived, join our <a href="https://discord.gg/eZ8CNrGe2b">Discord</a>, press the "<span lang="th">รับยศ</span>" (Get role) button and enter the transaction ID from the receipt.</p>
+    <p data-done-plain>You are back from Tebex. Thank you for your support. If you want the role later, join our <a href="https://discord.gg/eZ8CNrGe2b">Discord</a>, press the "<span lang="th">รับยศ</span>" (Get role) button and enter the transaction ID from the receipt.</p>
   </div>
 
   <section>
@@ -62,7 +62,7 @@
           <li>The Supporter Plus role in our <a href="https://discord.gg/eZ8CNrGe2b">Discord</a></li>
           <li>Your name on the <a href="https://github.com/aeterna/aeterna-rongroi/blob/dev/docs/supporters.md">supporters page</a>, if you want it there</li>
         </ul>
-        <button type="button" class="btn primary" data-pack="7915514" aria-label="Buy the Supporter Plus pack for $9.99 on Tebex" disabled>Pay on Tebex</button>
+        <button type="button" class="btn primary" data-pack="7915514" data-listing="name" aria-label="Buy the Supporter Plus pack for $9.99 on Tebex" disabled>Pay on Tebex</button>
       </div>
       <div class="pack">
         <h3>Server Supporter</h3>
@@ -71,18 +71,37 @@
           <li>The Server Supporter role in our <a href="https://discord.gg/eZ8CNrGe2b">Discord</a></li>
           <li>Your server's name and link on the <a href="https://github.com/aeterna/aeterna-rongroi/blob/dev/docs/supporters.md">supporters page</a>, if you want them there</li>
         </ul>
-        <button type="button" class="btn primary" data-pack="7915515" aria-label="Buy the Server Supporter pack for $19.99 on Tebex" disabled>Pay on Tebex</button>
+        <button type="button" class="btn primary" data-pack="7915515" data-listing="server" aria-label="Buy the Server Supporter pack for $19.99 on Tebex" disabled>Pay on Tebex</button>
       </div>
     </div>
     <noscript><p>The buy buttons need JavaScript</p></noscript>
   </section>
 
+  <dialog id="support-ask" aria-labelledby="support-ask-title">
+    <h2 id="support-ask-title">Do you want a role in our Discord?</h2>
+    <p>If you do, you sign in to Discord and your account joins our server. The bot gives you the role after you pay. We only use your Discord ID and name.</p>
+    <div data-ask-listing hidden>
+      <label for="listing-name">Name for the supporters page (optional)</label>
+      <input id="listing-name" type="text" name="listing-name" maxlength="60">
+    </div>
+    <div data-ask-link hidden>
+      <label for="listing-link">Server link (optional)</label>
+      <input id="listing-link" type="url" name="listing-link" maxlength="200" placeholder="https://">
+    </div>
+    <p id="listing-link-error" data-ask-link-error role="alert" hidden>The link must start with https://</p>
+    <div class="ask-actions">
+      <button type="button" class="btn primary" data-ask-role>Get the role with Discord</button>
+      <button type="button" class="btn secondary" data-ask-pay>Just pay</button>
+      <button type="button" class="btn secondary" data-ask-close>Cancel</button>
+    </div>
+  </dialog>
+
   <section>
     <h2>After you buy</h2>
     <ol class="steps">
+      <li>Choose a pack, then choose the Discord role or just pay</li>
       <li>Sign in with your Cfx.re account and pay on Tebex</li>
-      <li>Join our <a href="https://discord.gg/eZ8CNrGe2b">Discord</a>, press the "<span lang="th">รับยศ</span>" (Get role) button and enter your Tebex transaction ID</li>
-      <li>Fill in the name to show in the same form, or leave it empty to stay unlisted</li>
+      <li>If you chose the role, the bot gives it to you after the payment</li>
     </ol>
   </section>
 
@@ -91,7 +110,7 @@
     <ul>
       <li>Supporters get no say in detection rules, scan results or reports</li>
       <li>A listed server is a supporter. It is not checked, certified or endorsed by us</li>
-      <li>This page contacts Tebex only when you press a buy button</li>
+      <li>This page contacts Tebex when you buy, and our bot and Discord when you choose the role</li>
     </ul>
   </section>
 </main>
@@ -100,7 +119,7 @@
   <div class="ruler" aria-hidden="true"></div>
   <div class="wrap">
     <p><em>rongroi</em> (ร่องรอย) is Thai for "traces" · Code GPL-3.0-or-later · Rules CC-BY-SA-4.0 · Anuphan and Mali typefaces (OFL-1.1)</p>
-    <p>This page has no tracker and no cookie, and contacts Tebex only when you press a buy button.</p>
+    <p>This page has no tracker and no cookie. This page contacts Tebex when you buy, and our bot and Discord when you choose the role.</p>
     <p><a href="https://github.com/aeterna/aeterna-rongroi">GitHub</a> · <a href="https://github.com/aeterna/aeterna-rongroi/releases">Releases</a> · <a href="https://github.com/aeterna/aeterna-rongroi/discussions">Discussions</a> · <a href="https://discord.gg/eZ8CNrGe2b">Discord</a> · <a href="https://github.com/aeterna/aeterna-rongroi/blob/dev/PRIVACY.md">Privacy</a></p>
     <p>Want a custom system for your server? → <a href="https://aeterna.github.io/works/?ref=rongroi">AETERNA Works</a></p>
     <p>Free FiveM scripts you can audit before they reach your server, including the Rongroi server kit (nakara_rongroi) → <a href="https://aeterna.github.io/nakara-oss/?ref=rongroi">nakara-oss</a></p>

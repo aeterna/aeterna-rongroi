@@ -1273,3 +1273,126 @@ footer p {
     grid-template-columns: 1fr;
   }
 }
+
+/* Ask dialog: a card over a dim backdrop, asking whether to connect Discord before the pack is paid. */
+#support-ask {
+  width: min(480px, calc(100% - 32px));
+  max-width: 480px;
+  max-height: calc(100% - 32px);
+  margin: auto;
+  padding: 24px 26px;
+  overflow-y: auto;
+  border: 2px solid #ffffff;
+  border-radius: 18px;
+  background: var(--surface-solid);
+  color: var(--text);
+  box-shadow: var(--shadow);
+}
+
+#support-ask::backdrop {
+  background: #1d2a4480;
+}
+
+#support-ask h2 {
+  display: block;
+  margin: 0 0 10px;
+  font-family: var(--display);
+  font-size: 1.35rem;
+  line-height: 1.35;
+  color: var(--navy);
+}
+
+#support-ask h2::before {
+  content: none;
+}
+
+#support-ask p {
+  margin: 0 0 16px;
+  color: var(--muted);
+  font-size: 0.97rem;
+}
+
+#support-ask [data-ask-listing],
+#support-ask [data-ask-link] {
+  display: grid;
+  gap: 6px;
+  margin: 0 0 14px;
+}
+
+#support-ask [data-ask-listing][hidden],
+#support-ask [data-ask-link][hidden] {
+  display: none;
+}
+
+#support-ask label {
+  font-family: var(--display);
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+#support-ask input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  background: var(--surface-solid);
+  color: var(--text);
+  font: inherit;
+}
+
+#support-ask input:focus-visible {
+  outline: 3px solid #0869b066;
+  outline-offset: 1px;
+  border-color: var(--blue);
+}
+
+/* A short red line for a bad listing link, below the link input. The red keeps 4.5:1 on the white dialog
+   card, and the [hidden] state hides it until support.js reveals it. */
+#support-ask [data-ask-link-error] {
+  color: #a00000;
+  font-size: 0.88rem;
+  line-height: 1.4;
+  margin: -8px 0 14px;
+}
+
+#support-ask [data-ask-link-error][hidden] {
+  display: none;
+}
+
+/* The dialog card is white, so the secondary buttons need a hairline edge and no resting shadow. */
+#support-ask .btn.secondary {
+  border: 1px solid var(--line-strong);
+  box-shadow: none;
+}
+
+#support-ask .btn.secondary:hover {
+  border: 1px solid var(--line-strong);
+  box-shadow: none;
+}
+
+#support-ask .ask-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+#support-ask .ask-actions .btn {
+  cursor: pointer;
+}
+
+@media (max-width: 480px) {
+  #support-ask {
+    width: calc(100% - 32px);
+    padding: 20px;
+  }
+
+  #support-ask .ask-actions {
+    flex-direction: column;
+  }
+
+  #support-ask .ask-actions .btn {
+    justify-content: center;
+  }
+}

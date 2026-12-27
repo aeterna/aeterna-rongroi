@@ -43,4 +43,16 @@
     <xhtml:link rel="alternate" hreflang="th" href="https://aeterna.github.io/aeterna-rongroi/fivem-ss-player/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://aeterna.github.io/aeterna-rongroi/en/fivem-ss-player/"/>
   </url>
+  <url>
+    <loc>https://aeterna.github.io/aeterna-rongroi/support/</loc>
+    <lastmod>{{rongroi.published_date}}</lastmod>
+    <xhtml:link rel="alternate" hreflang="th" href="https://aeterna.github.io/aeterna-rongroi/support/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aeterna.github.io/aeterna-rongroi/en/support/"/>
+  </url>
+  <url>
+    <loc>https://aeterna.github.io/aeterna-rongroi/en/support/</loc>
+    <lastmod>{{rongroi.published_date}}</lastmod>
+    <xhtml:link rel="alternate" hreflang="th" href="https://aeterna.github.io/aeterna-rongroi/support/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aeterna.github.io/aeterna-rongroi/en/support/"/>
+  </url>
 </urlset>
