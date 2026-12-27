@@ -1395,7 +1395,7 @@ mod tests {
     }
 
     #[test]
-    fn both_support_pages_ship_closed_with_the_same_three_packs() {
+    fn both_support_pages_ship_open_with_the_same_three_packs() {
         let mut first_ids = None;
         for page in SUPPORT_PAGES {
             let text = read(page);
@@ -1408,8 +1408,8 @@ mod tests {
             );
             assert_eq!(
                 attribute_value(main, "data-support-open").as_deref(),
-                Some("false"),
-                "{page}: the shop must ship closed"
+                Some("true"),
+                "{page}: the shop must ship open"
             );
             assert_eq!(
                 attribute_value(main, "data-source").as_deref(),
@@ -1428,12 +1428,9 @@ mod tests {
                 );
             }
 
-            let robots = tag_with_value(&text, "name", "robots")
-                .unwrap_or_else(|reason| panic!("{page}: {reason}"));
-            assert_eq!(
-                attribute_value(robots, "content").as_deref(),
-                Some("noindex"),
-                "{page}: closed page must carry robots noindex"
+            assert!(
+                !text.to_lowercase().contains("noindex"),
+                "{page}: an open page must not carry robots noindex"
             );
 
             let buttons: Vec<&str> = opening_tags(&text)
@@ -1472,7 +1469,7 @@ mod tests {
     }
 
     #[test]
-    fn both_support_pages_keep_the_status_line_and_done_note_before_the_packs() {
+    fn both_support_pages_keep_the_hidden_closed_notice_and_status_before_the_packs() {
         for page in SUPPORT_PAGES {
             let text = read(page);
             let closed = tag_with(&text, "data-support-closed")
@@ -1481,6 +1478,10 @@ mod tests {
                 attribute_value(closed, "class")
                     .is_some_and(|classes| classes.split_whitespace().any(|c| c == "note")),
                 "{page}: the closed notice has no note class"
+            );
+            assert!(
+                has_attribute(closed, "hidden"),
+                "{page}: the closed notice is not hidden"
             );
             let status = tag_with_value(&text, "id", "support-status")
                 .unwrap_or_else(|reason| panic!("{page}: {reason}"));
@@ -1529,6 +1530,31 @@ mod tests {
                 text.find(done).unwrap() < button_at,
                 "{page}: #support-done comes after the first pack"
             );
+        }
+    }
+
+    #[test]
+    fn both_support_pages_are_in_the_sitemap() {
+        let sitemap = read("site/sitemap.xml");
+        for page in [
+            "https://aeterna.github.io/aeterna-rongroi/support/",
+            "https://aeterna.github.io/aeterna-rongroi/en/support/",
+        ] {
+            let entry = sitemap
+                .split("<url>")
+                .find(|entry| entry.contains(&format!("<loc>{page}</loc>")))
+                .unwrap_or_else(|| panic!("sitemap has no {page}"));
+            for (lang, href) in [
+                ("th", "https://aeterna.github.io/aeterna-rongroi/support/"),
+                ("en", "https://aeterna.github.io/aeterna-rongroi/en/support/"),
+            ] {
+                assert!(
+                    entry.contains(&format!(
+                        "<xhtml:link rel=\"alternate\" hreflang=\"{lang}\" href=\"{href}\"/>"
+                    )),
+                    "{page}: no hreflang `{lang}` link"
+                );
+            }
         }
     }
 
