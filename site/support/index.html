@@ -35,13 +35,13 @@
   <div class="ruler" aria-hidden="true"></div>
 </header>
 
-<main class="wrap" id="support" data-support-open="true" data-token="13ddo-d6f811566c9a23d9f11ac9f647987251e4cb3a82" data-source="rongroi" data-page="rongroi-th" data-login="https://works-bot-edge-318165068499.us-central1.run.app/support/discord/start" data-msg-wait="กำลังพาไปหน้า Tebex" data-msg-fail="ไปหน้า Tebex ไม่สำเร็จ ยังไม่มีการเก็บเงิน ลองกดใหม่อีกครั้ง" data-msg-role="จะให้ยศกับ {name} กำลังพาไปหน้า Tebex" data-msg-cancel="ยังไม่ได้เชื่อม Discord เลือกแพ็กเพื่อลองใหม่ หรือจ่ายอย่างเดียวก็ได้" data-msg-login-fail="เชื่อม Discord ไม่สำเร็จ ยังไม่มีการเก็บเงิน ลองใหม่ หรือจ่ายอย่างเดียวก็ได้">
+<main class="wrap" id="support" data-support-open="true" data-token="13ddo-d6f811566c9a23d9f11ac9f647987251e4cb3a82" data-source="rongroi" data-page="rongroi-th" data-msg-lost="เชื่อม Discord แล้ว แต่แท็บนี้ไม่มีแพ็กที่คุณเลือกไว้ เลือกแพ็กอีกครั้ง" data-login="https://works-bot-edge-318165068499.us-central1.run.app/support/discord/start" data-msg-wait="กำลังพาไปหน้า Tebex" data-msg-fail="ไปหน้า Tebex ไม่สำเร็จ ยังไม่มีการเก็บเงิน ลองกดใหม่อีกครั้ง" data-msg-role="จะให้ยศกับ {name} กำลังพาไปหน้า Tebex" data-msg-cancel="ยังไม่ได้เชื่อม Discord เลือกแพ็กเพื่อลองใหม่ หรือจ่ายอย่างเดียวก็ได้" data-msg-login-fail="เชื่อม Discord ไม่สำเร็จ ยังไม่มีการเก็บเงิน ลองใหม่ หรือจ่ายอย่างเดียวก็ได้">
   <h1>สนับสนุน Rongroi</h1>
   <p class="lead">Rongroi ใช้ฟรีและได้ครบทุกฟีเจอร์ แพ็กด้านล่างคือการสนับสนุนคนทำ ไม่ใช่ค่าโปรแกรม</p>
   <p class="note" data-support-closed hidden><span>ยังไม่เปิดขาย ตอนนี้ดูรายละเอียดแพ็กได้ แต่ยังกดซื้อไม่ได้</span></p>
   <p id="support-status" role="status" aria-live="polite"></p>
   <div id="support-done" hidden tabindex="-1">
-    <p data-done-role hidden>กลับมาจากหน้า Tebex แล้ว ถ้าจ่ายสำเร็จ บอทจะให้ยศกับ <strong data-done-name></strong> ใน Discord ภายในไม่กี่นาที</p>
+    <p data-done-role hidden>กลับมาจากหน้า Tebex แล้ว ถ้าจ่ายสำเร็จ บอทจะให้ยศกับ <strong data-done-name></strong> ใน Discord ภายในไม่กี่นาที ถ้ายังไม่ได้ยศ เข้า <a href="https://discord.gg/eZ8CNrGe2b">Discord</a> กดปุ่ม "<span lang="th">รับยศ</span>" แล้วใส่เลขรายการในใบเสร็จ</p>
     <p data-done-plain>กลับมาจากหน้า Tebex แล้ว ขอบคุณที่สนับสนุน ถ้าอยากรับยศภายหลัง เข้า <a href="https://discord.gg/eZ8CNrGe2b">Discord</a> กดปุ่ม "<span lang="th">รับยศ</span>" แล้วใส่เลขรายการในใบเสร็จ</p>
   </div>
 
@@ -88,6 +88,7 @@
       <label for="listing-link">ลิงก์เซิร์ฟเวอร์ (ไม่บังคับ)</label>
       <input id="listing-link" type="url" name="listing-link" maxlength="200" placeholder="https://">
     </div>
+    <p id="listing-link-error" data-ask-link-error role="alert" hidden>ลิงก์ต้องขึ้นต้นด้วย https://</p>
     <div class="ask-actions">
       <button type="button" class="btn primary" data-ask-role>รับยศด้วย Discord</button>
       <button type="button" class="btn secondary" data-ask-pay>จ่ายอย่างเดียว</button>

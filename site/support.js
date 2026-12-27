@@ -6,8 +6,9 @@
   'use strict';
   var main = document.getElementById('support');
   if (!main) return;
-  var PAGE = location.origin + location.pathname;
-  var STORE_KEY = 'aeterna-support:' + location.pathname;
+  var PATH = location.pathname.replace(/index\.html$/, '');
+  var PAGE = location.origin + PATH;
+  var STORE_KEY = 'aeterna-support:' + PATH;
   var LOGIN_KEY = STORE_KEY + ':login';
   var DONE_KEY = STORE_KEY + ':done';
   var IDENT_RE = /^[a-z0-9]+-[a-f0-9]{40}$/;
@@ -62,6 +63,7 @@
   var MSG_ROLE = main.getAttribute('data-msg-role') || '';
   var MSG_CANCEL = main.getAttribute('data-msg-cancel') || '';
   var MSG_LOGIN_FAIL = main.getAttribute('data-msg-login-fail') || '';
+  var MSG_LOST = main.getAttribute('data-msg-lost') || '';
   var LOGIN = main.getAttribute('data-login') || '';
   var PAGE_ID = main.getAttribute('data-page') || '';
   var status = document.getElementById('support-status');
@@ -70,6 +72,7 @@
   var linkBox = dialog && dialog.querySelector('[data-ask-link]');
   var nameInput = dialog && dialog.querySelector('[name="listing-name"]');
   var linkInput = dialog && dialog.querySelector('[name="listing-link"]');
+  var linkError = dialog && dialog.querySelector('[data-ask-link-error]');
   var ask = null;
   function setButtons(disabled) { buttons.forEach(function (btn) { btn.disabled = disabled; }); }
   function showStatus(text) {
@@ -110,6 +113,28 @@
       if (url.protocol !== 'https:' || !url.hostname) return '';
       return text;
     } catch (e) { return ''; }
+  }
+  function clearLinkError() {
+    if (linkError) linkError.hidden = true;
+    if (linkInput) {
+      linkInput.removeAttribute('aria-invalid');
+      linkInput.removeAttribute('aria-describedby');
+    }
+  }
+  function showLinkError() {
+    if (linkError) linkError.hidden = false;
+    if (linkInput) {
+      linkInput.setAttribute('aria-invalid', 'true');
+      linkInput.setAttribute('aria-describedby', 'listing-link-error');
+      linkInput.focus();
+    }
+  }
+  function askLinkValue() {
+    if (!askLink() || !linkInput) return { ok: true, link: '' };
+    var raw = typeof linkInput.value === 'string' ? linkInput.value.trim() : '';
+    if (!raw) return { ok: true, link: '' };
+    var link = cleanLink(raw);
+    return { ok: link !== '', link: link };
   }
   function cleanName(value) {
     return typeof value === 'string' ? value.trim() : '';
@@ -159,20 +184,23 @@
     if (linkBox) linkBox.hidden = listing !== 'server';
     if (nameInput) nameInput.value = '';
     if (linkInput) linkInput.value = '';
+    clearLinkError();
     if (dialog && typeof dialog.showModal === 'function') dialog.showModal();
   }
   function pay() {
     if (!ask) return;
+    var link = askLinkValue();
+    if (!link.ok) { showLinkError(); return; }
     var name = askListing() && nameInput ? cleanName(nameInput.value) : '';
-    var link = askLink() && linkInput ? cleanLink(linkInput.value) : '';
     var pack = ask.pack;
     closeAsk();
-    start(pack, { name: name, link: link });
+    start(pack, { name: name, link: link.link });
   }
   function startLogin() {
     if (!ask) return;
+    var link = askLinkValue();
+    if (!link.ok) { showLinkError(); return; }
     var name = askListing() && nameInput ? cleanName(nameInput.value) : '';
-    var link = askLink() && linkInput ? cleanLink(linkInput.value) : '';
     var pack = ask.pack;
     closeAsk();
     var base = loginBase();
@@ -180,7 +208,7 @@
     var n;
     try {
       n = randomToken();
-      sessionStorage.setItem(LOGIN_KEY, JSON.stringify({ n: n, pack: pack, name: name, link: link }));
+      sessionStorage.setItem(LOGIN_KEY, JSON.stringify({ n: n, pack: pack, name: name, link: link.link }));
     } catch (e) { showMessage(MSG_LOGIN_FAIL); return; }
     location.assign(base + '?page=' + PAGE_ID + '&n=' + n);
   }
@@ -282,15 +310,15 @@
 
   function processLogin() {
     if (!loginParams) return;
+    var result = loginParams.get('support') || '';
     var saved = loadLogin();
     try { sessionStorage.removeItem(LOGIN_KEY); } catch (e) {}
-    if (!saved || loginParams.get('n') !== saved.n) return;
-    var result = loginParams.get('support') || '';
     if (result === 'cancel') { showMessage(MSG_CANCEL); return; }
     if (result !== 'ok') { showMessage(MSG_LOGIN_FAIL); return; }
+    if (!saved || loginParams.get('n') !== saved.n) { showMessage(MSG_LOST); return; }
     var claim = loginParams.get('claim') || '';
     if (!CLAIM_RE.test(claim)) { showMessage(MSG_LOGIN_FAIL); return; }
-    var discord = (loginParams.get('name') || '').slice(0, 60);
+    var discord = Array.from(loginParams.get('name') || '').slice(0, 60).join('');
     start(saved.pack, {
       claim: claim,
       name: cleanName(saved.name),
@@ -311,6 +339,7 @@
     if (roleBtn) roleBtn.addEventListener('click', startLogin);
     if (payBtn) payBtn.addEventListener('click', pay);
     if (closeBtn) closeBtn.addEventListener('click', closeAsk);
+    if (linkInput) linkInput.addEventListener('input', clearLinkError);
   }
   function onReturn() {
     history.replaceState(null, '', PAGE);

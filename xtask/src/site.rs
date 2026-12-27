@@ -1402,7 +1402,7 @@ mod tests {
         element_from(text, tag, "</dialog>")
     }
 
-    /// The login fork dialog: its title, one paragraph and the three buttons with their labels.
+    /// The login fork dialog: its title, the intro and link-error paragraphs and the three buttons.
     fn check_support_ask(text: &str, title: &str, labels: [&str; 3]) -> Result<(), String> {
         let dialog = support_ask_dialog(text)?;
         let title_tag = tag_with_value(dialog, "id", "support-ask-title")?;
@@ -1417,9 +1417,9 @@ mod tests {
             .into_iter()
             .filter(|tag| tag.starts_with("<p"))
             .count()
-            != 1
+            != 2
         {
-            return Err("the dialog does not have one paragraph".to_owned());
+            return Err("the dialog does not have the intro and link-error paragraphs".to_owned());
         }
         let buttons = opening_tags(dialog)
             .into_iter()
@@ -1544,6 +1544,63 @@ mod tests {
             );
         }
         Ok(())
+    }
+
+    /// The lost-pack message on `main`, the link-error line in the dialog, and the sentence that now ends
+    /// the role paragraph, each the exact squashed text the language expects.
+    fn check_support_lost_and_link_error(
+        page: &str,
+        lost: &str,
+        error: &str,
+        role_tail: &str,
+    ) -> Result<(), String> {
+        let text = read(page);
+        let main = tag_with(&text, "data-support-open")?;
+        if attribute_value(main, "data-msg-lost").as_deref() != Some(lost) {
+            return Err("the lost-pack message is missing or wrong".to_owned());
+        }
+        let dialog = support_ask_dialog(&text)?;
+        let error_tag = tag_with(dialog, "data-ask-link-error")?;
+        if !error_tag.starts_with("<p")
+            || attribute_value(error_tag, "id").as_deref() != Some("listing-link-error")
+            || attribute_value(error_tag, "role").as_deref() != Some("alert")
+            || !has_attribute(error_tag, "hidden")
+        {
+            return Err("the link-error line is not a hidden role=alert paragraph".to_owned());
+        }
+        let error_el = element_from(dialog, error_tag, "</p>")?;
+        if squash(&strip_tags(error_el)) != error {
+            return Err("the link-error line does not say what it must".to_owned());
+        }
+        let done_tag = tag_with_value(&text, "id", "support-done")?;
+        let done = element_from(&text, done_tag, "</div>")?;
+        let role_tag = tag_with(done, "data-done-role")?;
+        let role = element_from(done, role_tag, "</p>")?;
+        if !squash(role).ends_with(role_tail) {
+            return Err("the role paragraph lost its new sentence".to_owned());
+        }
+        Ok(())
+    }
+
+    #[test]
+    fn both_support_pages_warn_about_a_lost_pack_and_a_bad_link() {
+        for (page, lost, error, role_tail) in [
+            (
+                SUPPORT_PAGES[0],
+                "เชื่อม Discord แล้ว แต่แท็บนี้ไม่มีแพ็กที่คุณเลือกไว้ เลือกแพ็กอีกครั้ง",
+                "ลิงก์ต้องขึ้นต้นด้วย https://",
+                "ถ้ายังไม่ได้ยศ เข้า Discord กดปุ่ม \"รับยศ\" แล้วใส่เลขรายการในใบเสร็จ",
+            ),
+            (
+                SUPPORT_PAGES[1],
+                "Discord is connected, but this tab does not have the pack you chose. Choose a pack again",
+                "The link must start with https://",
+                "If the role has not arrived, join our Discord, press the \"รับยศ\" (Get role) button and enter the transaction ID from the receipt.",
+            ),
+        ] {
+            check_support_lost_and_link_error(page, lost, error, role_tail)
+                .unwrap_or_else(|reason| panic!("{page}: {reason}"));
+        }
     }
 
     #[test]

@@ -1347,6 +1347,19 @@ footer p {
   border-color: var(--blue);
 }
 
+/* A short red line for a bad listing link, below the link input. The red keeps 4.5:1 on the white dialog
+   card, and the [hidden] state hides it until support.js reveals it. */
+#support-ask [data-ask-link-error] {
+  color: #a00000;
+  font-size: 0.88rem;
+  line-height: 1.4;
+  margin: -8px 0 14px;
+}
+
+#support-ask [data-ask-link-error][hidden] {
+  display: none;
+}
+
 /* The dialog card is white, so the secondary buttons need a hairline edge and no resting shadow. */
 #support-ask .btn.secondary {
   border: 1px solid var(--line-strong);
