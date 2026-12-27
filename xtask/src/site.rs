@@ -1340,9 +1340,9 @@ mod tests {
     const SUPPORT_PAGES: [&str; 2] = ["site/support/index.html", "site/en/support/index.html"];
     const SUPPORT_TOKEN: &str = "13ddo-d6f811566c9a23d9f11ac9f647987251e4cb3a82";
     const SUPPORT_PACKS: [(&str, &str, &str); 3] = [
-        ("7915513", "Supporter", "4.99"),
-        ("7915514", "Supporter Plus", "9.99"),
-        ("7915515", "Server Supporter", "19.99"),
+        ("7915513", "Supporter", "$4.99"),
+        ("7915514", "Supporter Plus", "$9.99"),
+        ("7915515", "Server Supporter", "$19.99"),
     ];
 
     #[test]
@@ -1413,9 +1413,31 @@ mod tests {
                         .is_some_and(|label| label.contains(name) && label.contains(price)),
                     "{page}: pack {id} aria-label does not name its pack and price"
                 );
-                assert!(
-                    squash(&text).contains(price),
-                    "{page}: pack {id} price {price} is not shown"
+                let button_at = text
+                    .find(button)
+                    .unwrap_or_else(|| panic!("{page}: pack {id} button is not in the page"));
+                let before = &text[..button_at];
+                let h3_at = before
+                    .rfind("<h3>")
+                    .unwrap_or_else(|| panic!("{page}: pack {id} has no h3 before its button"));
+                let card = &text[h3_at..button_at + button.len()];
+                let (h3_body, _) = card
+                    .strip_prefix("<h3>")
+                    .and_then(|rest| rest.split_once("</h3>"))
+                    .unwrap_or_else(|| panic!("{page}: pack {id} card has no h3"));
+                assert_eq!(
+                    strip_tags(h3_body),
+                    name,
+                    "{page}: pack {id} h3 is not `{name}`"
+                );
+                let (strong_body, _) = card
+                    .split_once("<strong>")
+                    .and_then(|(_, rest)| rest.split_once("</strong>"))
+                    .unwrap_or_else(|| panic!("{page}: pack {id} card has no strong price"));
+                assert_eq!(
+                    strip_tags(strong_body),
+                    price,
+                    "{page}: pack {id} price is not `{price}`"
                 );
                 ids.push(id.to_owned());
             }
@@ -1438,6 +1460,73 @@ mod tests {
             );
             assert!(!text.contains("บริจาค"), "{page}: says `บริจาค`");
         }
+    }
+
+    #[test]
+    fn both_support_pages_keep_the_status_line_and_done_note_before_the_packs() {
+        for page in SUPPORT_PAGES {
+            let text = read(page);
+            let closed = tag_with(&text, "data-support-closed")
+                .unwrap_or_else(|reason| panic!("{page}: {reason}"));
+            assert!(
+                attribute_value(closed, "class")
+                    .is_some_and(|classes| classes.split_whitespace().any(|c| c == "note")),
+                "{page}: the closed notice has no note class"
+            );
+            let status = tag_with_value(&text, "id", "support-status")
+                .unwrap_or_else(|reason| panic!("{page}: {reason}"));
+            assert!(
+                !has_attribute(status, "hidden"),
+                "{page}: #support-status is hidden"
+            );
+            assert_eq!(
+                attribute_value(status, "role").as_deref(),
+                Some("status"),
+                "{page}: #support-status has no role=status"
+            );
+            assert_eq!(
+                attribute_value(status, "aria-live").as_deref(),
+                Some("polite"),
+                "{page}: #support-status has no aria-live=polite"
+            );
+            let status_el = element_from(&text, status, "</p>")
+                .unwrap_or_else(|reason| panic!("{page}: {reason}"));
+            assert_eq!(
+                status_el,
+                format!("{status}</p>"),
+                "{page}: #support-status does not start empty"
+            );
+            let done = tag_with_value(&text, "id", "support-done")
+                .unwrap_or_else(|reason| panic!("{page}: {reason}"));
+            assert!(
+                has_attribute(done, "hidden"),
+                "{page}: #support-done is not hidden"
+            );
+            assert_eq!(
+                attribute_value(done, "tabindex").as_deref(),
+                Some("-1"),
+                "{page}: #support-done has no tabindex=-1"
+            );
+            let first_button = opening_tags(&text)
+                .into_iter()
+                .find(|tag| tag.starts_with("<button") && has_attribute(tag, "data-pack"))
+                .unwrap_or_else(|| panic!("{page}: no data-pack button"));
+            let button_at = text.find(first_button).unwrap();
+            assert!(
+                text.find(status).unwrap() < button_at,
+                "{page}: #support-status comes after the first pack"
+            );
+            assert!(
+                text.find(done).unwrap() < button_at,
+                "{page}: #support-done comes after the first pack"
+            );
+        }
+    }
+
+    #[test]
+    fn the_support_script_has_the_shared_header() {
+        let js = read("site/support.js");
+        check_script_header(&js).unwrap_or_else(|reason| panic!("site/support.js: {reason}"));
     }
 
     #[test]

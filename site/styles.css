@@ -340,6 +340,14 @@ nav.lang a[aria-current="page"] {
   margin-top: 3px;
 }
 
+[data-support-closed][hidden] {
+  display: none;
+}
+
+#support-status {
+  margin: 0;
+}
+
 /* Sections: a rounded title with a gradient dot, like a chapter of the reference site. */
 section {
   padding: 64px 0 0;
@@ -1237,9 +1245,17 @@ footer p {
   font-size: 0.97rem;
 }
 
+.packs strong {
+  font-family: var(--display);
+  font-size: 1.6rem;
+  line-height: 1.2;
+  color: var(--navy);
+}
+
 .packs .btn {
   margin-top: auto;
   justify-content: center;
+  cursor: pointer;
 }
 
 .btn:disabled,

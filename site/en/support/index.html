@@ -39,7 +39,11 @@
 <main class="wrap" id="support" data-support-open="false" data-token="13ddo-d6f811566c9a23d9f11ac9f647987251e4cb3a82" data-source="rongroi" data-msg-wait="Taking you to Tebex" data-msg-fail="We could not open Tebex. You have not been charged. Please try again.">
   <h1>Support Rongroi</h1>
   <p class="lead">Rongroi is free, with every feature included. The packs below support the people who make it. They are not a licence.</p>
-  <p data-support-closed>Not on sale yet. You can read about the packs, but you cannot buy one yet.</p>
+  <p class="note" data-support-closed><span>Not on sale yet. You can read about the packs, but you cannot buy one yet.</span></p>
+  <p id="support-status" role="status" aria-live="polite"></p>
+  <div id="support-done" hidden tabindex="-1">
+    <p>You are back from Tebex. If the payment went through, Tebex emails you a receipt. Open a ticket in our <a href="https://discord.gg/eZ8CNrGe2b">Discord</a> with the transaction ID to get your role.</p>
+  </div>
 
   <section>
     <h2>Choose a pack</h2>
@@ -70,11 +74,7 @@
         <button type="button" class="btn primary" data-pack="7915515" aria-label="Buy the Server Supporter pack for $19.99 on Tebex" disabled>Pay on Tebex</button>
       </div>
     </div>
-    <p id="support-status" role="status" aria-live="polite" hidden></p>
     <noscript><p>The buy buttons need JavaScript</p></noscript>
-    <div id="support-done" hidden>
-      <p>You are back from Tebex. If the payment went through, Tebex emails you a receipt. Open a ticket in our <a href="https://discord.gg/eZ8CNrGe2b">Discord</a> with the transaction ID to get your role.</p>
-    </div>
   </section>
 
   <section>

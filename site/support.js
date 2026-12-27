@@ -5,19 +5,33 @@
 (function () {
   'use strict';
   var main = document.getElementById('support');
-  if (!main || main.getAttribute('data-support-open') !== 'true') return;
+  if (!main) return;
   var PAGE = location.origin + location.pathname;
+  var STORE_KEY = 'aeterna-support:' + location.pathname;
+  var closed = main.querySelector('[data-support-closed]');
+  var done = document.getElementById('support-done');
+  var mode = new URLSearchParams(location.search || '').get('support');
+  function clearStore() { try { sessionStorage.removeItem(STORE_KEY); } catch (e) {} }
+  if (mode === 'done') {
+    history.replaceState(null, '', PAGE);
+    clearStore();
+    if (closed) closed.hidden = true;
+    if (done) {
+      done.hidden = false;
+      done.scrollIntoView({ block: 'center' });
+      done.focus({ preventScroll: true });
+    }
+    return;
+  }
+  if (main.getAttribute('data-support-open') !== 'true') return;
   var API = 'https://headless.tebex.io/api/accounts/' + encodeURIComponent(main.getAttribute('data-token') || '');
   var BASKETS = 'https://headless.tebex.io/api/baskets/';
   var SOURCE = main.getAttribute('data-source') || '';
   var MSG_WAIT = main.getAttribute('data-msg-wait') || '';
   var MSG_FAIL = main.getAttribute('data-msg-fail') || '';
-  var STORE_KEY = 'aeterna-support:' + location.pathname;
   var IDENT_RE = /^[a-z0-9]+-[a-f0-9]{40}$/;
   var PACK_RE = /^\d+$/;
-  var closed = main.querySelector('[data-support-closed]');
   var status = document.getElementById('support-status');
-  var done = document.getElementById('support-done');
   var buttons = Array.prototype.slice.call(main.querySelectorAll('button[data-pack]'));
   var packs = {};
   buttons.forEach(function (btn) { packs[btn.getAttribute('data-pack')] = true; });
@@ -25,9 +39,7 @@
   function showStatus(text) {
     if (!status) return;
     status.textContent = text;
-    status.hidden = false;
   }
-  function clearStore() { try { sessionStorage.removeItem(STORE_KEY); } catch (e) {} }
   function store(ident, pack) {
     try {
       sessionStorage.setItem(STORE_KEY, JSON.stringify({ ident: ident, pack: pack }));
@@ -43,7 +55,12 @@
       return Object.prototype.hasOwnProperty.call(packs, value.pack) ? value : null;
     } catch (e) { return null; }
   }
-  function fail() { showStatus(MSG_FAIL); setButtons(false); clearStore(); }
+  function fail() {
+    showStatus(MSG_FAIL);
+    if (status) status.scrollIntoView({ block: 'center' });
+    setButtons(false);
+    clearStore();
+  }
   function request(url, options) {
     var ctrl = new AbortController();
     var timer = setTimeout(function () { ctrl.abort(); }, 15000);
@@ -144,20 +161,14 @@
     if (!saved) { fail(); return; }
     setButtons(true);
     showStatus(MSG_WAIT);
+    if (status) status.scrollIntoView({ block: 'center' });
     finish(saved.ident, saved.pack).catch(function () { fail(); });
   }
-  function onDone() {
-    history.replaceState(null, '', PAGE);
-    clearStore();
-    if (done) done.hidden = false;
-  }
-  var mode = new URLSearchParams(location.search || '').get('support');
   if (mode === 'return') onReturn();
-  else if (mode === 'done') onDone();
   addEventListener('pageshow', function (event) {
     if (event && event.persisted) {
       setButtons(false);
-      if (status) status.hidden = true;
+      showStatus('');
     }
   });
 })();

@@ -39,7 +39,11 @@
 <main class="wrap" id="support" data-support-open="false" data-token="13ddo-d6f811566c9a23d9f11ac9f647987251e4cb3a82" data-source="rongroi" data-msg-wait="กำลังพาไปหน้า Tebex" data-msg-fail="ไปหน้า Tebex ไม่สำเร็จ ยังไม่มีการเก็บเงิน ลองกดใหม่อีกครั้ง">
   <h1>สนับสนุน Rongroi</h1>
   <p class="lead">Rongroi ใช้ฟรีและได้ครบทุกฟีเจอร์ แพ็กด้านล่างคือการสนับสนุนคนทำ ไม่ใช่ค่าโปรแกรม</p>
-  <p data-support-closed>ยังไม่เปิดขาย ตอนนี้ดูรายละเอียดแพ็กได้ แต่ยังกดซื้อไม่ได้</p>
+  <p class="note" data-support-closed><span>ยังไม่เปิดขาย ตอนนี้ดูรายละเอียดแพ็กได้ แต่ยังกดซื้อไม่ได้</span></p>
+  <p id="support-status" role="status" aria-live="polite"></p>
+  <div id="support-done" hidden tabindex="-1">
+    <p>กลับมาจากหน้า Tebex แล้ว ถ้าจ่ายสำเร็จ Tebex จะส่งใบเสร็จไปทางอีเมล เปิด ticket ใน <a href="https://discord.gg/eZ8CNrGe2b">Discord</a> พร้อมเลขรายการเพื่อรับยศ</p>
+  </div>
 
   <section>
     <h2>เลือกแพ็ก</h2>
@@ -70,11 +74,7 @@
         <button type="button" class="btn primary" data-pack="7915515" aria-label="ซื้อแพ็ก Server Supporter ราคา $19.99 ผ่าน Tebex" disabled>ไปจ่ายที่ Tebex</button>
       </div>
     </div>
-    <p id="support-status" role="status" aria-live="polite" hidden></p>
     <noscript><p>ปุ่มซื้อต้องใช้ JavaScript</p></noscript>
-    <div id="support-done" hidden>
-      <p>กลับมาจากหน้า Tebex แล้ว ถ้าจ่ายสำเร็จ Tebex จะส่งใบเสร็จไปทางอีเมล เปิด ticket ใน <a href="https://discord.gg/eZ8CNrGe2b">Discord</a> พร้อมเลขรายการเพื่อรับยศ</p>
-    </div>
   </section>
 
   <section>
