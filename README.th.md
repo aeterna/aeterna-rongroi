@@ -17,7 +17,7 @@
 
 ไฟล์เดียว ไม่ต้องติดตั้ง ไม่ต่อเน็ต · [ไฟล์ทั้งหมดและ SHA256SUMS](https://github.com/aeterna/aeterna-rongroi/releases/tag/v2026.12.25-0.20.0)
 
-**[ลองบนเว็บ](https://aeterna.github.io/aeterna-rongroi/) · [คู่มือ SS](docs/screenshare-guide.th.md) · [Rules](docs/rules-reference.th.md) · [ผลทดสอบ](docs/test-results.th.md) · [ความเป็นส่วนตัว](PRIVACY.md) · [Discord](https://discord.gg/eZ8CNrGe2b)**
+**[ลองบนเว็บ](https://aeterna.github.io/aeterna-rongroi/) · [คู่มือ SS](docs/screenshare-guide.th.md) · [Rules](docs/rules-reference.th.md) · [ผลทดสอบ](docs/test-results.th.md) · [ความเป็นส่วนตัว](PRIVACY.md) · [ผู้สนับสนุน](docs/supporters.th.md) · [Discord](https://discord.gg/eZ8CNrGe2b)**
 
 [![Release](https://img.shields.io/badge/Release-0.20.0-0869b0?style=flat-square&logo=windows)](https://github.com/aeterna/aeterna-rongroi/releases)
 [![Rules](https://img.shields.io/badge/Rules-85-6a4fe0?style=flat-square)](docs/rules-reference.th.md)

@@ -17,7 +17,7 @@
 
 One portable file · no install · no network · [all files and SHA256SUMS](https://github.com/aeterna/aeterna-rongroi/releases/tag/v2026.12.25-0.20.0)
 
-**[Try it on the website](https://aeterna.github.io/aeterna-rongroi/en/) · [Screenshare guide](docs/screenshare-guide.md) · [Rules](docs/rules-reference.md) · [Test results](docs/test-results.md) · [Privacy](PRIVACY.md) · [Discord](https://discord.gg/eZ8CNrGe2b)**
+**[Try it on the website](https://aeterna.github.io/aeterna-rongroi/en/) · [Screenshare guide](docs/screenshare-guide.md) · [Rules](docs/rules-reference.md) · [Test results](docs/test-results.md) · [Privacy](PRIVACY.md) · [Supporters](docs/supporters.md) · [Discord](https://discord.gg/eZ8CNrGe2b)**
 
 [![Release](https://img.shields.io/badge/Release-0.20.0-0869b0?style=flat-square&logo=windows)](https://github.com/aeterna/aeterna-rongroi/releases)
 [![Rules](https://img.shields.io/badge/Rules-85-6a4fe0?style=flat-square)](docs/rules-reference.md)
