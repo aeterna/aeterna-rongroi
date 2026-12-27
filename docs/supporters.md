@@ -2,9 +2,9 @@
 
 **English** · [ภาษาไทย](supporters.th.md)
 
-These people and servers pay to support aeterna-rongroi. Thank you.
+These people and servers pay to support aeterna-rongroi and [nakara-oss](https://github.com/aeterna/nakara-oss). Thank you.
 
-The tool is free for everyone, with every feature included. Paying does not unlock anything in it.
+Both are free for everyone, with every feature included. Paying does not unlock anything in them.
 
 ## Servers
 
