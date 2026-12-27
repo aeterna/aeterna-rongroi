@@ -1737,6 +1737,41 @@ mod tests {
     }
 
     #[test]
+    fn both_support_pages_say_they_contact_the_bot_and_discord() {
+        for (page, sentence, no_tracker) in [
+            (
+                SUPPORT_PAGES[0],
+                "หน้านี้ติดต่อ Tebex เมื่อคุณซื้อ และติดต่อบอทของเรากับ Discord เมื่อคุณเลือกรับยศ",
+                "หน้านี้ไม่มี tracker ไม่มี cookie",
+            ),
+            (
+                SUPPORT_PAGES[1],
+                "This page contacts Tebex when you buy, and our bot and Discord when you choose the role",
+                "This page has no tracker and no cookie",
+            ),
+        ] {
+            let text = read(page);
+            assert!(
+                text.contains(&format!("<li>{sentence}</li>")),
+                "{page}: no list item says `{sentence}`"
+            );
+            let footer = element_from(&text, "<footer>", "</footer>")
+                .unwrap_or_else(|reason| panic!("{page}: {reason}"));
+            let footer_text = squash(&strip_tags(footer));
+            let sentence_at = footer_text
+                .find(sentence)
+                .unwrap_or_else(|| panic!("{page}: footer does not say `{sentence}`"));
+            let no_tracker_at = footer_text
+                .find(no_tracker)
+                .unwrap_or_else(|| panic!("{page}: footer does not say `{no_tracker}`"));
+            assert!(
+                no_tracker_at < sentence_at,
+                "{page}: footer puts `{no_tracker}` after the contact sentence"
+            );
+        }
+    }
+
+    #[test]
     fn both_support_pages_are_in_the_sitemap() {
         let sitemap = read("site/sitemap.xml");
         for page in [

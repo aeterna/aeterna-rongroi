@@ -1347,6 +1347,17 @@ footer p {
   border-color: var(--blue);
 }
 
+/* The dialog card is white, so the secondary buttons need a hairline edge and no resting shadow. */
+#support-ask .btn.secondary {
+  border: 1px solid var(--line-strong);
+  box-shadow: none;
+}
+
+#support-ask .btn.secondary:hover {
+  border: 1px solid var(--line-strong);
+  box-shadow: none;
+}
+
 #support-ask .ask-actions {
   display: flex;
   flex-wrap: wrap;
