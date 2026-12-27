@@ -1394,6 +1394,209 @@ mod tests {
         );
     }
 
+    fn support_ask_dialog(text: &str) -> Result<&str, String> {
+        let tag = tag_with_value(text, "id", "support-ask")?;
+        if attribute_value(tag, "aria-labelledby").as_deref() != Some("support-ask-title") {
+            return Err("the dialog is not labelled by `support-ask-title`".to_owned());
+        }
+        element_from(text, tag, "</dialog>")
+    }
+
+    /// The login fork dialog: its title, one paragraph and the three buttons with their labels.
+    fn check_support_ask(text: &str, title: &str, labels: [&str; 3]) -> Result<(), String> {
+        let dialog = support_ask_dialog(text)?;
+        let title_tag = tag_with_value(dialog, "id", "support-ask-title")?;
+        if !title_tag.starts_with("<h2") {
+            return Err("`support-ask-title` is not an h2".to_owned());
+        }
+        let shown = squash(&strip_tags(element_from(dialog, title_tag, "</h2>")?));
+        if shown != title {
+            return Err(format!("the dialog title is `{shown}`, not `{title}`"));
+        }
+        if opening_tags(dialog)
+            .into_iter()
+            .filter(|tag| tag.starts_with("<p"))
+            .count()
+            != 1
+        {
+            return Err("the dialog does not have one paragraph".to_owned());
+        }
+        let buttons = opening_tags(dialog)
+            .into_iter()
+            .filter(|tag| tag.starts_with("<button"))
+            .count();
+        if buttons != 3 {
+            return Err(format!("the dialog has {buttons} buttons, not 3"));
+        }
+        for (hook, label) in [
+            ("data-ask-role", labels[0]),
+            ("data-ask-pay", labels[1]),
+            ("data-ask-close", labels[2]),
+        ] {
+            let button = tag_with(dialog, hook)?;
+            if !button.starts_with("<button") {
+                return Err(format!("`{hook}` is not a button"));
+            }
+            if attribute_value(button, "type").as_deref() != Some("button") {
+                return Err(format!("`{hook}` is not type=button"));
+            }
+            let body = element_from(dialog, button, "</button>")?;
+            if squash(&strip_tags(body)) != label {
+                return Err(format!("`{hook}` does not say `{label}`"));
+            }
+        }
+        for (hook, class) in [("data-ask-role", "primary"), ("data-ask-pay", "secondary")] {
+            let button = tag_with(dialog, hook)?;
+            if !attribute_value(button, "class")
+                .is_some_and(|classes| classes.split_whitespace().any(|name| name == class))
+            {
+                return Err(format!("`{hook}` has no `{class}` class"));
+            }
+        }
+        Ok(())
+    }
+
+    /// Both optional listing fields, hidden at the start, with their labels and limits.
+    fn check_support_ask_fields(text: &str) -> Result<(), String> {
+        let dialog = support_ask_dialog(text)?;
+        for (hook, name, kind, maxlength, placeholder) in [
+            ("data-ask-listing", "listing-name", "text", "60", None),
+            (
+                "data-ask-link",
+                "listing-link",
+                "url",
+                "200",
+                Some("https://"),
+            ),
+        ] {
+            let wrapper = tag_with(dialog, hook)?;
+            if !has_attribute(wrapper, "hidden") {
+                return Err(format!("`{hook}` is not hidden at the start"));
+            }
+            let fieldset = element_from(dialog, wrapper, "</div>")?;
+            let input = opening_tags(fieldset)
+                .into_iter()
+                .find(|tag| {
+                    tag.starts_with("<input")
+                        && attribute_value(tag, "name").as_deref() == Some(name)
+                })
+                .ok_or_else(|| format!("no input named `{name}`"))?;
+            if attribute_value(input, "type").as_deref() != Some(kind) {
+                return Err(format!("`{name}` is not type={kind}"));
+            }
+            if attribute_value(input, "maxlength").as_deref() != Some(maxlength) {
+                return Err(format!("`{name}` maxlength is not {maxlength}"));
+            }
+            if attribute_value(input, "placeholder").as_deref() != placeholder {
+                return Err(format!("`{name}` placeholder is not {placeholder:?}"));
+            }
+            let label = opening_tags(fieldset)
+                .into_iter()
+                .find(|tag| {
+                    tag.starts_with("<label")
+                        && attribute_value(tag, "for").as_deref() == Some(name)
+                })
+                .ok_or_else(|| format!("`{name}` has no label"))?;
+            if squash(&strip_tags(element_from(fieldset, label, "</label>")?)).is_empty() {
+                return Err(format!("`{name}` has an empty label"));
+            }
+        }
+        Ok(())
+    }
+
+    /// `data-listing` on the listing packs, and both done paragraphs with the role one hidden.
+    fn check_support_listing_and_done(text: &str) -> Result<(), String> {
+        for (id, expected) in [
+            ("7915513", None),
+            ("7915514", Some("name")),
+            ("7915515", Some("server")),
+        ] {
+            let button = tag_with_value(text, "data-pack", id)?;
+            if attribute_value(button, "data-listing").as_deref() != expected {
+                return Err(format!("pack {id}: data-listing is not {expected:?}"));
+            }
+        }
+        let done_tag = tag_with_value(text, "id", "support-done")?;
+        let done = element_from(text, done_tag, "</div>")?;
+        let paragraphs = opening_tags(done)
+            .into_iter()
+            .filter(|tag| tag.starts_with("<p"))
+            .count();
+        if paragraphs != 2 {
+            return Err(format!("#support-done has {paragraphs} paragraphs, not 2"));
+        }
+        let role_tag = tag_with(done, "data-done-role")?;
+        if !role_tag.starts_with("<p") || !has_attribute(role_tag, "hidden") {
+            return Err("`data-done-role` is not a hidden paragraph".to_owned());
+        }
+        let role = element_from(done, role_tag, "</p>")?;
+        if !tag_with(role, "data-done-name")?.starts_with("<strong") {
+            return Err("`data-done-name` is not a strong".to_owned());
+        }
+        let plain_tag = tag_with(done, "data-done-plain")?;
+        if !plain_tag.starts_with("<p") || has_attribute(plain_tag, "hidden") {
+            return Err("`data-done-plain` is not a visible paragraph".to_owned());
+        }
+        let plain = element_from(done, plain_tag, "</p>")?;
+        if !plain.contains("<a ") || !plain.contains("lang=\"th\"") {
+            return Err(
+                "the plain thanks paragraph lost its Discord link or Thai label".to_owned(),
+            );
+        }
+        Ok(())
+    }
+
+    #[test]
+    fn both_support_pages_offer_the_discord_role_before_paying() {
+        const LOGIN: &str =
+            "https://works-bot-edge-318165068499.us-central1.run.app/support/discord/start";
+        for (page, page_id, title, labels) in [
+            (
+                SUPPORT_PAGES[0],
+                "rongroi-th",
+                "รับยศใน Discord ของเราด้วยไหม",
+                ["รับยศด้วย Discord", "จ่ายอย่างเดียว", "ยกเลิก"],
+            ),
+            (
+                SUPPORT_PAGES[1],
+                "rongroi-en",
+                "Do you want a role in our Discord?",
+                ["Get the role with Discord", "Just pay", "Cancel"],
+            ),
+        ] {
+            let text = read(page);
+            let main = tag_with(&text, "data-support-open")
+                .unwrap_or_else(|reason| panic!("{page}: {reason}"));
+            assert_eq!(
+                attribute_value(main, "data-login").as_deref(),
+                Some(LOGIN),
+                "{page}: data-login"
+            );
+            assert_eq!(
+                attribute_value(main, "data-page").as_deref(),
+                Some(page_id),
+                "{page}: data-page"
+            );
+            let msg_role = attribute_value(main, "data-msg-role")
+                .unwrap_or_else(|| panic!("{page}: no data-msg-role"));
+            assert!(
+                msg_role.contains("{name}"),
+                "{page}: data-msg-role has no {{name}} placeholder"
+            );
+            for attr in ["data-msg-cancel", "data-msg-login-fail"] {
+                assert!(
+                    attribute_value(main, attr).is_some_and(|value| !value.is_empty()),
+                    "{page}: `{attr}` is empty"
+                );
+            }
+            check_support_ask(&text, title, labels)
+                .unwrap_or_else(|reason| panic!("{page}: {reason}"));
+            check_support_ask_fields(&text).unwrap_or_else(|reason| panic!("{page}: {reason}"));
+            check_support_listing_and_done(&text)
+                .unwrap_or_else(|reason| panic!("{page}: {reason}"));
+        }
+    }
+
     #[test]
     fn both_support_pages_ship_open_with_the_same_three_packs() {
         let mut first_ids = None;
@@ -1546,7 +1749,10 @@ mod tests {
                 .unwrap_or_else(|| panic!("sitemap has no {page}"));
             for (lang, href) in [
                 ("th", "https://aeterna.github.io/aeterna-rongroi/support/"),
-                ("en", "https://aeterna.github.io/aeterna-rongroi/en/support/"),
+                (
+                    "en",
+                    "https://aeterna.github.io/aeterna-rongroi/en/support/",
+                ),
             ] {
                 assert!(
                     entry.contains(&format!(
