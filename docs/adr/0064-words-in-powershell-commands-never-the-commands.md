@@ -5,6 +5,7 @@
   item 2 on a GitHub-hosted runner; implemented on 2026-10-08 in three changes ("As built")
 - Date: 2026-10-08
 - Amended: 2026-10-09, section 6's account comparison built ("Amendment: whose history it is")
+- Amended: 2027-01-01, a base64 literal is read as UTF-8 too ("Amendment: a base64 literal that holds UTF-8")
 
 ## Context
 
@@ -357,6 +358,22 @@ The history rules' `falsepositives`, the screenshare guide and `docs/architectur
 
 A release build's full scan on the development PC the same day gave `account: same` on all six history
 observations and on no log observation.
+
+## Amendment: a base64 literal that holds UTF-8 (2027-01-01)
+
+Section 2 reads a `FromBase64String('…')` literal as UTF-16LE only. That is right for the argument of
+`-EncodedCommand`, where PowerShell accepts nothing else
+([Microsoft](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_powershell_exe)),
+and wrong for a literal: a script chooses the encoding itself, and
+`[Text.Encoding]::UTF8.GetString([Convert]::FromBase64String('…')) | iex` is a common form.
+
+Run against the parser on 2027-01-01, a download line in that form gave `encoded_command: true`,
+`decoded: true` and `download_then_execute: false`. Read as UTF-16LE, its bytes are unrelated characters that
+pass the test for printable text, so the report said the text was decoded when it was not.
+
+A literal is now read as UTF-8 as well as UTF-16LE, and `decoded` is true only when a reading gave text. The
+argument of `-EncodedCommand` is read as before. The limits of section 2 (two levels, 64 KiB each) and the rule
+that no text is kept do not change, and no new source is read.
 
 ## Consequences (if accepted)
 
