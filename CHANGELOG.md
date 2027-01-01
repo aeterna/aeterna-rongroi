@@ -12,6 +12,9 @@ and the project uses [Semantic Versioning](https://semver.org/).
 ### Changed
 - The landing pages are about half as long. The comparison with a score, the data-flow figure and four questions are gone; the section about the server's own reports is now one card.
 
+### Fixed
+- A PowerShell command hidden in a base64 literal as UTF-8 text is now decoded and read. Before, the report said it was decoded, and a line that downloads and runs something was not found (ADR 0064 amendment of 2027-01-01).
+
 ## [0.20.0] - 2026-12-25
 
 ### Added
