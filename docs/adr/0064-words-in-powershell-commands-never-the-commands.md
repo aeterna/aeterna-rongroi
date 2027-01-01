@@ -375,6 +375,9 @@ A literal is now read as UTF-8 as well as UTF-16LE, and `decoded` is true only w
 argument of `-EncodedCommand` is read as before. The limits of section 2 (two levels, 64 KiB each) and the rule
 that no text is kept do not change, and no new source is read.
 
+`decoded` still says only that the bytes can be read as text. Almost any even number of bytes is some UTF-16LE
+text, so a short binary literal can still show `decoded: true`. No rule uses `decoded`.
+
 ## Consequences (if accepted)
 
 - `rongroi-parsers::powershell_text` (pure, with a fuzz target) and `rongroi-collectors::powershell_text`
