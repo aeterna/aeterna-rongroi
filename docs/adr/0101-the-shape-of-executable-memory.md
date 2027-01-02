@@ -1,7 +1,7 @@
 # ADR 0101 — The shape of a program's executable memory: measured, and not proposed for a rule
 
-- Status: proposed — feasibility only. The measurement below was made on 2027-01-01; the three questions in
-  "Owner questions" are open. Nothing is built, and no collector code is part of this ADR
+- Status: accepted (owner, 2027-01-02) — A for each of Q1 to Q3. No rule and no collector is built; the
+  measurement below was made on 2027-01-01
 - Date: 2027-01-01
 - Related: ADR 0002 (evidence, not verdict), ADR 0010 (the process source: "no process memory is touched"),
   ADR 0064 (words in PowerShell commands), ADR 0084 (rule 9), ADR 0094 (a DLL loaded into a real
@@ -71,14 +71,14 @@ What it says:
   program (hard rule 9), and a list of names is also what injected code would hide behind.
 - **Reading it is cheap.** Each name took under 0.1 s, so cost is not the reason to refuse it.
 
-## Decision (proposed)
+## Decision
 
 1. **No rule and no collector for the shape of memory.** ADR 0010 stands: this program touches no process memory.
 2. **No strings from memory**, whatever is decided about the shape.
 3. What this program can say about such a cheat stays what leaves a record: the PowerShell line that started it
    (ADR 0064), the file it came from (ADR 0079) and the programs around a game session (ADR 0078).
 
-## Owner questions
+## Owner questions (answered 2027-01-02: A, A, A)
 
 1. **Q1, build on the shape?** **A** no, as above; **B** show it in Self mode as context without a rule; **C**
    measure more PCs first. Recommended: **A**. B puts a row on nearly every report that reads as an accusation and
@@ -87,8 +87,8 @@ What it says:
    leave it; **B** install it and measure once. Recommended: **A**. OBS and the Chromium programs already answer
    the question, and no result for Medal would make the shape rare elsewhere.
 3. **Q3, tell staff?** **A** add a note to the screenshare guides that private executable memory is ordinary and
-   is no ground for a ban; **B** say nothing. Recommended: **A**, as its own change, because staff are being
-   taught the technique.
+   is no ground for a ban; **B** say nothing. Recommended: **A**, because staff are being
+   taught the technique. The note is in section 10 of `docs/screenshare-guide.md` and its Thai version.
 
 ## Alternatives weighed
 

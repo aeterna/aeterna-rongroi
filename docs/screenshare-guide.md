@@ -583,6 +583,16 @@ modes, lists what it saw of itself. It is not evidence about the PC.
 | "when FiveM last ran is not known" | FiveM ran, or did not — Prefetch and BAM were not read |
 | a resource cache index created later than its oldest cache file | the cache was tampered with — FiveM rebuilding its index, its own "clear cache", a copied or restored cache and a reinstall that kept the cache all do this |
 
+### Executable memory in another tool
+
+Some PC checks open a program in a process viewer and look for private memory that may be executed (`RX` or `RWX`).
+This program does not read memory, so its report says nothing about that. **Finding such memory is no ground for a
+ban on its own.** Programs that compile code while they run make it all the time. On the one PC we measured, 25 of
+49 ordinary processes had it, among them Discord, Steam's windows, OBS and Rockstar's own helper
+([ADR 0101](adr/0101-the-shape-of-executable-memory.md)).
+
+Do not search the strings in a program's memory either. They can hold the player's private messages and login tokens.
+
 Treat the report as one piece of evidence for a person to judge, next to everything else your
 server knows.
 

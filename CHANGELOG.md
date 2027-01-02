@@ -8,6 +8,7 @@ and the project uses [Semantic Versioning](https://semver.org/).
 ### Added
 - The report says above its counts, in both views and both modes, that only FiveM's game files were checked, so "not found" is not read as covering another game. A closed note says SixM and GTA VI are in our lab, for study only (ADR 0045 amendment of 2026-12-26).
 - The site says which games Rongroi works with, and what the SixM lab is and is not.
+- The screenshare guide says that private executable memory seen in another tool is ordinary and is no ground for a ban on its own (ADR 0101).
 
 ### Changed
 - The landing pages are about half as long. The comparison with a score, the data-flow figure and four questions are gone; the section about the server's own reports is now one card.
